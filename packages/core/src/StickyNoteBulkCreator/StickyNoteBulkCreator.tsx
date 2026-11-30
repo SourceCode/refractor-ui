@@ -209,18 +209,18 @@ function StickyNoteBulkCreatorInner({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="prism-well px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1 border"
+              className="prism-well px-2 py-0.5 rounded-full text-[10px] font-medium leading-none inline-flex items-center gap-1 border"
               style={{ ...STYLE_BORDER_DIVIDER, ...STYLE_TEXT_PRIMARY }}
             >
-              <Tag aria-hidden="true" className="w-2.5 h-2.5" />
-              {tag}
+              <Tag aria-hidden="true" className="w-2.5 h-2.5 block shrink-0 prism-contain-box" />
+              <span className="leading-none">{tag}</span>
               <button
                 type="button"
                 aria-label={`Remove tag ${tag}`}
                 onClick={() => setTags(tags.filter((t) => t !== tag))}
-                className="cursor-pointer opacity-70 hover:opacity-100"
+                className="w-3.5 h-3.5 p-0 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer opacity-70 hover:opacity-100"
               >
-                <X aria-hidden="true" className="w-2.5 h-2.5" />
+                <X aria-hidden="true" className="w-2.5 h-2.5 block shrink-0 prism-contain-box" />
               </button>
             </span>
           ))}

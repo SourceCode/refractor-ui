@@ -546,16 +546,16 @@ function FacetedFilterBarInner({
             <span
               key={chip.id}
               data-active-chip={chip.id}
-              className="prism-crystal h-7 pl-2.5 pr-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100"
+              className="prism-crystal h-7 pl-2.5 pr-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium leading-none text-slate-800 dark:text-slate-100"
             >
-              <span className="truncate max-w-[220px]">{chip.label}</span>
+              <span className="truncate max-w-[220px] leading-none">{chip.label}</span>
               <button
                 type="button"
                 aria-label={chip.removeLabel}
                 onClick={chip.onRemove}
-                className="prism-focus-ring rounded-full p-0.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+                className="prism-focus-ring w-4 h-4 p-0 rounded-full inline-flex items-center justify-center shrink-0 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
               >
-                <X aria-hidden="true" className="w-3 h-3" />
+                <X aria-hidden="true" className="w-3 h-3 block shrink-0 prism-contain-box" strokeWidth={2.5} />
               </button>
             </span>
           ))}

@@ -40,7 +40,7 @@ function TagChipInner({
     }),
     baseClassName: `prism-contain-leaf inline-flex items-center gap-1.5 h-8 pl-3.5 ${
       onDismiss ? 'pr-2' : 'pr-3.5'
-    } rounded-full text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity,transform] ${
+    } rounded-full text-xs font-medium leading-none whitespace-nowrap transition-[color,background-color,border-color,opacity,transform] ${
       selected
         ? 'prism-emerald text-white'
         : 'prism-crystal text-slate-800 dark:text-slate-100'
@@ -59,21 +59,21 @@ function TagChipInner({
           type="button"
           onClick={onSelect}
           aria-pressed={selected}
-          className="prism-focus-ring rounded-full cursor-pointer"
+          className="prism-focus-ring rounded-full cursor-pointer leading-none inline-flex items-center"
         >
           {label}
         </button>
       ) : (
-        <span>{label}</span>
+        <span className="leading-none">{label}</span>
       )}
       {onDismiss ? (
         <button
           type="button"
           aria-label={`Remove ${label} filter`}
           onClick={onDismiss}
-          className="prism-focus-ring w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/15 cursor-pointer"
+          className="prism-focus-ring w-4 h-4 p-0 rounded-full inline-flex items-center justify-center shrink-0 hover:bg-black/10 dark:hover:bg-white/15 cursor-pointer"
         >
-          <X aria-hidden="true" className="w-3 h-3" />
+          <X aria-hidden="true" className="w-3 h-3 block shrink-0 prism-contain-box" strokeWidth={2.5} />
         </button>
       ) : null}
     </span>

@@ -86,9 +86,9 @@ function ToastSnackbarInner({
           type="button"
           aria-label={`Dismiss ${title} notification`}
           onClick={onDismiss}
-          className="prism-focus-ring text-slate-500 hover:text-slate-800 dark:hover:text-white p-1 cursor-pointer relative z-10 rounded-full"
+          className="prism-focus-ring text-slate-500 hover:text-slate-800 dark:hover:text-white p-1 cursor-pointer relative z-10 rounded-full inline-flex items-center justify-center shrink-0"
         >
-          <X className="w-3.5 h-3.5" aria-hidden="true" />
+          <X className="w-3.5 h-3.5 block shrink-0 prism-contain-box" aria-hidden="true" />
         </button>
       ) : null}
     </div>

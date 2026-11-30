@@ -189,17 +189,17 @@ function MetricTagQueryBuilderInner({
         {tags.map((tag) => (
           <span
             key={tag}
-            className="prism-chip rounded-lg px-2 py-0.5 text-xs font-mono inline-flex items-center gap-1"
+            className="prism-chip rounded-lg px-2 py-0.5 text-xs font-mono leading-none inline-flex items-center gap-1"
             style={STYLE_TEXT_PRIMARY}
           >
-            {tag}
+            <span className="leading-none">{tag}</span>
             <button
               type="button"
               aria-label={`Remove tag ${tag}`}
               onClick={() => removeTag(tag)}
-              className="cursor-pointer opacity-75 hover:opacity-100"
+              className="w-4 h-4 p-0 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer opacity-75 hover:opacity-100"
             >
-              <X className="w-3 h-3" aria-hidden="true" />
+              <X className="w-3 h-3 block shrink-0 prism-contain-box" aria-hidden="true" />
             </button>
           </span>
         ))}

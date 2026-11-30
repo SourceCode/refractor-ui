@@ -123,16 +123,16 @@ function SearchWithSuggestionsInner({
               }
             }}
             placeholder={placeholder}
-            className="w-full bg-transparent text-[15px] text-slate-800 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full min-w-0 bg-transparent text-[15px] text-slate-800 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
           />
           {value && !disabled ? (
             <button
               type="button"
               aria-label="Clear search query"
               onClick={() => onChange('')}
-              className="prism-focus-ring rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer p-1"
+              className="prism-focus-ring rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer p-1 inline-flex items-center justify-center shrink-0"
             >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <X className="w-3.5 h-3.5 block shrink-0 prism-contain-box" aria-hidden="true" />
             </button>
           ) : null}
         </div>

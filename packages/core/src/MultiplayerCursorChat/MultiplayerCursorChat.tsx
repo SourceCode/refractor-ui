@@ -258,7 +258,7 @@ function MultiplayerCursorChatInner({
             onKeyDown={handleInputKeyDown}
             placeholder="Say something beside your cursor…"
             className={cx(
-              'prism-well prism-focus-ring flex-1 h-9 px-3 rounded-full text-xs border disabled:opacity-50 disabled:cursor-not-allowed'
+              'prism-well prism-focus-ring flex-1 min-w-0 h-9 px-3 rounded-full text-xs border disabled:opacity-50 disabled:cursor-not-allowed'
             )}
             style={{
               ...STYLE_BORDER_DIVIDER,

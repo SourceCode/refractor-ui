@@ -99,7 +99,9 @@ function TextInputInner({
       >
         <div className="prism-well rounded-full h-11 px-4 flex items-center gap-2.5">
           {leadingIcon ? (
-            <span className="text-slate-500 dark:text-slate-400 shrink-0">{leadingIcon}</span>
+            <span className="text-slate-500 dark:text-slate-400 inline-flex items-center justify-center shrink-0">
+              {leadingIcon}
+            </span>
           ) : null}
           <input
             ref={ref}
@@ -114,7 +116,7 @@ function TextInputInner({
                 onEnter?.(e.currentTarget.value);
               }
             }}
-            className="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full min-w-0 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             {...rest}
           />
           {isPassword ? (
@@ -124,12 +126,12 @@ function TextInputInner({
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               aria-pressed={showPassword}
               onClick={() => setShowPassword((s) => !s)}
-              className="prism-focus-ring rounded-full text-slate-500 enabled:hover:text-slate-800 dark:enabled:hover:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed p-1"
+              className="prism-focus-ring rounded-full text-slate-500 enabled:hover:text-slate-800 dark:enabled:hover:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed p-1 inline-flex items-center justify-center shrink-0"
             >
               {showPassword ? (
-                <EyeOff className="w-4 h-4" aria-hidden="true" />
+                <EyeOff className="w-4 h-4 block shrink-0 prism-contain-box" aria-hidden="true" />
               ) : (
-                <Eye className="w-4 h-4" aria-hidden="true" />
+                <Eye className="w-4 h-4 block shrink-0 prism-contain-box" aria-hidden="true" />
               )}
             </button>
           ) : null}

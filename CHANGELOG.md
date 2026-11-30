@@ -7,6 +7,18 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.62.1] - 2026-11-30
+
+### Fixed
+- **458-Component Text & Form-Field Alignment Audit (`docs/reviews/text-field-alignment-audit-v1.62.1.md`):**
+  - `CascadingSelect`: replaced raw Unicode `×` clear button glyph with a centered `lucide-react` `<X />` (`block shrink-0 prism-contain-box`, `strokeWidth={2.5}`) and `p-0 shrink-0`.
+  - `TagChip`, `FacetedFilterBar`, `MetricTagQueryBuilder`, and `StickyNoteBulkCreator`: standardized chip/tag pills with `leading-none`, wrapped label text in `leading-none` spans, and centered dismiss buttons with `inline-flex items-center justify-center p-0 shrink-0` + `block shrink-0 prism-contain-box` vector icons.
+  - `FileDropzone`, `ToastSnackbar`, `TextInput`, and `SearchWithSuggestions`: centered inline remove/dismiss/clear/password-toggle icon buttons and leading icon wrappers with `inline-flex items-center justify-center shrink-0`.
+  - `TextInput`, `SearchWithSuggestions`, and `MultiplayerCursorChat`: added `min-w-0` to flex-row `<input>` elements so long values never clip adjacent icons or buttons on narrow viewports.
+
+### Added
+- **Automated Alignment Regression Guardrails (`packages/core/src/__tests__/alignment.audit.test.tsx`):** enforces zero raw Unicode dismiss glyphs, flex-centered icon dismiss buttons, `min-w-*` on `flex-1` text inputs, and explicit cross-axis alignment on horizontal flex `<label>` elements across all 458 components.
+
 ## [1.62.0] - 2026-11-30
 
 ### Added

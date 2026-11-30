@@ -144,9 +144,9 @@ function FileDropzoneInner({
                     disabled={disabled}
                     aria-label={`Remove ${file.name}`}
                     onClick={() => onRemoveFile(file.name)}
-                    className="prism-focus-ring text-slate-400 enabled:hover:text-red-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed p-0.5 rounded-full"
+                    className="prism-focus-ring text-slate-400 enabled:hover:text-red-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed p-0.5 rounded-full inline-flex items-center justify-center shrink-0"
                   >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    <X className="w-3.5 h-3.5 block shrink-0 prism-contain-box" aria-hidden="true" />
                   </button>
                 ) : null}
               </span>

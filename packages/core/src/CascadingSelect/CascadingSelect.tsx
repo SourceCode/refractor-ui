@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import type { BaseProps } from '../BaseProps';
 import { useControllableState } from '../hooks/useControllableState';
 import { useMergedRefs } from '../hooks/useMergedRefs';
@@ -315,11 +315,15 @@ function CascadingSelectInner({
             onClick={handleClear}
             className={cx(
               clearClass,
-              'prism-well prism-focus-ring absolute right-9 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full inline-flex items-center justify-center text-sm leading-none cursor-pointer enabled:hover:opacity-80 transition-opacity'
+              'prism-well prism-focus-ring absolute right-9 top-1/2 -translate-y-1/2 z-10 w-6 h-6 p-0 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer enabled:hover:opacity-80 transition-opacity'
             )}
             style={STYLE_TEXT_SECONDARY}
           >
-            <span aria-hidden="true">×</span>
+            <X
+              aria-hidden="true"
+              className="w-3.5 h-3.5 block shrink-0 prism-contain-box"
+              strokeWidth={2.5}
+            />
           </button>
         ) : null}
       </div>
