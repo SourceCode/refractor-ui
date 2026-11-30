@@ -82,7 +82,11 @@ export type DocsCategoryFilter =
   | 'loaders-skeletons-transitions'
   | 'motion-gestures-scroll'
   | 'animated-media-tooling'
-  | 'optical-material-a11y-dx';
+  | 'optical-material-a11y-dx'
+  | 'property-sheets-dialogs'
+  | 'property-inspectors-editors'
+  | 'visual-form-designers'
+  | 'ide-build-debugging';
 
 export type DocsPageSection =
   | 'catalog'

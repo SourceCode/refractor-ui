@@ -7,6 +7,54 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.59.0] - 2026-11-30
+
+### Added
+- **IDE Build, Environment & Debugging Panels Suite (6 new components — 382 total across 65 categories, `REF-5901`–`REF-5908`):**
+  - `CompilerFlagMatrix` & `buildCompilerCommandLine`: Build/CLI option checkboxes and enum dropdowns paired with a live read-only command-line preview.
+  - `EnvironmentPathEditor`: Dual-mode ordered `PATH`/include directory list and `KEY=VALUE` environment variable editor with `Add`, `Remove`, `Move Up`, and `Move Down` priority controls.
+  - `WatchLocalsInspector`: Expandable tree-grid inspecting live runtime objects, nested properties, and types with inline value editing and pin-to-source toggles.
+  - `CallStackThreadSwitcher`: Active runtime thread switcher and navigable execution call-stack list jumping directly to caller `file:line` scopes.
+  - `ProblemsDiagnosticsList`: Filterable, sortable `overflow-x-auto` diagnostics table displaying errors, warnings, and info messages with severity counts, error codes, and clickable file/line triggers.
+  - `ObjectBrowserExplorer`: Multi-pane symbol reference viewer displaying namespaces/libraries, classes/types, member signatures, and a bottom documentation summary pane.
+- **Epics, Releases & Tickets Backlog (`docs/roadmap/v1.56.0-v1.59.0-ide-property-designer-backlog.md`):**
+  - Documented all 4 releases (`v1.56.0`–`v1.59.0`), 4 epics (`E12`–`E15`), and 25 tickets (`REF-5601`–`REF-5908`) with target paths and reference code.
+
+### Changed
+- Expanded `apps/docs` interactive Workbench (`PropertySheetsDialogsDemos`, `PropertyInspectorsEditorsDemos`, `VisualFormDesignersDemos`, `IdeBuildDebuggingDemos`, `registry.ts`, `ComponentDemos.tsx`, `DocsGuides.tsx`, `index.html`), `@refractor-ui/cli` canonical categories (**65 categories**), `responsive.matrix.test.tsx`, and `README.md` to showcase and verify all **382 components**.
+
+## [1.58.0] - 2026-11-30
+
+### Added
+- **Visual Form Designers & Component Configuration Suite (6 new components, `REF-5801`–`REF-5806`):**
+  - `ComponentToolboxPalette`: Collapsible, searchable, categorized vertical drawer of draggable UI controls with click-to-insert keyboard support.
+  - `VisualDesignSurface`: WYSIWYG layout canvas with dotted alignment grid, 8-point bounding-box resize adorners, Shift+click multi-selection, and smart X/Y alignment snap-lines.
+  - `ComponentTrayShelf`: Docked horizontal strip beneath visual designers holding non-visual runtime services (Timers, Data Adapters, File Watchers).
+  - `TabOrderOverlay`: Toggleable designer mode stamping clickable numeric sequence badges (`1, 2, 3…`) onto form controls to visually define keyboard focus order.
+  - `AnchorDockSelector`: Miniature box diagram with clickable `top`/`right`/`bottom`/`left` anchor arms paired with Dock edge/fill buttons (`none`, `top`, `bottom`, `left`, `right`, `fill`).
+  - `EventSignalBindingGrid`: Inspector grid listing component lifecycle and interaction events (`OnClick`, `OnChange`, `OnResize`) with handler dropdowns and scaffold buttons.
+
+## [1.57.0] - 2026-11-30
+
+### Added
+- **Property Inspectors & Type Editors Suite (6 new components, `REF-5701`–`REF-5706`):**
+  - `ObjectPropertyGrid`: Dense two-column `Property | Value` inspector with active-object selector dropdown, Categorized vs. A–Z sort toggles, inline editors, and bottom parameter help pane.
+  - `EllipsisSubDialogCell`: Property-grid value row with trailing `…` button launching a modal sub-editor for complex types (`font`, `color`, `path`, `collection`).
+  - `BitmaskFlagsChecklist` & `formatBitmaskExpression`: Inline checkbox matrix mapping boolean flags to a combined bitwise integer (`0x00000000`) and pipe-delimited constant expression (`WS_VISIBLE | WS_BORDER`).
+  - `CollectionItemEditor`: Split editor with reorderable child list on the left (`Add`, `Remove`, `Up`, `Down`) and live property form on the right.
+  - `ParameterSignatureBuilder` & `formatSignaturePreview`: Structured row editor mapping Name, Data Type, Default Value, and Modifiers (`in`, `out`, `const`, `optional`) with live signature preview.
+  - `ValueOverrideIndicator`: Visual row distinguishing inherited defaults from local overrides (bold label + primary gutter dot + one-click `Reset to Default`).
+
+## [1.56.0] - 2026-11-30
+
+### Added
+- **Property Sheets & Classic Configuration Dialogs Suite (5 new components, `REF-5601`–`REF-5605`):**
+  - `TabbedPropertySheet`: Multi-page settings dialog featuring single-row or stacked top tabs and persistent `OK`, `Cancel`, `Apply`, and optional `Help` footer buttons.
+  - `CategoryTreePropertyDialog`: Split configuration window with collapsible category tree on the left (*Common Properties* vs. *Configuration Properties*) and dense parameter forms on the right.
+  - `ConfigurationScopeBar`: Top header strip switching `Configuration` (`Debug` / `Release`) and `Platform` (`Win32` / `x64` / `ARM64`) context live.
+  - `GroupBoxFrame`: Semantic `<fieldset>` + `<legend>` thin-bordered optical container with inset top-left title.
+  - `ConfigurationWizard`: Sequential guided property sheet (`< Back`, `Next >`, `Finish`, `Cancel`) with step rail and validation guards.
+
 ## [1.55.2] - 2026-11-27
 
 ### Fixed

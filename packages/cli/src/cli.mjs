@@ -68,6 +68,10 @@ const CANONICAL_CATEGORY_ORDER = [
   'Motion, Gestures & Scroll',
   'Animated Media & Motion Tooling',
   'Optical Material, A11y & Composition',
+  'Property Sheets & Classic Configuration Dialogs',
+  'Property Inspectors & Type Editors',
+  'Visual Form Designers & Component Configuration',
+  'IDE Build, Environment & Debugging Panels',
 ];
 
 const DOC_TOPICS = {

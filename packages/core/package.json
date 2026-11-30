@@ -1,6 +1,6 @@
 {
   "name": "@refractor-ui/core",
-  "version": "1.55.2",
+  "version": "1.59.0",
   "description": "Refractor Optical Glass UI Kit — open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
   "license": "Apache-2.0",
   "type": "module",
@@ -122,6 +122,11 @@
       "types": "./dist/AmbientAuraBleed/index.d.ts",
       "default": "./dist/AmbientAuraBleed/index.js"
     },
+    "./AnchorDockSelector": {
+      "source": "./src/AnchorDockSelector/index.ts",
+      "types": "./dist/AnchorDockSelector/index.d.ts",
+      "default": "./dist/AnchorDockSelector/index.js"
+    },
     "./AnimateNumber": {
       "source": "./src/AnimateNumber/index.ts",
       "types": "./dist/AnimateNumber/index.d.ts",
@@ -227,6 +232,11 @@
       "types": "./dist/BeforeAfterSlider/index.d.ts",
       "default": "./dist/BeforeAfterSlider/index.js"
     },
+    "./BitmaskFlagsChecklist": {
+      "source": "./src/BitmaskFlagsChecklist/index.ts",
+      "types": "./dist/BitmaskFlagsChecklist/index.d.ts",
+      "default": "./dist/BitmaskFlagsChecklist/index.js"
+    },
     "./BlockTransformHandle": {
       "source": "./src/BlockTransformHandle/index.ts",
       "types": "./dist/BlockTransformHandle/index.d.ts",
@@ -282,6 +292,11 @@
       "types": "./dist/CalendarView/index.d.ts",
       "default": "./dist/CalendarView/index.js"
     },
+    "./CallStackThreadSwitcher": {
+      "source": "./src/CallStackThreadSwitcher/index.ts",
+      "types": "./dist/CallStackThreadSwitcher/index.d.ts",
+      "default": "./dist/CallStackThreadSwitcher/index.js"
+    },
     "./CalloutAdmonition": {
       "source": "./src/CalloutAdmonition/index.ts",
       "types": "./dist/CalloutAdmonition/index.d.ts",
@@ -316,6 +331,11 @@
       "source": "./src/CascadingSubmenu/index.ts",
       "types": "./dist/CascadingSubmenu/index.d.ts",
       "default": "./dist/CascadingSubmenu/index.js"
+    },
+    "./CategoryTreePropertyDialog": {
+      "source": "./src/CategoryTreePropertyDialog/index.ts",
+      "types": "./dist/CategoryTreePropertyDialog/index.d.ts",
+      "default": "./dist/CategoryTreePropertyDialog/index.js"
     },
     "./CausticLightLayer": {
       "source": "./src/CausticLightLayer/index.ts",
@@ -392,6 +412,11 @@
       "types": "./dist/CohortRetentionGrid/index.d.ts",
       "default": "./dist/CohortRetentionGrid/index.js"
     },
+    "./CollectionItemEditor": {
+      "source": "./src/CollectionItemEditor/index.ts",
+      "types": "./dist/CollectionItemEditor/index.d.ts",
+      "default": "./dist/CollectionItemEditor/index.js"
+    },
     "./ColorPicker": {
       "source": "./src/ColorPicker/index.ts",
       "types": "./dist/ColorPicker/index.d.ts",
@@ -427,10 +452,35 @@
       "types": "./dist/CommentThread/index.d.ts",
       "default": "./dist/CommentThread/index.js"
     },
+    "./CompilerFlagMatrix": {
+      "source": "./src/CompilerFlagMatrix/index.ts",
+      "types": "./dist/CompilerFlagMatrix/index.d.ts",
+      "default": "./dist/CompilerFlagMatrix/index.js"
+    },
+    "./ComponentToolboxPalette": {
+      "source": "./src/ComponentToolboxPalette/index.ts",
+      "types": "./dist/ComponentToolboxPalette/index.d.ts",
+      "default": "./dist/ComponentToolboxPalette/index.js"
+    },
+    "./ComponentTrayShelf": {
+      "source": "./src/ComponentTrayShelf/index.ts",
+      "types": "./dist/ComponentTrayShelf/index.d.ts",
+      "default": "./dist/ComponentTrayShelf/index.js"
+    },
     "./ConfidenceIndicator": {
       "source": "./src/ConfidenceIndicator/index.ts",
       "types": "./dist/ConfidenceIndicator/index.d.ts",
       "default": "./dist/ConfidenceIndicator/index.js"
+    },
+    "./ConfigurationScopeBar": {
+      "source": "./src/ConfigurationScopeBar/index.ts",
+      "types": "./dist/ConfigurationScopeBar/index.d.ts",
+      "default": "./dist/ConfigurationScopeBar/index.js"
+    },
+    "./ConfigurationWizard": {
+      "source": "./src/ConfigurationWizard/index.ts",
+      "types": "./dist/ConfigurationWizard/index.d.ts",
+      "default": "./dist/ConfigurationWizard/index.js"
     },
     "./ConnectedToolsDrawer": {
       "source": "./src/ConnectedToolsDrawer/index.ts",
@@ -597,10 +647,25 @@
       "types": "./dist/EffectsRackChain/index.d.ts",
       "default": "./dist/EffectsRackChain/index.js"
     },
+    "./EllipsisSubDialogCell": {
+      "source": "./src/EllipsisSubDialogCell/index.ts",
+      "types": "./dist/EllipsisSubDialogCell/index.d.ts",
+      "default": "./dist/EllipsisSubDialogCell/index.js"
+    },
     "./EmptyState": {
       "source": "./src/EmptyState/index.ts",
       "types": "./dist/EmptyState/index.d.ts",
       "default": "./dist/EmptyState/index.js"
+    },
+    "./EnvironmentPathEditor": {
+      "source": "./src/EnvironmentPathEditor/index.ts",
+      "types": "./dist/EnvironmentPathEditor/index.d.ts",
+      "default": "./dist/EnvironmentPathEditor/index.js"
+    },
+    "./EventSignalBindingGrid": {
+      "source": "./src/EventSignalBindingGrid/index.ts",
+      "types": "./dist/EventSignalBindingGrid/index.d.ts",
+      "default": "./dist/EventSignalBindingGrid/index.js"
     },
     "./ExpandableTextClamp": {
       "source": "./src/ExpandableTextClamp/index.ts",
@@ -731,6 +796,11 @@
       "source": "./src/GradientTextSelection/index.ts",
       "types": "./dist/GradientTextSelection/index.d.ts",
       "default": "./dist/GradientTextSelection/index.js"
+    },
+    "./GroupBoxFrame": {
+      "source": "./src/GroupBoxFrame/index.ts",
+      "types": "./dist/GroupBoxFrame/index.d.ts",
+      "default": "./dist/GroupBoxFrame/index.js"
     },
     "./HandoffDivider": {
       "source": "./src/HandoffDivider/index.ts",
@@ -1052,6 +1122,16 @@
       "types": "./dist/NumericStepper/index.d.ts",
       "default": "./dist/NumericStepper/index.js"
     },
+    "./ObjectBrowserExplorer": {
+      "source": "./src/ObjectBrowserExplorer/index.ts",
+      "types": "./dist/ObjectBrowserExplorer/index.d.ts",
+      "default": "./dist/ObjectBrowserExplorer/index.js"
+    },
+    "./ObjectPropertyGrid": {
+      "source": "./src/ObjectPropertyGrid/index.ts",
+      "types": "./dist/ObjectPropertyGrid/index.d.ts",
+      "default": "./dist/ObjectPropertyGrid/index.js"
+    },
     "./OpticalCard": {
       "source": "./src/OpticalCard/index.ts",
       "types": "./dist/OpticalCard/index.d.ts",
@@ -1111,6 +1191,11 @@
       "source": "./src/ParallelCoordinatesPlot/index.ts",
       "types": "./dist/ParallelCoordinatesPlot/index.d.ts",
       "default": "./dist/ParallelCoordinatesPlot/index.js"
+    },
+    "./ParameterSignatureBuilder": {
+      "source": "./src/ParameterSignatureBuilder/index.ts",
+      "types": "./dist/ParameterSignatureBuilder/index.d.ts",
+      "default": "./dist/ParameterSignatureBuilder/index.js"
     },
     "./ParametricEqGraph": {
       "source": "./src/ParametricEqGraph/index.ts",
@@ -1191,6 +1276,11 @@
       "source": "./src/PrismaticCursorHalo/index.ts",
       "types": "./dist/PrismaticCursorHalo/index.d.ts",
       "default": "./dist/PrismaticCursorHalo/index.js"
+    },
+    "./ProblemsDiagnosticsList": {
+      "source": "./src/ProblemsDiagnosticsList/index.ts",
+      "types": "./dist/ProblemsDiagnosticsList/index.d.ts",
+      "default": "./dist/ProblemsDiagnosticsList/index.js"
     },
     "./ProcessStatusPill": {
       "source": "./src/ProcessStatusPill/index.ts",
@@ -1597,6 +1687,16 @@
       "types": "./dist/SystemTrayCluster/index.d.ts",
       "default": "./dist/SystemTrayCluster/index.js"
     },
+    "./TabOrderOverlay": {
+      "source": "./src/TabOrderOverlay/index.ts",
+      "types": "./dist/TabOrderOverlay/index.d.ts",
+      "default": "./dist/TabOrderOverlay/index.js"
+    },
+    "./TabbedPropertySheet": {
+      "source": "./src/TabbedPropertySheet/index.ts",
+      "types": "./dist/TabbedPropertySheet/index.d.ts",
+      "default": "./dist/TabbedPropertySheet/index.js"
+    },
     "./TagChip": {
       "source": "./src/TagChip/index.ts",
       "types": "./dist/TagChip/index.d.ts",
@@ -1742,6 +1842,11 @@
       "types": "./dist/UptimeStatusBar/index.d.ts",
       "default": "./dist/UptimeStatusBar/index.js"
     },
+    "./ValueOverrideIndicator": {
+      "source": "./src/ValueOverrideIndicator/index.ts",
+      "types": "./dist/ValueOverrideIndicator/index.d.ts",
+      "default": "./dist/ValueOverrideIndicator/index.js"
+    },
     "./VectorXyPad": {
       "source": "./src/VectorXyPad/index.ts",
       "types": "./dist/VectorXyPad/index.d.ts",
@@ -1767,6 +1872,11 @@
       "types": "./dist/VirtualizedList/index.d.ts",
       "default": "./dist/VirtualizedList/index.js"
     },
+    "./VisualDesignSurface": {
+      "source": "./src/VisualDesignSurface/index.ts",
+      "types": "./dist/VisualDesignSurface/index.d.ts",
+      "default": "./dist/VisualDesignSurface/index.js"
+    },
     "./VisualQueryBuilder": {
       "source": "./src/VisualQueryBuilder/index.ts",
       "types": "./dist/VisualQueryBuilder/index.d.ts",
@@ -1781,6 +1891,11 @@
       "source": "./src/WaffleUnitGrid/index.ts",
       "types": "./dist/WaffleUnitGrid/index.d.ts",
       "default": "./dist/WaffleUnitGrid/index.js"
+    },
+    "./WatchLocalsInspector": {
+      "source": "./src/WatchLocalsInspector/index.ts",
+      "types": "./dist/WatchLocalsInspector/index.d.ts",
+      "default": "./dist/WatchLocalsInspector/index.js"
     },
     "./WaterfallChart": {
       "source": "./src/WaterfallChart/index.ts",

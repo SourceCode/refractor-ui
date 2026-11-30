@@ -28,6 +28,7 @@ import { GeospatialChartsDemos } from './demos/GeospatialChartsDemos';
 import { GradientAiGlowFxDemos } from './demos/GradientAiGlowFxDemos';
 import { HardwareHudsOverlaysDemos } from './demos/HardwareHudsOverlaysDemos';
 import { HardwareIotTactileDemos } from './demos/HardwareIotTactileDemos';
+import { IdeBuildDebuggingDemos } from './demos/IdeBuildDebuggingDemos';
 import { KpiTelemetryChartsDemos } from './demos/KpiTelemetryChartsDemos';
 import { LayoutDemos } from './demos/LayoutDemos';
 import { LoadersSkeletonsTransitionsDemos } from './demos/LoadersSkeletonsTransitionsDemos';
@@ -41,6 +42,8 @@ import { ObservabilityWidgetsDemos } from './demos/ObservabilityWidgetsDemos';
 import { OpticalMaterialA11yDxDemos } from './demos/OpticalMaterialA11yDxDemos';
 import { PartToWholeChartsDemos } from './demos/PartToWholeChartsDemos';
 import { PhotoColorGradingDemos } from './demos/PhotoColorGradingDemos';
+import { PropertyInspectorsEditorsDemos } from './demos/PropertyInspectorsEditorsDemos';
+import { PropertySheetsDialogsDemos } from './demos/PropertySheetsDialogsDemos';
 import { RelationalFlowChartsDemos } from './demos/RelationalFlowChartsDemos';
 import { RichInputDemos } from './demos/RichInputDemos';
 import { ScientificChartsDemos } from './demos/ScientificChartsDemos';
@@ -52,6 +55,7 @@ import { SystemTrayControlCenterDemos } from './demos/SystemTrayControlCenterDem
 import { TimelineSequencingDemos } from './demos/TimelineSequencingDemos';
 import { TransportPlaybackDemos } from './demos/TransportPlaybackDemos';
 import { ViewportExportDemos } from './demos/ViewportExportDemos';
+import { VisualFormDesignersDemos } from './demos/VisualFormDesignersDemos';
 import { WindowAnatomyControlsDemos } from './demos/WindowAnatomyControlsDemos';
 import { WindowManagementTilingDemos } from './demos/WindowManagementTilingDemos';
 
@@ -537,6 +541,41 @@ const OPTICAL_MATERIAL_A11Y_DX_IDS = new Set([
   'optical-card-compound',
 ]);
 
+const PROPERTY_SHEETS_DIALOGS_IDS = new Set([
+  'tabbed-property-sheet',
+  'category-tree-property-dialog',
+  'configuration-scope-bar',
+  'group-box-frame',
+  'configuration-wizard',
+]);
+
+const PROPERTY_INSPECTORS_EDITORS_IDS = new Set([
+  'object-property-grid',
+  'ellipsis-sub-dialog-cell',
+  'bitmask-flags-checklist',
+  'collection-item-editor',
+  'parameter-signature-builder',
+  'value-override-indicator',
+]);
+
+const VISUAL_FORM_DESIGNERS_IDS = new Set([
+  'component-toolbox-palette',
+  'visual-design-surface',
+  'component-tray-shelf',
+  'tab-order-overlay',
+  'anchor-dock-selector',
+  'event-signal-binding-grid',
+]);
+
+const IDE_BUILD_DEBUGGING_IDS = new Set([
+  'compiler-flag-matrix',
+  'environment-path-editor',
+  'watch-locals-inspector',
+  'call-stack-thread-switcher',
+  'problems-diagnostics-list',
+  'object-browser-explorer',
+]);
+
 export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   if (LAYOUT_IDS.has(componentId)) {
     return <LayoutDemos componentId={componentId} />;
@@ -702,6 +741,18 @@ export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   }
   if (OPTICAL_MATERIAL_A11Y_DX_IDS.has(componentId)) {
     return <OpticalMaterialA11yDxDemos componentId={componentId} />;
+  }
+  if (PROPERTY_SHEETS_DIALOGS_IDS.has(componentId)) {
+    return <PropertySheetsDialogsDemos componentId={componentId} />;
+  }
+  if (PROPERTY_INSPECTORS_EDITORS_IDS.has(componentId)) {
+    return <PropertyInspectorsEditorsDemos componentId={componentId} />;
+  }
+  if (VISUAL_FORM_DESIGNERS_IDS.has(componentId)) {
+    return <VisualFormDesignersDemos componentId={componentId} />;
+  }
+  if (IDE_BUILD_DEBUGGING_IDS.has(componentId)) {
+    return <IdeBuildDebuggingDemos componentId={componentId} />;
   }
   return <CoreDemos componentId={componentId} />;
 }
