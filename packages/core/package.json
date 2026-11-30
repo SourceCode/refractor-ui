@@ -1,7 +1,7 @@
 {
   "name": "@refractor-ui/core",
-  "version": "1.62.1",
-  "description": "Refractor Optical Glass UI Kit â€” open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
+  "version": "1.62.2",
+  "description": "Refractor Optical Glass UI Kit Ã¢â‚¬â€ open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [

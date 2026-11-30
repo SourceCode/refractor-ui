@@ -1,8 +1,8 @@
 {
   "name": "@refractor-ui/docs",
-  "version": "1.62.1",
+  "version": "1.62.2",
   "private": true,
-  "description": "Refractor Optical Workbench â€” Interactive documentation playground & live Token & Cascade Theme Customizer.",
+  "description": "Refractor Optical Workbench Ã¢â‚¬â€ Interactive documentation playground & live Token & Cascade Theme Customizer.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {

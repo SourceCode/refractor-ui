@@ -7,6 +7,17 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.62.2] - 2026-11-30
+
+### Fixed
+- **Global `<select>` Vertical Alignment & Optical Chevron Normalization (`packages/core/src/refractor.css`):**
+  - Added `@layer components` normalization for `[class*="refractor-"] select:not([multiple]):not([size])` (`appearance: none`, `margin: 0`, `vertical-align: middle`, `line-height: 1.25`), eliminating Chromium/WebKit `menulist-button` asymmetric padding and upward text shift across all 37 native `<select>` controls in 24 components.
+  - Added light/dark theme-adaptive optical SVG chevron indicator layered cleanly over `.prism-well`, `.prism-input`, `.prism-crystal`, and `.prism-chip` surfaces, plus dark-mode `<option>` color tokens.
+  - Defined missing `.prism-chip` and `.prism-input` optical glass surface classes in `refractor.css`.
+- **`TemplateVariableBar` (`packages/core/src/TemplateVariableBar/TemplateVariableBar.tsx`):**
+  - Unified variable pill `<label>`s, `Scope` header, and `Reset` button to identical `h-8` (`32px`) height with `leading-none` and centered `lucide-react` `<ChevronDown />` so key labels (`env:`, `region:`, `service:`) and selected values (`prod`, `us-west-2`, `*`) share the exact same horizontal centerline.
+- **Docs Portal (`apps/docs`):** synced stale `v1.47.1` header/footer version badge references to `v1.62.2`.
+
 ## [1.62.1] - 2026-11-30
 
 ### Fixed

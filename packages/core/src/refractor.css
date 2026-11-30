@@ -399,6 +399,39 @@
     inset 0 0 0 1px var(--prism-well-border);
 }
 
+/* 5b. Compact Optical Glass Chip / Pill */
+.prism-chip {
+  contain: style;
+  background: linear-gradient(180deg, var(--prism-crystal-top) 0%, var(--prism-crystal-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, calc(0.85 * var(--prism-specular-opacity))),
+    0 0 0 1px rgba(var(--prism-crystal-border-rgb), 0.28);
+}
+
+.dark .prism-chip,
+[data-color-mode="dark"] .prism-chip {
+  background: linear-gradient(180deg, var(--prism-crystal-top) 0%, var(--prism-crystal-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(var(--prism-crystal-border-rgb), 0.24);
+}
+
+/* 5c. Optical Glass Recessed Text/Select Input */
+.prism-input {
+  contain: style;
+  background: linear-gradient(180deg, var(--prism-well-start) 0%, var(--prism-well-end) 100%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.06),
+    inset 0 0 0 1px var(--prism-well-border);
+}
+
+.dark .prism-input,
+[data-color-mode="dark"] .prism-input {
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px var(--prism-well-border);
+}
+
 /* 6. Translucent Seafoam-Emerald Glass */
 .prism-emerald {
   contain: layout style;
@@ -1791,5 +1824,60 @@
   :is(.prism-slab, .prism-crystal, .prism-well, .prism-material-wafer, .prism-material-lens, .prism-material-prism) {
     border-width: 2px;
   }
+}
+
+/* Optical Native Select Normalization — eliminates Chromium/WebKit menulist-button
+ * vertical baseline shift and replaces raw OS carets with a crisp optical chevron. */
+[class*="refractor-"] select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+[class*="refractor-"] select:not([multiple]):not([size])::picker-icon {
+  display: none;
+}
+
+[class*="refractor-"] select:not([multiple]):not([size]):not(.appearance-none) {
+  --prism-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  padding-right: 1.75rem;
+  background-image: var(--prism-select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.85rem 0.85rem;
+}
+
+.dark [class*="refractor-"] select:not([multiple]):not([size]):not(.appearance-none),
+[data-color-mode="dark"] [class*="refractor-"] select:not([multiple]):not([size]):not(.appearance-none) {
+  --prism-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+[class*="refractor-"] select.prism-well:not([multiple]):not([size]):not(.appearance-none),
+[class*="refractor-"] select.prism-input:not([multiple]):not([size]):not(.appearance-none) {
+  background-image:
+    var(--prism-select-chevron),
+    linear-gradient(180deg, var(--prism-well-start) 0%, var(--prism-well-end) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 0.45rem center, 0 0;
+  background-size: 0.85rem 0.85rem, 100% 100%;
+}
+
+[class*="refractor-"] select.prism-crystal:not([multiple]):not([size]):not(.appearance-none),
+[class*="refractor-"] select.prism-chip:not([multiple]):not([size]):not(.appearance-none) {
+  background-image:
+    var(--prism-select-chevron),
+    linear-gradient(180deg, var(--prism-crystal-top) 0%, var(--prism-crystal-bottom) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 0.45rem center, 0 0;
+  background-size: 0.85rem 0.85rem, 100% 100%;
+}
+
+[class*="refractor-"] select option {
+  background-color: var(--prism-bg-start);
+  color: var(--prism-text-primary);
 }
 }

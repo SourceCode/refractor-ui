@@ -122,4 +122,17 @@ describe('Text & Field Alignment Audit Guardrails (458 components)', () => {
 
     expect(violations).toEqual([]);
   });
+
+  it('normalizes native <select> elements and defines .prism-chip and .prism-input in refractor.css', () => {
+    const cssPath = path.join(CORE_SRC_DIR, 'refractor.css');
+    const css = fs.readFileSync(cssPath, 'utf8');
+
+    expect(css).toContain('[class*="refractor-"] select:not([multiple]):not([size])');
+    expect(css).toContain('appearance: none;');
+    expect(css).toContain('display: inline-flex;');
+    expect(css).toContain('::picker-icon');
+    expect(css).toContain('--prism-select-chevron:');
+    expect(css).toContain('.prism-chip {');
+    expect(css).toContain('.prism-input {');
+  });
 });
