@@ -1,6 +1,6 @@
 {
   "name": "@refractor-ui/core",
-  "version": "1.59.0",
+  "version": "1.62.0",
   "description": "Refractor Optical Glass UI Kit — open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
   "license": "Apache-2.0",
   "type": "module",
@@ -47,6 +47,11 @@
       "types": "./dist/sensory/index.d.ts",
       "default": "./dist/sensory/index.js"
     },
+    "./A11yContrastAuditPanel": {
+      "source": "./src/A11yContrastAuditPanel/index.ts",
+      "types": "./dist/A11yContrastAuditPanel/index.d.ts",
+      "default": "./dist/A11yContrastAuditPanel/index.js"
+    },
     "./Accordion": {
       "source": "./src/Accordion/index.ts",
       "types": "./dist/Accordion/index.d.ts",
@@ -71,6 +76,11 @@
       "source": "./src/AdvancedDataGrid/index.ts",
       "types": "./dist/AdvancedDataGrid/index.d.ts",
       "default": "./dist/AdvancedDataGrid/index.js"
+    },
+    "./AffinityClusterAction": {
+      "source": "./src/AffinityClusterAction/index.ts",
+      "types": "./dist/AffinityClusterAction/index.d.ts",
+      "default": "./dist/AffinityClusterAction/index.js"
     },
     "./AgentControlBar": {
       "source": "./src/AgentControlBar/index.ts",
@@ -182,6 +192,11 @@
       "types": "./dist/AreaStackedChart/index.d.ts",
       "default": "./dist/AreaStackedChart/index.js"
     },
+    "./ArtboardFrameContainer": {
+      "source": "./src/ArtboardFrameContainer/index.ts",
+      "types": "./dist/ArtboardFrameContainer/index.d.ts",
+      "default": "./dist/ArtboardFrameContainer/index.js"
+    },
     "./AssetSwatchGrid": {
       "source": "./src/AssetSwatchGrid/index.ts",
       "types": "./dist/AssetSwatchGrid/index.d.ts",
@@ -201,6 +216,11 @@
       "source": "./src/AuditTrailFeed/index.ts",
       "types": "./dist/AuditTrailFeed/index.d.ts",
       "default": "./dist/AuditTrailFeed/index.js"
+    },
+    "./AutoTidyGridHandles": {
+      "source": "./src/AutoTidyGridHandles/index.ts",
+      "types": "./dist/AutoTidyGridHandles/index.d.ts",
+      "default": "./dist/AutoTidyGridHandles/index.js"
     },
     "./Avatar": {
       "source": "./src/Avatar/index.ts",
@@ -237,6 +257,16 @@
       "types": "./dist/BitmaskFlagsChecklist/index.d.ts",
       "default": "./dist/BitmaskFlagsChecklist/index.js"
     },
+    "./BlindBrainstormToggle": {
+      "source": "./src/BlindBrainstormToggle/index.ts",
+      "types": "./dist/BlindBrainstormToggle/index.d.ts",
+      "default": "./dist/BlindBrainstormToggle/index.js"
+    },
+    "./BlockPickerPopover": {
+      "source": "./src/BlockPickerPopover/index.ts",
+      "types": "./dist/BlockPickerPopover/index.d.ts",
+      "default": "./dist/BlockPickerPopover/index.js"
+    },
     "./BlockTransformHandle": {
       "source": "./src/BlockTransformHandle/index.ts",
       "types": "./dist/BlockTransformHandle/index.d.ts",
@@ -247,6 +277,11 @@
       "types": "./dist/BottomNavigationBar/index.d.ts",
       "default": "./dist/BottomNavigationBar/index.js"
     },
+    "./BoxModelSpacingEditor": {
+      "source": "./src/BoxModelSpacingEditor/index.ts",
+      "types": "./dist/BoxModelSpacingEditor/index.d.ts",
+      "default": "./dist/BoxModelSpacingEditor/index.js"
+    },
     "./BoxWhiskerPlot": {
       "source": "./src/BoxWhiskerPlot/index.ts",
       "types": "./dist/BoxWhiskerPlot/index.d.ts",
@@ -256,6 +291,11 @@
       "source": "./src/Breadcrumbs/index.ts",
       "types": "./dist/Breadcrumbs/index.d.ts",
       "default": "./dist/Breadcrumbs/index.js"
+    },
+    "./BreakpointViewportSwitcher": {
+      "source": "./src/BreakpointViewportSwitcher/index.ts",
+      "types": "./dist/BreakpointViewportSwitcher/index.d.ts",
+      "default": "./dist/BreakpointViewportSwitcher/index.js"
     },
     "./BrushHudControl": {
       "source": "./src/BrushHudControl/index.ts",
@@ -306,6 +346,21 @@
       "source": "./src/CandlestickOhlcChart/index.ts",
       "types": "./dist/CandlestickOhlcChart/index.d.ts",
       "default": "./dist/CandlestickOhlcChart/index.js"
+    },
+    "./CanvasGridSnapPopover": {
+      "source": "./src/CanvasGridSnapPopover/index.ts",
+      "types": "./dist/CanvasGridSnapPopover/index.d.ts",
+      "default": "./dist/CanvasGridSnapPopover/index.js"
+    },
+    "./CanvasMinimapNavigator": {
+      "source": "./src/CanvasMinimapNavigator/index.ts",
+      "types": "./dist/CanvasMinimapNavigator/index.d.ts",
+      "default": "./dist/CanvasMinimapNavigator/index.js"
+    },
+    "./CanvasZoomFitHud": {
+      "source": "./src/CanvasZoomFitHud/index.ts",
+      "types": "./dist/CanvasZoomFitHud/index.d.ts",
+      "default": "./dist/CanvasZoomFitHud/index.js"
     },
     "./CanvasZoomSafeAreaBar": {
       "source": "./src/CanvasZoomSafeAreaBar/index.ts",
@@ -412,6 +467,11 @@
       "types": "./dist/CohortRetentionGrid/index.d.ts",
       "default": "./dist/CohortRetentionGrid/index.js"
     },
+    "./CollapsibleWidgetGroup": {
+      "source": "./src/CollapsibleWidgetGroup/index.ts",
+      "types": "./dist/CollapsibleWidgetGroup/index.d.ts",
+      "default": "./dist/CollapsibleWidgetGroup/index.js"
+    },
     "./CollectionItemEditor": {
       "source": "./src/CollectionItemEditor/index.ts",
       "types": "./dist/CollectionItemEditor/index.d.ts",
@@ -421,6 +481,11 @@
       "source": "./src/ColorPicker/index.ts",
       "types": "./dist/ColorPicker/index.d.ts",
       "default": "./dist/ColorPicker/index.js"
+    },
+    "./ColorThemePaletteMatrix": {
+      "source": "./src/ColorThemePaletteMatrix/index.ts",
+      "types": "./dist/ColorThemePaletteMatrix/index.d.ts",
+      "default": "./dist/ColorThemePaletteMatrix/index.js"
     },
     "./CombinedDateTimePicker": {
       "source": "./src/CombinedDateTimePicker/index.ts",
@@ -502,6 +567,11 @@
       "types": "./dist/ContextualPopover/index.d.ts",
       "default": "./dist/ContextualPopover/index.js"
     },
+    "./ContinuousProfilerView": {
+      "source": "./src/ContinuousProfilerView/index.ts",
+      "types": "./dist/ContinuousProfilerView/index.d.ts",
+      "default": "./dist/ContinuousProfilerView/index.js"
+    },
     "./ContourDensityPlot": {
       "source": "./src/ContourDensityPlot/index.ts",
       "types": "./dist/ContourDensityPlot/index.d.ts",
@@ -542,6 +612,11 @@
       "types": "./dist/CurrencyInput/index.d.ts",
       "default": "./dist/CurrencyInput/index.js"
     },
+    "./CustomCodeInjectionDrawer": {
+      "source": "./src/CustomCodeInjectionDrawer/index.ts",
+      "types": "./dist/CustomCodeInjectionDrawer/index.d.ts",
+      "default": "./dist/CustomCodeInjectionDrawer/index.js"
+    },
     "./CustomVideoPlayer": {
       "source": "./src/CustomVideoPlayer/index.ts",
       "types": "./dist/CustomVideoPlayer/index.d.ts",
@@ -566,6 +641,11 @@
       "source": "./src/DateTimePicker/index.ts",
       "types": "./dist/DateTimePicker/index.d.ts",
       "default": "./dist/DateTimePicker/index.js"
+    },
+    "./DeepLinkFocusHalo": {
+      "source": "./src/DeepLinkFocusHalo/index.ts",
+      "types": "./dist/DeepLinkFocusHalo/index.d.ts",
+      "default": "./dist/DeepLinkFocusHalo/index.js"
     },
     "./DesktopIconCanvas": {
       "source": "./src/DesktopIconCanvas/index.ts",
@@ -612,6 +692,11 @@
       "types": "./dist/DonutPieChart/index.d.ts",
       "default": "./dist/DonutPieChart/index.js"
     },
+    "./DotVotingSessionBar": {
+      "source": "./src/DotVotingSessionBar/index.ts",
+      "types": "./dist/DotVotingSessionBar/index.d.ts",
+      "default": "./dist/DotVotingSessionBar/index.js"
+    },
     "./DropdownSelect": {
       "source": "./src/DropdownSelect/index.ts",
       "types": "./dist/DropdownSelect/index.d.ts",
@@ -636,6 +721,16 @@
       "source": "./src/DurationInput/index.ts",
       "types": "./dist/DurationInput/index.d.ts",
       "default": "./dist/DurationInput/index.js"
+    },
+    "./DynamicAlignmentGuides": {
+      "source": "./src/DynamicAlignmentGuides/index.ts",
+      "types": "./dist/DynamicAlignmentGuides/index.d.ts",
+      "default": "./dist/DynamicAlignmentGuides/index.js"
+    },
+    "./DynamicCollectionBinder": {
+      "source": "./src/DynamicCollectionBinder/index.ts",
+      "types": "./dist/DynamicCollectionBinder/index.d.ts",
+      "default": "./dist/DynamicCollectionBinder/index.js"
     },
     "./EditablePathBar": {
       "source": "./src/EditablePathBar/index.ts",
@@ -662,6 +757,16 @@
       "types": "./dist/EnvironmentPathEditor/index.d.ts",
       "default": "./dist/EnvironmentPathEditor/index.js"
     },
+    "./ErrorTrackingGrouper": {
+      "source": "./src/ErrorTrackingGrouper/index.ts",
+      "types": "./dist/ErrorTrackingGrouper/index.d.ts",
+      "default": "./dist/ErrorTrackingGrouper/index.js"
+    },
+    "./EventDeploymentOverlay": {
+      "source": "./src/EventDeploymentOverlay/index.ts",
+      "types": "./dist/EventDeploymentOverlay/index.d.ts",
+      "default": "./dist/EventDeploymentOverlay/index.js"
+    },
     "./EventSignalBindingGrid": {
       "source": "./src/EventSignalBindingGrid/index.ts",
       "types": "./dist/EventSignalBindingGrid/index.d.ts",
@@ -681,6 +786,11 @@
       "source": "./src/EyedropperPixelLoupe/index.ts",
       "types": "./dist/EyedropperPixelLoupe/index.d.ts",
       "default": "./dist/EyedropperPixelLoupe/index.js"
+    },
+    "./FacetTagSidebar": {
+      "source": "./src/FacetTagSidebar/index.ts",
+      "types": "./dist/FacetTagSidebar/index.d.ts",
+      "default": "./dist/FacetTagSidebar/index.js"
     },
     "./FacetedFilterBar": {
       "source": "./src/FacetedFilterBar/index.ts",
@@ -727,6 +837,16 @@
       "types": "./dist/FloatingActionButton/index.d.ts",
       "default": "./dist/FloatingActionButton/index.js"
     },
+    "./FloatingBlockToolbar": {
+      "source": "./src/FloatingBlockToolbar/index.ts",
+      "types": "./dist/FloatingBlockToolbar/index.d.ts",
+      "default": "./dist/FloatingBlockToolbar/index.js"
+    },
+    "./FloatingCreationDock": {
+      "source": "./src/FloatingCreationDock/index.ts",
+      "types": "./dist/FloatingCreationDock/index.d.ts",
+      "default": "./dist/FloatingCreationDock/index.js"
+    },
     "./FloatingInspectorPalette": {
       "source": "./src/FloatingInspectorPalette/index.ts",
       "types": "./dist/FloatingInspectorPalette/index.d.ts",
@@ -736,6 +856,11 @@
       "source": "./src/FloatingTableOfContents/index.ts",
       "types": "./dist/FloatingTableOfContents/index.d.ts",
       "default": "./dist/FloatingTableOfContents/index.js"
+    },
+    "./FluidGridSnapCanvas": {
+      "source": "./src/FluidGridSnapCanvas/index.ts",
+      "types": "./dist/FluidGridSnapCanvas/index.d.ts",
+      "default": "./dist/FluidGridSnapCanvas/index.js"
     },
     "./FluidMeshCanvas": {
       "source": "./src/FluidMeshCanvas/index.ts",
@@ -747,15 +872,30 @@
       "types": "./dist/FocusPrismaticRing/index.d.ts",
       "default": "./dist/FocusPrismaticRing/index.js"
     },
+    "./FollowMeBroadcastControl": {
+      "source": "./src/FollowMeBroadcastControl/index.ts",
+      "types": "./dist/FollowMeBroadcastControl/index.d.ts",
+      "default": "./dist/FollowMeBroadcastControl/index.js"
+    },
     "./FormulaSpreadsheetGrid": {
       "source": "./src/FormulaSpreadsheetGrid/index.ts",
       "types": "./dist/FormulaSpreadsheetGrid/index.d.ts",
       "default": "./dist/FormulaSpreadsheetGrid/index.js"
     },
+    "./FrameOutlineDrawer": {
+      "source": "./src/FrameOutlineDrawer/index.ts",
+      "types": "./dist/FrameOutlineDrawer/index.d.ts",
+      "default": "./dist/FrameOutlineDrawer/index.js"
+    },
     "./FrameStepperRateSelector": {
       "source": "./src/FrameStepperRateSelector/index.ts",
       "types": "./dist/FrameStepperRateSelector/index.d.ts",
       "default": "./dist/FrameStepperRateSelector/index.js"
+    },
+    "./FreehandSmartDrawBar": {
+      "source": "./src/FreehandSmartDrawBar/index.ts",
+      "types": "./dist/FreehandSmartDrawBar/index.d.ts",
+      "default": "./dist/FreehandSmartDrawBar/index.js"
     },
     "./FrostedGrainOverlay": {
       "source": "./src/FrostedGrainOverlay/index.ts",
@@ -782,10 +922,20 @@
       "types": "./dist/GestureSurface/index.d.ts",
       "default": "./dist/GestureSurface/index.js"
     },
+    "./GlobalButtonStyleCustomizer": {
+      "source": "./src/GlobalButtonStyleCustomizer/index.ts",
+      "types": "./dist/GlobalButtonStyleCustomizer/index.d.ts",
+      "default": "./dist/GlobalButtonStyleCustomizer/index.js"
+    },
     "./GlobalSearchModal": {
       "source": "./src/GlobalSearchModal/index.ts",
       "types": "./dist/GlobalSearchModal/index.d.ts",
       "default": "./dist/GlobalSearchModal/index.js"
+    },
+    "./GlobalTimeframePicker": {
+      "source": "./src/GlobalTimeframePicker/index.ts",
+      "types": "./dist/GlobalTimeframePicker/index.d.ts",
+      "default": "./dist/GlobalTimeframePicker/index.js"
     },
     "./GradientStopEditor": {
       "source": "./src/GradientStopEditor/index.ts",
@@ -817,6 +967,11 @@
       "types": "./dist/HardwarePortStrip/index.d.ts",
       "default": "./dist/HardwarePortStrip/index.js"
     },
+    "./HeartbeatCheckTile": {
+      "source": "./src/HeartbeatCheckTile/index.ts",
+      "types": "./dist/HeartbeatCheckTile/index.d.ts",
+      "default": "./dist/HeartbeatCheckTile/index.js"
+    },
     "./HexbinDensityPlot": {
       "source": "./src/HexbinDensityPlot/index.ts",
       "types": "./dist/HexbinDensityPlot/index.d.ts",
@@ -842,6 +997,11 @@
       "types": "./dist/HolographicFoilSheen/index.d.ts",
       "default": "./dist/HolographicFoilSheen/index.js"
     },
+    "./HostContainerHexMap": {
+      "source": "./src/HostContainerHexMap/index.ts",
+      "types": "./dist/HostContainerHexMap/index.d.ts",
+      "default": "./dist/HostContainerHexMap/index.js"
+    },
     "./IconButton": {
       "source": "./src/IconButton/index.ts",
       "types": "./dist/IconButton/index.d.ts",
@@ -851,6 +1011,16 @@
       "source": "./src/ImageCropper/index.ts",
       "types": "./dist/ImageCropper/index.d.ts",
       "default": "./dist/ImageCropper/index.js"
+    },
+    "./ImageFocalPointPicker": {
+      "source": "./src/ImageFocalPointPicker/index.ts",
+      "types": "./dist/ImageFocalPointPicker/index.d.ts",
+      "default": "./dist/ImageFocalPointPicker/index.js"
+    },
+    "./IncidentResponderRail": {
+      "source": "./src/IncidentResponderRail/index.ts",
+      "types": "./dist/IncidentResponderRail/index.d.ts",
+      "default": "./dist/IncidentResponderRail/index.js"
     },
     "./InlineCopyTrigger": {
       "source": "./src/InlineCopyTrigger/index.ts",
@@ -867,6 +1037,11 @@
       "types": "./dist/InlineEditableField/index.d.ts",
       "default": "./dist/InlineEditableField/index.js"
     },
+    "./InsertionDropIndicator": {
+      "source": "./src/InsertionDropIndicator/index.ts",
+      "types": "./dist/InsertionDropIndicator/index.d.ts",
+      "default": "./dist/InsertionDropIndicator/index.js"
+    },
     "./InteractiveLegend": {
       "source": "./src/InteractiveLegend/index.ts",
       "types": "./dist/InteractiveLegend/index.d.ts",
@@ -881,6 +1056,11 @@
       "source": "./src/InternationalPhoneInput/index.ts",
       "types": "./dist/InternationalPhoneInput/index.d.ts",
       "default": "./dist/InternationalPhoneInput/index.js"
+    },
+    "./InvestigationNotebook": {
+      "source": "./src/InvestigationNotebook/index.ts",
+      "types": "./dist/InvestigationNotebook/index.d.ts",
+      "default": "./dist/InvestigationNotebook/index.js"
     },
     "./IridescentRimSurface": {
       "source": "./src/IridescentRimSurface/index.ts",
@@ -911,6 +1091,11 @@
       "source": "./src/KpiMetricCard/index.ts",
       "types": "./dist/KpiMetricCard/index.d.ts",
       "default": "./dist/KpiMetricCard/index.js"
+    },
+    "./LaserPointerTrail": {
+      "source": "./src/LaserPointerTrail/index.ts",
+      "types": "./dist/LaserPointerTrail/index.d.ts",
+      "default": "./dist/LaserPointerTrail/index.js"
     },
     "./LayerBlendStack": {
       "source": "./src/LayerBlendStack/index.ts",
@@ -967,6 +1152,21 @@
       "types": "./dist/LockScreenOverlay/index.d.ts",
       "default": "./dist/LockScreenOverlay/index.js"
     },
+    "./LogContextDrawer": {
+      "source": "./src/LogContextDrawer/index.ts",
+      "types": "./dist/LogContextDrawer/index.d.ts",
+      "default": "./dist/LogContextDrawer/index.js"
+    },
+    "./LogExplorerLiveTail": {
+      "source": "./src/LogExplorerLiveTail/index.ts",
+      "types": "./dist/LogExplorerLiveTail/index.d.ts",
+      "default": "./dist/LogExplorerLiveTail/index.js"
+    },
+    "./LogPatternClusterer": {
+      "source": "./src/LogPatternClusterer/index.ts",
+      "types": "./dist/LogPatternClusterer/index.d.ts",
+      "default": "./dist/LogPatternClusterer/index.js"
+    },
     "./LollipopChart": {
       "source": "./src/LollipopChart/index.ts",
       "types": "./dist/LollipopChart/index.d.ts",
@@ -1017,6 +1217,11 @@
       "types": "./dist/MeasurementUnitInput/index.d.ts",
       "default": "./dist/MeasurementUnitInput/index.js"
     },
+    "./MediaAssetLibraryDrawer": {
+      "source": "./src/MediaAssetLibraryDrawer/index.ts",
+      "types": "./dist/MediaAssetLibraryDrawer/index.d.ts",
+      "default": "./dist/MediaAssetLibraryDrawer/index.js"
+    },
     "./MediaLightbox": {
       "source": "./src/MediaLightbox/index.ts",
       "types": "./dist/MediaLightbox/index.d.ts",
@@ -1037,10 +1242,20 @@
       "types": "./dist/MetaballFluidBackdrop/index.d.ts",
       "default": "./dist/MetaballFluidBackdrop/index.js"
     },
+    "./MetricTagQueryBuilder": {
+      "source": "./src/MetricTagQueryBuilder/index.ts",
+      "types": "./dist/MetricTagQueryBuilder/index.d.ts",
+      "default": "./dist/MetricTagQueryBuilder/index.js"
+    },
     "./MillerColumnsBrowser": {
       "source": "./src/MillerColumnsBrowser/index.ts",
       "types": "./dist/MillerColumnsBrowser/index.d.ts",
       "default": "./dist/MillerColumnsBrowser/index.js"
+    },
+    "./MindMapBranchNode": {
+      "source": "./src/MindMapBranchNode/index.ts",
+      "types": "./dist/MindMapBranchNode/index.d.ts",
+      "default": "./dist/MindMapBranchNode/index.js"
     },
     "./MinimizedWindowTray": {
       "source": "./src/MinimizedWindowTray/index.ts",
@@ -1056,6 +1271,11 @@
       "source": "./src/ModelParameterSwitcher/index.ts",
       "types": "./dist/ModelParameterSwitcher/index.d.ts",
       "default": "./dist/ModelParameterSwitcher/index.js"
+    },
+    "./MonitorStatusMatrix": {
+      "source": "./src/MonitorStatusMatrix/index.ts",
+      "types": "./dist/MonitorStatusMatrix/index.d.ts",
+      "default": "./dist/MonitorStatusMatrix/index.js"
     },
     "./MonthQuarterYearPicker": {
       "source": "./src/MonthQuarterYearPicker/index.ts",
@@ -1097,6 +1317,11 @@
       "types": "./dist/MultiTrackTimeline/index.d.ts",
       "default": "./dist/MultiTrackTimeline/index.js"
     },
+    "./MultiplayerCursorChat": {
+      "source": "./src/MultiplayerCursorChat/index.ts",
+      "types": "./dist/MultiplayerCursorChat/index.d.ts",
+      "default": "./dist/MultiplayerCursorChat/index.js"
+    },
     "./NetworkForceGraph": {
       "source": "./src/NetworkForceGraph/index.ts",
       "types": "./dist/NetworkForceGraph/index.d.ts",
@@ -1131,6 +1356,11 @@
       "source": "./src/ObjectPropertyGrid/index.ts",
       "types": "./dist/ObjectPropertyGrid/index.d.ts",
       "default": "./dist/ObjectPropertyGrid/index.js"
+    },
+    "./ObjectTypeTransformer": {
+      "source": "./src/ObjectTypeTransformer/index.ts",
+      "types": "./dist/ObjectTypeTransformer/index.d.ts",
+      "default": "./dist/ObjectTypeTransformer/index.js"
     },
     "./OpticalCard": {
       "source": "./src/OpticalCard/index.ts",
@@ -1216,6 +1446,11 @@
       "source": "./src/PerAppAudioMixer/index.ts",
       "types": "./dist/PerAppAudioMixer/index.d.ts",
       "default": "./dist/PerAppAudioMixer/index.js"
+    },
+    "./PeriodChangeWidget": {
+      "source": "./src/PeriodChangeWidget/index.ts",
+      "types": "./dist/PeriodChangeWidget/index.d.ts",
+      "default": "./dist/PeriodChangeWidget/index.js"
     },
     "./PermissionsSharingMatrix": {
       "source": "./src/PermissionsSharingMatrix/index.ts",
@@ -1322,6 +1557,11 @@
       "types": "./dist/PropertyGrid/index.d.ts",
       "default": "./dist/PropertyGrid/index.js"
     },
+    "./PublishScheduleStatusBar": {
+      "source": "./src/PublishScheduleStatusBar/index.ts",
+      "types": "./dist/PublishScheduleStatusBar/index.d.ts",
+      "default": "./dist/PublishScheduleStatusBar/index.js"
+    },
     "./PullToRefresh": {
       "source": "./src/PullToRefresh/index.ts",
       "types": "./dist/PullToRefresh/index.d.ts",
@@ -1331,6 +1571,11 @@
       "source": "./src/QuadrantMatrix/index.ts",
       "types": "./dist/QuadrantMatrix/index.d.ts",
       "default": "./dist/QuadrantMatrix/index.js"
+    },
+    "./QueryThresholdKpiTile": {
+      "source": "./src/QueryThresholdKpiTile/index.ts",
+      "types": "./dist/QueryThresholdKpiTile/index.d.ts",
+      "default": "./dist/QueryThresholdKpiTile/index.js"
     },
     "./QuickLookPreviewer": {
       "source": "./src/QuickLookPreviewer/index.ts",
@@ -1361,6 +1606,11 @@
       "source": "./src/RangeSlider/index.ts",
       "types": "./dist/RangeSlider/index.d.ts",
       "default": "./dist/RangeSlider/index.js"
+    },
+    "./RankedBreakdownList": {
+      "source": "./src/RankedBreakdownList/index.ts",
+      "types": "./dist/RankedBreakdownList/index.d.ts",
+      "default": "./dist/RankedBreakdownList/index.js"
     },
     "./RatingControl": {
       "source": "./src/RatingControl/index.ts",
@@ -1477,6 +1727,31 @@
       "types": "./dist/SecretKeyField/index.d.ts",
       "default": "./dist/SecretKeyField/index.js"
     },
+    "./SectionBackgroundInspector": {
+      "source": "./src/SectionBackgroundInspector/index.ts",
+      "types": "./dist/SectionBackgroundInspector/index.d.ts",
+      "default": "./dist/SectionBackgroundInspector/index.js"
+    },
+    "./SectionBlockOutlineTree": {
+      "source": "./src/SectionBlockOutlineTree/index.ts",
+      "types": "./dist/SectionBlockOutlineTree/index.d.ts",
+      "default": "./dist/SectionBlockOutlineTree/index.js"
+    },
+    "./SectionShapeDividerPicker": {
+      "source": "./src/SectionShapeDividerPicker/index.ts",
+      "types": "./dist/SectionShapeDividerPicker/index.d.ts",
+      "default": "./dist/SectionShapeDividerPicker/index.js"
+    },
+    "./SectionTemplateCatalog": {
+      "source": "./src/SectionTemplateCatalog/index.ts",
+      "types": "./dist/SectionTemplateCatalog/index.d.ts",
+      "default": "./dist/SectionTemplateCatalog/index.js"
+    },
+    "./SectionWrapperActionBar": {
+      "source": "./src/SectionWrapperActionBar/index.ts",
+      "types": "./dist/SectionWrapperActionBar/index.d.ts",
+      "default": "./dist/SectionWrapperActionBar/index.js"
+    },
     "./SegmentedControl": {
       "source": "./src/SegmentedControl/index.ts",
       "types": "./dist/SegmentedControl/index.d.ts",
@@ -1486,6 +1761,26 @@
       "source": "./src/SegmentedGlassProgress/index.ts",
       "types": "./dist/SegmentedGlassProgress/index.d.ts",
       "default": "./dist/SegmentedGlassProgress/index.js"
+    },
+    "./SelectPanModeSwitcher": {
+      "source": "./src/SelectPanModeSwitcher/index.ts",
+      "types": "./dist/SelectPanModeSwitcher/index.d.ts",
+      "default": "./dist/SelectPanModeSwitcher/index.js"
+    },
+    "./SeoOgCardPreviewer": {
+      "source": "./src/SeoOgCardPreviewer/index.ts",
+      "types": "./dist/SeoOgCardPreviewer/index.d.ts",
+      "default": "./dist/SeoOgCardPreviewer/index.js"
+    },
+    "./ServiceDependencyMap": {
+      "source": "./src/ServiceDependencyMap/index.ts",
+      "types": "./dist/ServiceDependencyMap/index.d.ts",
+      "default": "./dist/ServiceDependencyMap/index.js"
+    },
+    "./ServiceRedMetricsCard": {
+      "source": "./src/ServiceRedMetricsCard/index.ts",
+      "types": "./dist/ServiceRedMetricsCard/index.d.ts",
+      "default": "./dist/ServiceRedMetricsCard/index.js"
     },
     "./ServiceTopologyMap": {
       "source": "./src/ServiceTopologyMap/index.ts",
@@ -1501,6 +1796,11 @@
       "source": "./src/SharedElementTransition/index.ts",
       "types": "./dist/SharedElementTransition/index.d.ts",
       "default": "./dist/SharedElementTransition/index.js"
+    },
+    "./SharedWorkshopTimer": {
+      "source": "./src/SharedWorkshopTimer/index.ts",
+      "types": "./dist/SharedWorkshopTimer/index.d.ts",
+      "default": "./dist/SharedWorkshopTimer/index.js"
     },
     "./ShoppingCartDrawer": {
       "source": "./src/ShoppingCartDrawer/index.ts",
@@ -1522,6 +1822,11 @@
       "types": "./dist/SignaturePad/index.d.ts",
       "default": "./dist/SignaturePad/index.js"
     },
+    "./SitePageTreeManager": {
+      "source": "./src/SitePageTreeManager/index.ts",
+      "types": "./dist/SitePageTreeManager/index.d.ts",
+      "default": "./dist/SitePageTreeManager/index.js"
+    },
     "./SkeletonLoader": {
       "source": "./src/SkeletonLoader/index.ts",
       "types": "./dist/SkeletonLoader/index.d.ts",
@@ -1542,6 +1847,11 @@
       "types": "./dist/SlideOverSheet/index.d.ts",
       "default": "./dist/SlideOverSheet/index.js"
     },
+    "./SloErrorBudgetTracker": {
+      "source": "./src/SloErrorBudgetTracker/index.ts",
+      "types": "./dist/SloErrorBudgetTracker/index.d.ts",
+      "default": "./dist/SloErrorBudgetTracker/index.js"
+    },
     "./SlopegraphChart": {
       "source": "./src/SlopegraphChart/index.ts",
       "types": "./dist/SlopegraphChart/index.d.ts",
@@ -1556,6 +1866,11 @@
       "source": "./src/SmallMultiplesGrid/index.ts",
       "types": "./dist/SmallMultiplesGrid/index.d.ts",
       "default": "./dist/SmallMultiplesGrid/index.js"
+    },
+    "./SmartConnectorAnchors": {
+      "source": "./src/SmartConnectorAnchors/index.ts",
+      "types": "./dist/SmartConnectorAnchors/index.d.ts",
+      "default": "./dist/SmartConnectorAnchors/index.js"
     },
     "./SnapZoneOverlay": {
       "source": "./src/SnapZoneOverlay/index.ts",
@@ -1572,10 +1887,25 @@
       "types": "./dist/SparklineChart/index.d.ts",
       "default": "./dist/SparklineChart/index.js"
     },
+    "./SpatialCardEmbed": {
+      "source": "./src/SpatialCardEmbed/index.ts",
+      "types": "./dist/SpatialCardEmbed/index.d.ts",
+      "default": "./dist/SpatialCardEmbed/index.js"
+    },
+    "./SpatialCommentPinFilter": {
+      "source": "./src/SpatialCommentPinFilter/index.ts",
+      "types": "./dist/SpatialCommentPinFilter/index.d.ts",
+      "default": "./dist/SpatialCommentPinFilter/index.js"
+    },
     "./SpatialDepthDeck": {
       "source": "./src/SpatialDepthDeck/index.ts",
       "types": "./dist/SpatialDepthDeck/index.d.ts",
       "default": "./dist/SpatialDepthDeck/index.js"
+    },
+    "./SpatialPresentationPlayer": {
+      "source": "./src/SpatialPresentationPlayer/index.ts",
+      "types": "./dist/SpatialPresentationPlayer/index.d.ts",
+      "default": "./dist/SpatialPresentationPlayer/index.js"
     },
     "./SpeedDialButton": {
       "source": "./src/SpeedDialButton/index.ts",
@@ -1601,6 +1931,11 @@
       "source": "./src/SpringEasingPicker/index.ts",
       "types": "./dist/SpringEasingPicker/index.d.ts",
       "default": "./dist/SpringEasingPicker/index.js"
+    },
+    "./StampReactionEmoteWheel": {
+      "source": "./src/StampReactionEmoteWheel/index.ts",
+      "types": "./dist/StampReactionEmoteWheel/index.d.ts",
+      "default": "./dist/StampReactionEmoteWheel/index.js"
     },
     "./StatefulAsyncButton": {
       "source": "./src/StatefulAsyncButton/index.ts",
@@ -1632,6 +1967,11 @@
       "types": "./dist/StickyActionBar/index.d.ts",
       "default": "./dist/StickyActionBar/index.js"
     },
+    "./StickyNoteBulkCreator": {
+      "source": "./src/StickyNoteBulkCreator/index.ts",
+      "types": "./dist/StickyNoteBulkCreator/index.d.ts",
+      "default": "./dist/StickyNoteBulkCreator/index.js"
+    },
     "./StreamingTokenReveal": {
       "source": "./src/StreamingTokenReveal/index.ts",
       "types": "./dist/StreamingTokenReveal/index.d.ts",
@@ -1661,6 +2001,21 @@
       "source": "./src/SwipeableActionRow/index.ts",
       "types": "./dist/SwipeableActionRow/index.d.ts",
       "default": "./dist/SwipeableActionRow/index.js"
+    },
+    "./SyncedSectionManager": {
+      "source": "./src/SyncedSectionManager/index.ts",
+      "types": "./dist/SyncedSectionManager/index.d.ts",
+      "default": "./dist/SyncedSectionManager/index.js"
+    },
+    "./SynchronizedCrosshairBar": {
+      "source": "./src/SynchronizedCrosshairBar/index.ts",
+      "types": "./dist/SynchronizedCrosshairBar/index.d.ts",
+      "default": "./dist/SynchronizedCrosshairBar/index.js"
+    },
+    "./SyntheticStepViewer": {
+      "source": "./src/SyntheticStepViewer/index.ts",
+      "types": "./dist/SyntheticStepViewer/index.d.ts",
+      "default": "./dist/SyntheticStepViewer/index.js"
     },
     "./SystemAboutCard": {
       "source": "./src/SystemAboutCard/index.ts",
@@ -1711,6 +2066,11 @@
       "source": "./src/TearOffMenu/index.ts",
       "types": "./dist/TearOffMenu/index.d.ts",
       "default": "./dist/TearOffMenu/index.js"
+    },
+    "./TemplateVariableBar": {
+      "source": "./src/TemplateVariableBar/index.ts",
+      "types": "./dist/TemplateVariableBar/index.d.ts",
+      "default": "./dist/TemplateVariableBar/index.js"
     },
     "./TerminalEmulator": {
       "source": "./src/TerminalEmulator/index.ts",
@@ -1797,6 +2157,11 @@
       "types": "./dist/TopNavBar/index.d.ts",
       "default": "./dist/TopNavBar/index.js"
     },
+    "./TraceWaterfallInspector": {
+      "source": "./src/TraceWaterfallInspector/index.ts",
+      "types": "./dist/TraceWaterfallInspector/index.d.ts",
+      "default": "./dist/TraceWaterfallInspector/index.js"
+    },
     "./TrackHeaderStrip": {
       "source": "./src/TrackHeaderStrip/index.ts",
       "types": "./dist/TrackHeaderStrip/index.d.ts",
@@ -1837,10 +2202,25 @@
       "types": "./dist/TriStateCheckbox/index.d.ts",
       "default": "./dist/TriStateCheckbox/index.js"
     },
+    "./TwoTierObjectLock": {
+      "source": "./src/TwoTierObjectLock/index.ts",
+      "types": "./dist/TwoTierObjectLock/index.d.ts",
+      "default": "./dist/TwoTierObjectLock/index.js"
+    },
+    "./TypographyPairingPicker": {
+      "source": "./src/TypographyPairingPicker/index.ts",
+      "types": "./dist/TypographyPairingPicker/index.d.ts",
+      "default": "./dist/TypographyPairingPicker/index.js"
+    },
     "./UptimeStatusBar": {
       "source": "./src/UptimeStatusBar/index.ts",
       "types": "./dist/UptimeStatusBar/index.d.ts",
       "default": "./dist/UptimeStatusBar/index.js"
+    },
+    "./UrlRedirectMappingTable": {
+      "source": "./src/UrlRedirectMappingTable/index.ts",
+      "types": "./dist/UrlRedirectMappingTable/index.d.ts",
+      "default": "./dist/UrlRedirectMappingTable/index.js"
     },
     "./ValueOverrideIndicator": {
       "source": "./src/ValueOverrideIndicator/index.ts",

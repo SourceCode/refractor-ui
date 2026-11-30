@@ -86,7 +86,13 @@ export type DocsCategoryFilter =
   | 'property-sheets-dialogs'
   | 'property-inspectors-editors'
   | 'visual-form-designers'
-  | 'ide-build-debugging';
+  | 'ide-build-debugging'
+  | 'observability-metrics'
+  | 'logs-apm-incidents'
+  | 'visual-page-builder'
+  | 'site-styles-publishing-seo'
+  | 'infinite-canvas-primitives'
+  | 'spatial-multiplayer-facilitation';
 
 export type DocsPageSection =
   | 'catalog'

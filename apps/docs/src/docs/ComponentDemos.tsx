@@ -29,15 +29,18 @@ import { GradientAiGlowFxDemos } from './demos/GradientAiGlowFxDemos';
 import { HardwareHudsOverlaysDemos } from './demos/HardwareHudsOverlaysDemos';
 import { HardwareIotTactileDemos } from './demos/HardwareIotTactileDemos';
 import { IdeBuildDebuggingDemos } from './demos/IdeBuildDebuggingDemos';
+import { InfiniteCanvasPrimitivesDemos } from './demos/InfiniteCanvasPrimitivesDemos';
 import { KpiTelemetryChartsDemos } from './demos/KpiTelemetryChartsDemos';
 import { LayoutDemos } from './demos/LayoutDemos';
 import { LoadersSkeletonsTransitionsDemos } from './demos/LoadersSkeletonsTransitionsDemos';
+import { LogsApmIncidentsDemos } from './demos/LogsApmIncidentsDemos';
 import { MediaSpatialDemos } from './demos/MediaSpatialDemos';
 import { MenusLaunchersDemos } from './demos/MenusLaunchersDemos';
 import { MobileUtilitiesDemos } from './demos/MobileUtilitiesDemos';
 import { MotionGesturesScrollDemos } from './demos/MotionGesturesScrollDemos';
 import { MultiAgentDemos } from './demos/MultiAgentDemos';
 import { NumberCurrencyDemos } from './demos/NumberCurrencyDemos';
+import { ObservabilityMetricsDemos } from './demos/ObservabilityMetricsDemos';
 import { ObservabilityWidgetsDemos } from './demos/ObservabilityWidgetsDemos';
 import { OpticalMaterialA11yDxDemos } from './demos/OpticalMaterialA11yDxDemos';
 import { PartToWholeChartsDemos } from './demos/PartToWholeChartsDemos';
@@ -50,12 +53,15 @@ import { ScientificChartsDemos } from './demos/ScientificChartsDemos';
 import { SearchDemos } from './demos/SearchDemos';
 import { SecurityAuthDemos } from './demos/SecurityAuthDemos';
 import { ShaderOpticalFxDemos } from './demos/ShaderOpticalFxDemos';
+import { SiteStylesPublishingSeoDemos } from './demos/SiteStylesPublishingSeoDemos';
+import { SpatialMultiplayerFacilitationDemos } from './demos/SpatialMultiplayerFacilitationDemos';
 import { StatisticalChartsDemos } from './demos/StatisticalChartsDemos';
 import { SystemTrayControlCenterDemos } from './demos/SystemTrayControlCenterDemos';
 import { TimelineSequencingDemos } from './demos/TimelineSequencingDemos';
 import { TransportPlaybackDemos } from './demos/TransportPlaybackDemos';
 import { ViewportExportDemos } from './demos/ViewportExportDemos';
 import { VisualFormDesignersDemos } from './demos/VisualFormDesignersDemos';
+import { VisualPageBuilderDemos } from './demos/VisualPageBuilderDemos';
 import { WindowAnatomyControlsDemos } from './demos/WindowAnatomyControlsDemos';
 import { WindowManagementTilingDemos } from './demos/WindowManagementTilingDemos';
 
@@ -576,6 +582,100 @@ const IDE_BUILD_DEBUGGING_IDS = new Set([
   'object-browser-explorer',
 ]);
 
+const OBSERVABILITY_METRICS_IDS = new Set([
+  'host-container-hex-map',
+  'global-timeframe-picker',
+  'template-variable-bar',
+  'query-threshold-kpi-tile',
+  'ranked-breakdown-list',
+  'period-change-widget',
+  'metric-tag-query-builder',
+]);
+
+const LOGS_APM_INCIDENTS_IDS = new Set([
+  'log-explorer-live-tail',
+  'log-pattern-clusterer',
+  'event-deployment-overlay',
+  'log-context-drawer',
+  'facet-tag-sidebar',
+  'service-red-metrics-card',
+  'trace-waterfall-inspector',
+  'continuous-profiler-view',
+  'error-tracking-grouper',
+  'service-dependency-map',
+  'slo-error-budget-tracker',
+  'monitor-status-matrix',
+  'heartbeat-check-tile',
+  'synthetic-step-viewer',
+  'incident-responder-rail',
+  'investigation-notebook',
+  'synchronized-crosshair-bar',
+  'collapsible-widget-group',
+]);
+
+const VISUAL_PAGE_BUILDER_IDS = new Set([
+  'fluid-grid-snap-canvas',
+  'section-wrapper-action-bar',
+  'insertion-drop-indicator',
+  'floating-block-toolbar',
+  'box-model-spacing-editor',
+  'image-focal-point-picker',
+  'breakpoint-viewport-switcher',
+  'section-block-outline-tree',
+  'section-template-catalog',
+  'block-picker-popover',
+  'site-page-tree-manager',
+  'dynamic-collection-binder',
+  'synced-section-manager',
+]);
+
+const SITE_STYLES_PUBLISHING_SEO_IDS = new Set([
+  'color-theme-palette-matrix',
+  'typography-pairing-picker',
+  'global-button-style-customizer',
+  'section-background-inspector',
+  'section-shape-divider-picker',
+  'custom-code-injection-drawer',
+  'publish-schedule-status-bar',
+  'seo-og-card-previewer',
+  'media-asset-library-drawer',
+  'url-redirect-mapping-table',
+  'a11y-contrast-audit-panel',
+]);
+
+const INFINITE_CANVAS_PRIMITIVES_IDS = new Set([
+  'canvas-minimap-navigator',
+  'canvas-zoom-fit-hud',
+  'select-pan-mode-switcher',
+  'frame-outline-drawer',
+  'canvas-grid-snap-popover',
+  'deep-link-focus-halo',
+  'floating-creation-dock',
+  'sticky-note-bulk-creator',
+  'smart-connector-anchors',
+  'artboard-frame-container',
+  'freehand-smart-draw-bar',
+  'mind-map-branch-node',
+  'spatial-card-embed',
+]);
+
+const SPATIAL_MULTIPLAYER_FACILITATION_IDS = new Set([
+  'auto-tidy-grid-handles',
+  'dynamic-alignment-guides',
+  'affinity-cluster-action',
+  'two-tier-object-lock',
+  'object-type-transformer',
+  'laser-pointer-trail',
+  'multiplayer-cursor-chat',
+  'follow-me-broadcast-control',
+  'shared-workshop-timer',
+  'dot-voting-session-bar',
+  'blind-brainstorm-toggle',
+  'spatial-presentation-player',
+  'spatial-comment-pin-filter',
+  'stamp-reaction-emote-wheel',
+]);
+
 export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   if (LAYOUT_IDS.has(componentId)) {
     return <LayoutDemos componentId={componentId} />;
@@ -753,6 +853,24 @@ export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   }
   if (IDE_BUILD_DEBUGGING_IDS.has(componentId)) {
     return <IdeBuildDebuggingDemos componentId={componentId} />;
+  }
+  if (OBSERVABILITY_METRICS_IDS.has(componentId)) {
+    return <ObservabilityMetricsDemos componentId={componentId} />;
+  }
+  if (LOGS_APM_INCIDENTS_IDS.has(componentId)) {
+    return <LogsApmIncidentsDemos componentId={componentId} />;
+  }
+  if (VISUAL_PAGE_BUILDER_IDS.has(componentId)) {
+    return <VisualPageBuilderDemos componentId={componentId} />;
+  }
+  if (SITE_STYLES_PUBLISHING_SEO_IDS.has(componentId)) {
+    return <SiteStylesPublishingSeoDemos componentId={componentId} />;
+  }
+  if (INFINITE_CANVAS_PRIMITIVES_IDS.has(componentId)) {
+    return <InfiniteCanvasPrimitivesDemos componentId={componentId} />;
+  }
+  if (SPATIAL_MULTIPLAYER_FACILITATION_IDS.has(componentId)) {
+    return <SpatialMultiplayerFacilitationDemos componentId={componentId} />;
   }
   return <CoreDemos componentId={componentId} />;
 }

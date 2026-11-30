@@ -72,6 +72,12 @@ const CANONICAL_CATEGORY_ORDER = [
   'Property Inspectors & Type Editors',
   'Visual Form Designers & Component Configuration',
   'IDE Build, Environment & Debugging Panels',
+  'Observability & Metric Dashboards',
+  'Log Management, APM & Incident Ops',
+  'Visual Page Builder & Section Blocks',
+  'Site Styles, Publishing & SEO',
+  'Infinite Canvas & Spatial Primitives',
+  'Spatial Organization & Multiplayer Facilitation',
 ];
 
 const DOC_TOPICS = {

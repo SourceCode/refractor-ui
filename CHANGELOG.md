@@ -7,6 +7,39 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.62.0] - 2026-11-30
+
+### Added
+- **Infinite Canvas, Spatial Primitives & Multiplayer Facilitation Suite (27 new components — 458 total across 71 categories, `REF-6201`–`REF-6228`):**
+  - *Viewport, Pan & Spatial Navigation (6):* `CanvasMinimapNavigator`, `CanvasZoomFitHud`, `SelectPanModeSwitcher`, `FrameOutlineDrawer`, `CanvasGridSnapPopover`, `DeepLinkFocusHalo`.
+  - *Creation Tools & Spatial Primitives (7):* `FloatingCreationDock`, `StickyNoteBulkCreator`, `SmartConnectorAnchors`, `ArtboardFrameContainer`, `FreehandSmartDrawBar`, `MindMapBranchNode`, `SpatialCardEmbed`.
+  - *Object Manipulation & Spatial Organization (6):* `AutoTidyGridHandles`, `DynamicAlignmentGuides`, `AffinityClusterAction`, `TwoTierObjectLock`, `ObjectTypeTransformer`, `LaserPointerTrail`.
+  - *Facilitation, Multiplayer & Presentation Controls (8):* `MultiplayerCursorChat`, `FollowMeBroadcastControl`, `SharedWorkshopTimer`, `DotVotingSessionBar`, `BlindBrainstormToggle`, `SpatialPresentationPlayer`, `SpatialCommentPinFilter`, `StampReactionEmoteWheel`.
+- **Epics, Releases & Tickets Backlog (`docs/roadmap/v1.60.0-v1.62.0-observability-builder-whiteboard-backlog.md`):**
+  - Added full 3-release (`v1.60.0`–`v1.62.0`), 13-epic (`E16`–`E28`), 78-ticket (`REF-6001`–`REF-6228`) specification.
+
+### Changed
+- Expanded `apps/docs` interactive Workbench with 6 new demo suites (`ObservabilityMetricsDemos`, `LogsApmIncidentsDemos`, `VisualPageBuilderDemos`, `SiteStylesPublishingSeoDemos`, `InfiniteCanvasPrimitivesDemos`, `SpatialMultiplayerFacilitationDemos`), updated `registry.ts`, `ComponentDemos.tsx`, `DocsGuides.tsx`, `index.html`, `@refractor-ui/cli` (**71 categories**), `responsive.matrix.test.tsx`, and `README.md` for all **458 components**.
+
+## [1.61.0] - 2026-11-30
+
+### Added
+- **Visual Website Builder, Global Styles, Publishing & SEO Suite (24 new components, `REF-6101`–`REF-6124`):**
+  - *Canvas, Grid & Block Manipulation (7):* `FluidGridSnapCanvas`, `SectionWrapperActionBar`, `InsertionDropIndicator`, `FloatingBlockToolbar`, `BoxModelSpacingEditor`, `ImageFocalPointPicker`, `BreakpointViewportSwitcher`.
+  - *Page Structure, Sections & Templates (6):* `SectionBlockOutlineTree`, `SectionTemplateCatalog`, `BlockPickerPopover`, `SitePageTreeManager`, `DynamicCollectionBinder`, `SyncedSectionManager`.
+  - *Global Site Styles & Theme Controls (6):* `ColorThemePaletteMatrix`, `TypographyPairingPicker`, `GlobalButtonStyleCustomizer`, `SectionBackgroundInspector`, `SectionShapeDividerPicker`, `CustomCodeInjectionDrawer`.
+  - *Publishing, Preview & SEO Utilities (5):* `PublishScheduleStatusBar`, `SeoOgCardPreviewer`, `MediaAssetLibraryDrawer`, `UrlRedirectMappingTable`, `A11yContrastAuditPanel`.
+
+## [1.60.0] - 2026-11-30
+
+### Added
+- **Infrastructure Observability, Log Management, APM & Incident Ops Suite (25 new components, `REF-6001`–`REF-6025`):**
+  - *Infrastructure & Metric Dashboard Widgets (7):* `HostContainerHexMap`, `GlobalTimeframePicker`, `TemplateVariableBar`, `QueryThresholdKpiTile`, `RankedBreakdownList`, `PeriodChangeWidget`, `MetricTagQueryBuilder`.
+  - *Log Management & Event Correlation (5):* `LogExplorerLiveTail`, `LogPatternClusterer`, `EventDeploymentOverlay`, `LogContextDrawer`, `FacetTagSidebar`.
+  - *APM, Traces & Continuous Profiling (5):* `ServiceRedMetricsCard`, `TraceWaterfallInspector`, `ContinuousProfilerView`, `ErrorTrackingGrouper`, `ServiceDependencyMap`.
+  - *Monitors, SLOs & Incident Management (5):* `SloErrorBudgetTracker`, `MonitorStatusMatrix`, `HeartbeatCheckTile`, `SyntheticStepViewer`, `IncidentResponderRail`.
+  - *Investigation & Dashboard Composition (3):* `InvestigationNotebook`, `SynchronizedCrosshairBar`, `CollapsibleWidgetGroup`.
+
 ## [1.59.0] - 2026-11-30
 
 ### Added
