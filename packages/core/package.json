@@ -1,7 +1,7 @@
 {
   "name": "@refractor-ui/core",
-  "version": "1.62.2",
-  "description": "Refractor Optical Glass UI Kit Ã¢â‚¬â€ open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
+  "version": "1.63.0",
+  "description": "Refractor Optical Glass UI Kit ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â open-internals React 19 accessible optical-glass components and dual-mode cascade theme engine.",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
@@ -2336,6 +2336,138 @@
       "source": "./src/WorkspaceStatusBar/index.ts",
       "types": "./dist/WorkspaceStatusBar/index.d.ts",
       "default": "./dist/WorkspaceStatusBar/index.js"
+    },
+    "./ActionsMacroRecorderPanel": {
+      "types": "./dist/ActionsMacroRecorderPanel/index.d.ts",
+      "import": "./dist/ActionsMacroRecorderPanel/index.js"
+    },
+    "./ColorBalanceSplitToning": {
+      "types": "./dist/ColorBalanceSplitToning/index.d.ts",
+      "import": "./dist/ColorBalanceSplitToning/index.js"
+    },
+    "./ColorHarmonySpectrumWheel": {
+      "types": "./dist/ColorHarmonySpectrumWheel/index.d.ts",
+      "import": "./dist/ColorHarmonySpectrumWheel/index.js"
+    },
+    "./ConditionalFormattingRuleBuilder": {
+      "types": "./dist/ConditionalFormattingRuleBuilder/index.d.ts",
+      "import": "./dist/ConditionalFormattingRuleBuilder/index.js"
+    },
+    "./ContextualTaskBar": {
+      "types": "./dist/ContextualTaskBar/index.d.ts",
+      "import": "./dist/ContextualTaskBar/index.js"
+    },
+    "./DataLinkingFieldsInspector": {
+      "types": "./dist/DataLinkingFieldsInspector/index.d.ts",
+      "import": "./dist/DataLinkingFieldsInspector/index.js"
+    },
+    "./ForegroundBackgroundColorWell": {
+      "types": "./dist/ForegroundBackgroundColorWell/index.d.ts",
+      "import": "./dist/ForegroundBackgroundColorWell/index.js"
+    },
+    "./FrameAnimationStrip": {
+      "types": "./dist/FrameAnimationStrip/index.d.ts",
+      "import": "./dist/FrameAnimationStrip/index.js"
+    },
+    "./FrameTweeningGenerator": {
+      "types": "./dist/FrameTweeningGenerator/index.d.ts",
+      "import": "./dist/FrameTweeningGenerator/index.js"
+    },
+    "./FreeTransformWarpGridBar": {
+      "types": "./dist/FreeTransformWarpGridBar/index.d.ts",
+      "import": "./dist/FreeTransformWarpGridBar/index.js"
+    },
+    "./HistoryStatesSnapshotScrubber": {
+      "types": "./dist/HistoryStatesSnapshotScrubber/index.d.ts",
+      "import": "./dist/HistoryStatesSnapshotScrubber/index.js"
+    },
+    "./HotspotStateLayerManager": {
+      "types": "./dist/HotspotStateLayerManager/index.d.ts",
+      "import": "./dist/HotspotStateLayerManager/index.js"
+    },
+    "./HueSaturationRangePanel": {
+      "types": "./dist/HueSaturationRangePanel/index.d.ts",
+      "import": "./dist/HueSaturationRangePanel/index.js"
+    },
+    "./LayerStylesFxStack": {
+      "types": "./dist/LayerStylesFxStack/index.d.ts",
+      "import": "./dist/LayerStylesFxStack/index.js"
+    },
+    "./LevelsBlackWhiteSlider": {
+      "types": "./dist/LevelsBlackWhiteSlider/index.d.ts",
+      "import": "./dist/LevelsBlackWhiteSlider/index.js"
+    },
+    "./LineRoutingJumpStyleBar": {
+      "types": "./dist/LineRoutingJumpStyleBar/index.d.ts",
+      "import": "./dist/LineRoutingJumpStyleBar/index.js"
+    },
+    "./LoopFrameDisposalBar": {
+      "types": "./dist/LoopFrameDisposalBar/index.d.ts",
+      "import": "./dist/LoopFrameDisposalBar/index.js"
+    },
+    "./LutColorPresetBrowser": {
+      "types": "./dist/LutColorPresetBrowser/index.d.ts",
+      "import": "./dist/LutColorPresetBrowser/index.js"
+    },
+    "./ObjectFormattingBar": {
+      "types": "./dist/ObjectFormattingBar/index.d.ts",
+      "import": "./dist/ObjectFormattingBar/index.js"
+    },
+    "./OnionSkinningGhostControl": {
+      "types": "./dist/OnionSkinningGhostControl/index.d.ts",
+      "import": "./dist/OnionSkinningGhostControl/index.js"
+    },
+    "./PathfinderShapeBooleanBar": {
+      "types": "./dist/PathfinderShapeBooleanBar/index.d.ts",
+      "import": "./dist/PathfinderShapeBooleanBar/index.js"
+    },
+    "./QuickActionsMacroBar": {
+      "types": "./dist/QuickActionsMacroBar/index.d.ts",
+      "import": "./dist/QuickActionsMacroBar/index.js"
+    },
+    "./SelectMaskEdgeRefinement": {
+      "types": "./dist/SelectMaskEdgeRefinement/index.d.ts",
+      "import": "./dist/SelectMaskEdgeRefinement/index.js"
+    },
+    "./SelectionModeBooleanBar": {
+      "types": "./dist/SelectionModeBooleanBar/index.d.ts",
+      "import": "./dist/SelectionModeBooleanBar/index.js"
+    },
+    "./SelectiveColorChannelMixer": {
+      "types": "./dist/SelectiveColorChannelMixer/index.d.ts",
+      "import": "./dist/SelectiveColorChannelMixer/index.js"
+    },
+    "./ShapeLibraryStencilManager": {
+      "types": "./dist/ShapeLibraryStencilManager/index.d.ts",
+      "import": "./dist/ShapeLibraryStencilManager/index.js"
+    },
+    "./SpriteSheetPreviewer": {
+      "types": "./dist/SpriteSheetPreviewer/index.d.ts",
+      "import": "./dist/SpriteSheetPreviewer/index.js"
+    },
+    "./StrokeDashEndpointConfigurator": {
+      "types": "./dist/StrokeDashEndpointConfigurator/index.d.ts",
+      "import": "./dist/StrokeDashEndpointConfigurator/index.js"
+    },
+    "./SwimlanePoolConfigurator": {
+      "types": "./dist/SwimlanePoolConfigurator/index.d.ts",
+      "import": "./dist/SwimlanePoolConfigurator/index.js"
+    },
+    "./ToolOptionsBar": {
+      "types": "./dist/ToolOptionsBar/index.d.ts",
+      "import": "./dist/ToolOptionsBar/index.js"
+    },
+    "./VectorPathAnchorBar": {
+      "types": "./dist/VectorPathAnchorBar/index.d.ts",
+      "import": "./dist/VectorPathAnchorBar/index.js"
+    },
+    "./VibranceExposureStrip": {
+      "types": "./dist/VibranceExposureStrip/index.d.ts",
+      "import": "./dist/VibranceExposureStrip/index.js"
+    },
+    "./WorkspaceLayoutSwitcher": {
+      "types": "./dist/WorkspaceLayoutSwitcher/index.d.ts",
+      "import": "./dist/WorkspaceLayoutSwitcher/index.js"
     }
   },
   "scripts": {

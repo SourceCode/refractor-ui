@@ -31,16 +31,16 @@ function collectComponentSources(): ComponentSource[] {
   return sources.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-describe('Text & Field Alignment Audit Guardrails (458 components)', () => {
+describe('Text & Field Alignment Audit Guardrails (491 components)', () => {
   const components = collectComponentSources();
 
-  it('audits all 458 core components', () => {
-    expect(components.length).toBeGreaterThanOrEqual(458);
+  it('audits all 491 core components', () => {
+    expect(components.length).toBeGreaterThanOrEqual(491);
   });
 
-  it('uses vector icons instead of raw Unicode dismiss glyphs (×, ✕, ✖) inside span/button elements', () => {
+  it('uses vector icons instead of raw Unicode dismiss glyphs (\\u00d7, \\u2715, \\u2716) inside span/button elements', () => {
     const violations: string[] = [];
-    const rawGlyphPattern = /<(?:span|button)\b[^>]*>\s*[×✕✖]\s*<\/(?:span|button)>/g;
+    const rawGlyphPattern = /<(?:span|button)\b[^>]*>\s*[\u00d7\u2715\u2716]\s*<\/(?:span|button)>/g;
 
     for (const component of components) {
       if (rawGlyphPattern.test(component.content)) {

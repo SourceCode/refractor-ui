@@ -92,7 +92,12 @@ export type DocsCategoryFilter =
   | 'visual-page-builder'
   | 'site-styles-publishing-seo'
   | 'infinite-canvas-primitives'
-  | 'spatial-multiplayer-facilitation';
+  | 'spatial-multiplayer-facilitation'
+  | 'tool-configuration'
+  | 'color-tonal-adjustment'
+  | 'selection-vector-masking'
+  | 'diagramming-shapes'
+  | 'frame-animation-automation';
 
 export type DocsPageSection =
   | 'catalog'

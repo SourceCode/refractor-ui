@@ -12,6 +12,7 @@ import { ComplexButtonsDemos } from './demos/ComplexButtonsDemos';
 import { ComplexControlsDemos } from './demos/ComplexControlsDemos';
 import { CoreDemos } from './demos/CoreDemos';
 import { CoreTrendChartsDemos } from './demos/CoreTrendChartsDemos';
+import { CreativeToolbarsColorDemos } from './demos/CreativeToolbarsColorDemos';
 import { DataVizDemos } from './demos/DataVizDemos';
 import { DateTimeSchedulingDemos } from './demos/DateTimeSchedulingDemos';
 import { Design3dShaderDemos } from './demos/Design3dShaderDemos';
@@ -24,6 +25,7 @@ import { FileExplorerNavigationDemos } from './demos/FileExplorerNavigationDemos
 import { FileManagementOperationsDemos } from './demos/FileManagementOperationsDemos';
 import { FinancialMarketChartsDemos } from './demos/FinancialMarketChartsDemos';
 import { FoundationalMicroUtilitiesDemos } from './demos/FoundationalMicroUtilitiesDemos';
+import { FrameAnimationAutomationDemos } from './demos/FrameAnimationAutomationDemos';
 import { GeospatialChartsDemos } from './demos/GeospatialChartsDemos';
 import { GradientAiGlowFxDemos } from './demos/GradientAiGlowFxDemos';
 import { HardwareHudsOverlaysDemos } from './demos/HardwareHudsOverlaysDemos';
@@ -59,6 +61,7 @@ import { StatisticalChartsDemos } from './demos/StatisticalChartsDemos';
 import { SystemTrayControlCenterDemos } from './demos/SystemTrayControlCenterDemos';
 import { TimelineSequencingDemos } from './demos/TimelineSequencingDemos';
 import { TransportPlaybackDemos } from './demos/TransportPlaybackDemos';
+import { VectorMaskDiagramDemos } from './demos/VectorMaskDiagramDemos';
 import { ViewportExportDemos } from './demos/ViewportExportDemos';
 import { VisualFormDesignersDemos } from './demos/VisualFormDesignersDemos';
 import { VisualPageBuilderDemos } from './demos/VisualPageBuilderDemos';
@@ -676,6 +679,48 @@ const SPATIAL_MULTIPLAYER_FACILITATION_IDS = new Set([
   'stamp-reaction-emote-wheel',
 ]);
 
+const CREATIVE_TOOLBARS_COLOR_IDS = new Set([
+  'tool-options-bar',
+  'contextual-task-bar',
+  'object-formatting-bar',
+  'workspace-layout-switcher',
+  'quick-actions-macro-bar',
+  'hue-saturation-range-panel',
+  'levels-black-white-slider',
+  'color-balance-split-toning',
+  'vibrance-exposure-strip',
+  'selective-color-channel-mixer',
+  'foreground-background-color-well',
+  'color-harmony-spectrum-wheel',
+  'lut-color-preset-browser',
+]);
+
+const VECTOR_MASK_DIAGRAM_IDS = new Set([
+  'selection-mode-boolean-bar',
+  'select-mask-edge-refinement',
+  'vector-path-anchor-bar',
+  'pathfinder-shape-boolean-bar',
+  'stroke-dash-endpoint-configurator',
+  'free-transform-warp-grid-bar',
+  'layer-styles-fx-stack',
+  'shape-library-stencil-manager',
+  'swimlane-pool-configurator',
+  'conditional-formatting-rule-builder',
+  'data-linking-fields-inspector',
+  'line-routing-jump-style-bar',
+  'hotspot-state-layer-manager',
+]);
+
+const FRAME_ANIMATION_AUTOMATION_IDS = new Set([
+  'frame-animation-strip',
+  'onion-skinning-ghost-control',
+  'frame-tweening-generator',
+  'loop-frame-disposal-bar',
+  'sprite-sheet-previewer',
+  'history-states-snapshot-scrubber',
+  'actions-macro-recorder-panel',
+]);
+
 export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   if (LAYOUT_IDS.has(componentId)) {
     return <LayoutDemos componentId={componentId} />;
@@ -871,6 +916,15 @@ export function ComponentLiveDemo({ componentId }: ComponentLiveDemoProps) {
   }
   if (SPATIAL_MULTIPLAYER_FACILITATION_IDS.has(componentId)) {
     return <SpatialMultiplayerFacilitationDemos componentId={componentId} />;
+  }
+  if (CREATIVE_TOOLBARS_COLOR_IDS.has(componentId)) {
+    return <CreativeToolbarsColorDemos componentId={componentId} />;
+  }
+  if (VECTOR_MASK_DIAGRAM_IDS.has(componentId)) {
+    return <VectorMaskDiagramDemos componentId={componentId} />;
+  }
+  if (FRAME_ANIMATION_AUTOMATION_IDS.has(componentId)) {
+    return <FrameAnimationAutomationDemos componentId={componentId} />;
   }
   return <CoreDemos componentId={componentId} />;
 }

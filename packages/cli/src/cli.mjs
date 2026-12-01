@@ -78,6 +78,11 @@ const CANONICAL_CATEGORY_ORDER = [
   'Site Styles, Publishing & SEO',
   'Infinite Canvas & Spatial Primitives',
   'Spatial Organization & Multiplayer Facilitation',
+  'Dynamic Tool & Contextual Configuration Bars',
+  'Color, Hue, Saturation & Tonal Adjustment Tools',
+  'Selection, Vector & Masking Controls',
+  'Diagramming, Shape & Smart-Container Controls',
+  'Frame Animation, History & Automation Controls',
 ];
 
 const DOC_TOPICS = {

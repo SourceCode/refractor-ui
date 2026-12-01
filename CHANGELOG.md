@@ -7,6 +7,21 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.63.0] - 2026-12-01
+
+### Added
+- **Creative Toolbars, Color Grading, Vector/Masking, Diagramming & Frame Animation Studio (33 new components — 491 total across 76 categories, `RGU-318`–`RGU-323`):**
+  - *Dynamic Tool & Contextual Configuration Bars (5):* `ToolOptionsBar`, `ContextualTaskBar`, `ObjectFormattingBar`, `WorkspaceLayoutSwitcher`, `QuickActionsMacroBar`.
+  - *Color, Hue, Saturation & Tonal Adjustment Tools (8):* `HueSaturationRangePanel`, `LevelsBlackWhiteSlider`, `ColorBalanceSplitToning`, `VibranceExposureStrip`, `SelectiveColorChannelMixer`, `ForegroundBackgroundColorWell`, `ColorHarmonySpectrumWheel`, `LutColorPresetBrowser`.
+  - *Selection, Vector & Masking Controls (7):* `SelectionModeBooleanBar`, `SelectMaskEdgeRefinement`, `VectorPathAnchorBar`, `PathfinderShapeBooleanBar`, `StrokeDashEndpointConfigurator`, `FreeTransformWarpGridBar`, `LayerStylesFxStack`.
+  - *Diagramming, Shape & Smart-Container Controls (6):* `ShapeLibraryStencilManager`, `SwimlanePoolConfigurator`, `ConditionalFormattingRuleBuilder`, `DataLinkingFieldsInspector`, `LineRoutingJumpStyleBar`, `HotspotStateLayerManager`.
+  - *Frame Animation, History & Automation Controls (7):* `FrameAnimationStrip`, `OnionSkinningGhostControl`, `FrameTweeningGenerator`, `LoopFrameDisposalBar`, `SpriteSheetPreviewer`, `HistoryStatesSnapshotScrubber`, `ActionsMacroRecorderPanel`.
+- **Epics, Release & Ticket Backlog (`docs/roadmap/v1.63.0-creative-vector-diagram-animation-backlog.md`):**
+  - Added full `v1.63.0` release specification covering Epics `RGU-EPIC-60`–`RGU-EPIC-64` and Tickets `RGU-318`–`RGU-323` (`REF-6301`–`REF-6333`).
+
+### Changed
+- Expanded `apps/docs` interactive Workbench with 3 new demo suites (`CreativeToolbarsColorDemos`, `VectorMaskDiagramDemos`, `FrameAnimationAutomationDemos`), updated `registry.ts`, `ComponentDemos.tsx`, `DocsGuides.tsx`, `DocsHeroBanner.tsx`, `DocsShell.tsx`, `index.html`, `@refractor-ui/cli` (**76 categories**), `alignment.audit.test.tsx`, `responsive.matrix.test.tsx`, and `README.md` for all **491 components**.
+
 ## [1.62.2] - 2026-11-30
 
 ### Fixed
