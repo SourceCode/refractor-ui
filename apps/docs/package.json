@@ -19,7 +19,7 @@
     "@refractor-ui/theme-obsidian": "workspace:*",
     "@refractor-ui/theme-solar-prism": "workspace:*",
     "@refractor-ui/themes": "workspace:*",
-    "@reduxjs/toolkit": "^2.15.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
