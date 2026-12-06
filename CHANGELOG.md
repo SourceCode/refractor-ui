@@ -7,6 +7,21 @@ and this project adheres strictly to [Semantic Versioning 2.0.0](https://semver.
 
 ## [Unreleased]
 
+## [1.63.1] - 2026-12-06
+
+### Security
+- **HTML Sanitizer Hardening (`RGU-324` / `SEC-001`, `packages/core/src/utils/sanitize.ts`):** Replaced single-pass regex stripping in `sanitizeHtml()` with a linear-time (`O(N)`), quote-aware, comment-stripping fixpoint tokenizer and HTML entity URI decoder, neutralizing split disallowed tags, comment-split `<script>` blocks, entity-encoded `javascript:` URIs, and super-linear backtracking on unclosed block tags.
+- **CLI Path Containment & Module Allowlisting (`RGU-325` / `SEC-002`, `packages/cli/src/cli.mjs`):** Hardened `validateSafeOutputDir()` to reject POSIX/Windows absolute paths, drive-qualified/UNC paths, and symlink/junction workspace escapes via `fs.realpathSync` containment checks, and enforced `VALID_COMPONENT_NAME_RE` inside `loadComponentDoc()`.
+- **Transitive Dependency Overrides (`RGU-326` / `SEC-003`, `pnpm-workspace.yaml`):** Pinned `cross-spawn >=7.1.1` and `minimatch >=11.0.10` (`minimatch@>=11.0.6 <=11.0.9`), resolving all Critical, High, and Low `pnpm audit` advisories (`0` known vulnerabilities).
+- **Prototype-Key State Map Hardening (`RGU-327` / `SEC-004`):** Replaced plain-object (`Record<string, ...>`) dynamic ID state maps with `ReadonlyMap` and `ReadonlySet` across `MediaAssetLibraryDrawer`, `A11yContrastAuditPanel`, `MonitorStatusMatrix`, `SectionBlockOutlineTree`, and `SyncedSectionManager`, preventing `Object.prototype` collisions (`__proto__`, `constructor`, `toString`).
+- **CSV Formula Injection Neutralization (`RGU-328` / `SEC-005`, `packages/core/src/utils/sanitize.ts`):** Expanded `sanitizeCsvCell()` to prefix leading LF (`\n`), vertical tab (`\v`), form feed (`\f`), pipe (`|`), and percent (`%`) formula triggers prior to RFC 4180 quoting.
+- **Media URL & CSS Custom Token Validation (`RGU-329` / `SEC-006`):** Enforced `sanitizeUrl(imageSrc, true)` in `ImageFocalPointPicker` and validated `--prism-*` keys and CSS custom property values against `url()` beacons and statement breakouts in `themeToCssVariables()`.
+- **Immutable GitHub Actions SHA Pinning (`RGU-330` / `SEC-007`, `.github/ci-templates/*.yml`, `scripts/check-repo.mjs`):** Pinned all 14 `uses:` steps across `ci.yml`, `pages.yml`, and `release.yml` to immutable 40-character commit SHAs and added automated SHA-pinning enforcement in `scripts/check-repo.mjs`.
+
+### Fixed
+- **Vertical Scrollbar Elimination Across Workbench & Core Components:** Removed computed `overflow-y: auto` preview clipping in `ComponentDocCard`, added popover clearance across interactive workbench demos (`TearOffMenu`, `ModelParameterSwitcher`, `TimezoneSelector`, `CascadingSelect`, `SlashCommandMenu`, `LinkPreviewCard`, `WindowLayoutPopover`, `SystemTrayCluster`), removed nested scrolling in `ThemeCustomizerDrawer`, and eliminated cramped `max-h-*` scroll traps across 11 core components (`RichTextEditor`, `CodeEditor`, `NotificationCenter`, `TimezoneSelector`, `SlashCommandMenu`, `SystemSpotlightLauncher`, `MultiSelectCombobox`, `InternationalPhoneInput`, `AvatarStack`, `MillerColumnsBrowser`, `SpatialCardEmbed`).
+- **Full-Catalog Responsive, Visual & WCAG 2.2 AA QA Certification:** Remediated mobile/tablet overflow, chart SVG legibility, and WCAG 2.2 AA contrast and touch-target compliance across all 491 components and 6 documentation routes, verified by automated Playwright suites across Chromium, Firefox, and WebKit.
+
 ## [1.63.0] - 2026-12-01
 
 ### Added

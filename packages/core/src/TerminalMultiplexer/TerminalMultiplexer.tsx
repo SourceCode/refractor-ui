@@ -449,7 +449,7 @@ function TerminalMultiplexerInner({
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    aria-controls={`${baseId}-panel-${pane.id}`}
+                    aria-controls={isSelected ? `${baseId}-panel-${pane.id}` : undefined}
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActivePaneId(pane.id)}
                     onKeyDown={(event) => handleTabKeyDown(event, idx)}

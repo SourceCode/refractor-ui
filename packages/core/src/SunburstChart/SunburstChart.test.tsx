@@ -81,7 +81,7 @@ describe('SunburstChart', () => {
     expect(root).not.toHaveAttribute('data-zoomed');
     expect(root).not.toHaveAttribute('data-empty');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Hierarchical Sunburst focused on Cluster Storage',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 260 260');
@@ -167,7 +167,7 @@ describe('SunburstChart', () => {
     ]);
     expect(screen.getByRole('button', { name: 'Reset Zoom' })).toBeInTheDocument();
 
-    const svgAfterModels = screen.getByRole('img', {
+    const svgAfterModels = screen.getByRole('group', {
       name: 'Storage Hierarchy focused on Models',
     });
     expect(svgAfterModels.querySelector('[data-node-id="shard-a"]')).toHaveAttribute(
@@ -306,7 +306,7 @@ describe('SunburstChart', () => {
     const { rerender } = render(<SunburstChart root={complexRoot} size={100} />);
 
     // Size clamped to 180
-    const svgSmall = screen.getByRole('img');
+    const svgSmall = screen.getByRole('group');
     expect(svgSmall).toHaveAttribute('viewBox', '0 0 180 180');
     expect(svgSmall.innerHTML).not.toContain('NaN');
     // Total = 30 (cycle valid) + 40 (d6 boundary, NOT 999 from d7) + 10 + 10 + 0.05 + 15 = 105.05
@@ -331,7 +331,7 @@ describe('SunburstChart', () => {
         size={600}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 400 400');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 400 400');
     expect(screen.queryByRole('button', { name: 'Reset Zoom' })).toBeNull();
 
     // Rerender with different root id & NaN size -> resets focus and uses default size 260
@@ -341,7 +341,7 @@ describe('SunburstChart', () => {
         size={Number.NaN}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 260 260');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 260 260');
     expect(screen.getByTestId('sunburst-readout')).toHaveTextContent(
       'New Root: 50 (100% of New Root)'
     );

@@ -7,7 +7,7 @@ import { stableClassName } from '../naming';
 import { useComponentOverride } from '../theme/PrismThemeProvider';
 import { memoWithDisplayName } from '../utils/memo';
 import { cx, mergeProps } from '../utils/mergeProps';
-import { clampNumber } from '../utils/sanitize';
+import { clampNumber, sanitizeUrl } from '../utils/sanitize';
 import { STYLE_BG_PRIMARY, STYLE_BORDER_PRIMARY, STYLE_TEXT_PRIMARY, STYLE_TEXT_SECONDARY } from '../utils/styles';
 import { themeProps } from '../utils/themeProps';
 
@@ -159,24 +159,27 @@ function ImageFocalPointPickerInner({
           CROP_ASPECT_CLASS[crop]
         )}
       >
-        {imageSrc ? (
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className="w-full h-full object-cover pointer-events-none"
-            style={{ objectPosition: `${safeX}% ${safeY}%` }}
-          />
-        ) : (
-          <svg
-            viewBox="0 0 320 180"
-            aria-hidden="true"
-            className="w-full h-full block pointer-events-none prism-contain-box"
-          >
-            <rect x="0" y="0" width="320" height="180" fill="var(--prism-bg-mid)" />
-            <circle cx="160" cy="78" r="36" fill="var(--prism-primary-main)" fillOpacity={0.35} />
-            <path d="M0 140 L90 92 L175 130 L245 84 L320 128 L320 180 L0 180 Z" fill="var(--prism-secondary-main)" fillOpacity={0.45} />
-          </svg>
-        )}
+        {(() => {
+          const safeImageSrc = imageSrc ? sanitizeUrl(imageSrc, true) : '';
+          return safeImageSrc ? (
+            <img
+              src={safeImageSrc}
+              alt={imageAlt}
+              className="w-full h-full object-cover pointer-events-none"
+              style={{ objectPosition: `${safeX}% ${safeY}%` }}
+            />
+          ) : (
+            <svg
+              viewBox="0 0 320 180"
+              aria-hidden="true"
+              className="w-full h-full block pointer-events-none prism-contain-box"
+            >
+              <rect x="0" y="0" width="320" height="180" fill="var(--prism-bg-mid)" />
+              <circle cx="160" cy="78" r="36" fill="var(--prism-primary-main)" fillOpacity={0.35} />
+              <path d="M0 140 L90 92 L175 130 L245 84 L320 128 L320 180 L0 180 Z" fill="var(--prism-secondary-main)" fillOpacity={0.45} />
+            </svg>
+          );
+        })()}
 
         <div
           role="slider"

@@ -363,7 +363,7 @@ function KpiMetricCardInner({
           ) : (
             <svg
               ref={svgRef}
-              role="img"
+              role="group"
               aria-label={`${label} trend sparkline`}
               viewBox={`0 0 ${SPARKLINE_WIDTH} ${SPARKLINE_HEIGHT}`}
               className="w-full h-16 overflow-visible prism-contain-leaf"

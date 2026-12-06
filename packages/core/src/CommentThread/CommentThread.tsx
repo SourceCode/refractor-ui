@@ -409,6 +409,8 @@ function MentionComposer({
         <textarea
           ref={textareaRef}
           rows={2}
+          role="combobox"
+          aria-autocomplete="list"
           value={value}
           disabled={disabled}
           aria-label={ariaLabel}

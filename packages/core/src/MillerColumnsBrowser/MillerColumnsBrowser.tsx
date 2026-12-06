@@ -715,7 +715,7 @@ function MillerColumnsBrowserInner({
                 data-column-depth={String(column.depth)}
                 className={cx(
                   columnClass,
-                  'w-52 sm:w-56 shrink-0 flex flex-col min-w-0 max-h-80 overflow-y-auto p-2 gap-1'
+                  'w-52 sm:w-56 shrink-0 flex flex-col min-w-0 p-2 gap-1'
                 )}
               >
                 <div
@@ -815,9 +815,10 @@ function MillerColumnsBrowserInner({
               aria-label={`File preview: ${resolved.activeFile.name}`}
               data-testid="miller-columns-preview"
               data-preview-kind={resolved.activeFile.kind}
+              tabIndex={0}
               className={cx(
                 previewClass,
-                'w-64 sm:w-72 shrink-0 flex-1 min-w-[15rem] max-w-full max-h-80 overflow-y-auto p-4 flex flex-col gap-3'
+                'prism-focus-ring w-64 sm:w-72 shrink-0 flex-1 min-w-[15rem] max-w-full p-4 flex flex-col gap-3'
               )}
             >
               <div className="flex items-start gap-3 min-w-0 max-w-full">

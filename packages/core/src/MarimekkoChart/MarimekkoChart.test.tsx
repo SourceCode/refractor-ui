@@ -46,7 +46,7 @@ describe('MarimekkoChart', () => {
     expect(totalPill).toHaveTextContent('Total');
     expect(totalPill).toHaveTextContent('$500M');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Market Share Marimekko proportional marimekko chart across 4 columns',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 460 220');
@@ -125,7 +125,7 @@ describe('MarimekkoChart', () => {
     const onSelectSegment = vi.fn<(selection: MarimekkoSelection) => void>();
     render(<MarimekkoChart onSelectSegment={onSelectSegment} />);
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const naCloud = svg.querySelector(
       'rect[data-column-id="na"][data-segment-id="cloud"]'
     ) as SVGRectElement;
@@ -207,7 +207,7 @@ describe('MarimekkoChart', () => {
       />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const westA = svg.querySelector('rect[data-column-id="west"][data-segment-id="a"]')!;
     const westB = svg.querySelector('rect[data-column-id="west"][data-segment-id="b"]')!;
     const westC = svg.querySelector('rect[data-column-id="west"][data-segment-id="c"]')!;
@@ -286,7 +286,7 @@ describe('MarimekkoChart', () => {
     const legendGroup = screen.getByRole('group', { name: 'Segment series legend' });
     const aiLegendBtn = within(legendGroup).getByRole('button', { name: /AI Suite/i });
     const cloudLegendBtn = within(legendGroup).getByRole('button', { name: /Cloud Core/i });
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const inspector = screen.getByTestId('marimekko-inspector');
 
     // Toggle AI Suite legend pill ON
@@ -348,7 +348,7 @@ describe('MarimekkoChart', () => {
     ];
 
     const { rerender } = render(<MarimekkoChart columns={autoToneColumns} />);
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.innerHTML).not.toContain('NaN');
 
     // Verify 5-tone cycle + wrap on 6th auto-assigned segment
@@ -382,7 +382,7 @@ describe('MarimekkoChart', () => {
         ]}
       />
     );
-    const soloSvg = screen.getByRole('img');
+    const soloSvg = document.querySelector('svg[role="group"]')!;
     const soloRect = soloSvg.querySelector('rect[data-column-id="solo"]')!;
     expect(Number(soloRect.getAttribute('width'))).toBeCloseTo(436, 1);
     expect(screen.getByTestId('marimekko-inspector')).toHaveTextContent('Total: $100M');
@@ -413,7 +413,7 @@ describe('MarimekkoChart', () => {
     expect(screen.getByTestId('empty-mekko')).toHaveAttribute('data-empty', 'true');
     const emptyStatus = screen.getByRole('status');
     expect(emptyStatus).toHaveTextContent('No positive market share values to display.');
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
     expect(screen.queryByTestId('marimekko-total-pill')).toBeNull();
     expect(screen.queryByTestId('marimekko-inspector')).toBeNull();
 
@@ -465,6 +465,6 @@ describe('MarimekkoChart', () => {
 
     expect(screen.getByRole('heading', { name: payload })).toBeInTheDocument();
     expect(document.querySelector('script')).toBeNull();
-    expect(screen.getByRole('img').querySelectorAll('rect[role="button"]')).toHaveLength(1);
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('rect[role="button"]')).toHaveLength(1);
   });
 });

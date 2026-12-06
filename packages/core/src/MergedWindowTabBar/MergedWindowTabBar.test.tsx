@@ -492,7 +492,7 @@ describe('MergedWindowTabBar', () => {
     );
 
     // Adding a tab skips 1 (id collision in merged) and 2 (title collision in detached) -> Untitled-3.tsx
-    fireEvent.click(screen.getByRole('button', { name: 'New window tab' }));
+    fireEvent.click(screen.getByRole('button', { name: 'New Tab — add window tab' }));
     expect(onSelectTab).toHaveBeenLastCalledWith('untitled-tab-3');
     expect(
       within(screen.getByRole('tabpanel')).getByText('Untitled-3.tsx')
@@ -505,7 +505,7 @@ describe('MergedWindowTabBar', () => {
     const onAddTab = vi.fn();
     render(<MergedWindowTabBar onAddTab={onAddTab} />);
     const addButtons = screen.getAllByRole('button', {
-      name: 'New window tab',
+      name: 'New Tab — add window tab',
     });
     fireEvent.click(addButtons[1]!);
     expect(onAddTab).toHaveBeenCalledTimes(1);
@@ -651,7 +651,7 @@ describe('MergedWindowTabBar', () => {
     expect(root).toHaveAttribute('data-disabled', 'true');
 
     const closeWin = screen.getByRole('button', { name: 'Close window' });
-    const addBtn = screen.getByRole('button', { name: 'New window tab' });
+    const addBtn = screen.getByRole('button', { name: 'New Tab — add window tab' });
     const mergeBtn = screen.getByRole('button', { name: 'Merge Back' });
     const tabs = within(
       screen.getByRole('tablist', { name: 'Merged window tabs' })

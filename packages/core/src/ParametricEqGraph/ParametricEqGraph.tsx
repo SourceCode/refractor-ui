@@ -661,7 +661,7 @@ function ParametricEqGraphInner({
           >
             <svg
               ref={svgRef}
-              role="img"
+              role="group"
               aria-label={`${title} logarithmic frequency response graph with ${resolvedBands.length} bands`}
               data-testid="eq-graph-svg"
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

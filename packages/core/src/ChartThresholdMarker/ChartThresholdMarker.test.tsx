@@ -104,7 +104,7 @@ describe('ChartThresholdMarker', () => {
     expect(screen.getByTestId('threshold-counts-pill')).toHaveTextContent('3 lines · 2 events');
 
     // SVG plot contract
-    const svg = screen.getByRole('img', { name: 'Gateway Latency' });
+    const svg = screen.getByRole('group', { name: 'Gateway Latency' });
     expect(svg).toHaveAttribute('viewBox', '0 0 620 250');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');

@@ -69,10 +69,10 @@ function MonitorStatusMatrixInner({
 }: MonitorStatusMatrixProps) {
   const override = useComponentOverride('MonitorStatusMatrix');
   const [downtime, setDowntime] = useState<boolean>(defaultDowntime);
-  const [mutedMap, setMutedMap] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {};
+  const [mutedIds, setMutedIds] = useState<ReadonlySet<string>>(() => {
+    const initial = new Set<string>();
     for (const m of monitors) {
-      if (m.muted) initial[m.id] = true;
+      if (m.muted) initial.add(m.id);
     }
     return initial;
   });
@@ -85,8 +85,16 @@ function MonitorStatusMatrixInner({
   };
 
   const toggleMute = (id: string) => {
-    const nextMuted = !mutedMap[id];
-    setMutedMap((prev) => ({ ...prev, [id]: nextMuted }));
+    const nextMuted = !mutedIds.has(id);
+    setMutedIds((prev) => {
+      const next = new Set(prev);
+      if (nextMuted) {
+        next.add(id);
+      } else {
+        next.delete(id);
+      }
+      return next;
+    });
     onToggleMute?.(id, nextMuted);
   };
 
@@ -147,7 +155,7 @@ function MonitorStatusMatrixInner({
 
       <div className="flex flex-col gap-2">
         {monitors.map((mon) => {
-          const isMuted = Boolean(mutedMap[mon.id]);
+          const isMuted = mutedIds.has(mon.id);
           return (
             <div
               key={mon.id}

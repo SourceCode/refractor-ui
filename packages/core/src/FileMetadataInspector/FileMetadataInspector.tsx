@@ -1214,13 +1214,11 @@ function FileMetadataInspectorInner({
                       data-testid="file-inspector-checksum-row"
                       className="prism-well rounded-xl px-3 py-2 flex flex-col gap-1.5 min-w-0 sm:col-span-2"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                        <dt
-                          className="text-[11px] font-medium"
-                          style={STYLE_TEXT_SECONDARY}
-                        >
-                          SHA-256 Checksum
-                        </dt>
+                      <dt
+                        className="flex flex-wrap items-center justify-between gap-2 min-w-0 text-[11px] font-medium"
+                        style={STYLE_TEXT_SECONDARY}
+                      >
+                        <span>SHA-256 Checksum</span>
                         <button
                           type="button"
                           disabled={disabled}
@@ -1245,7 +1243,7 @@ function FileMetadataInspectorInner({
                             </>
                           )}
                         </button>
-                      </div>
+                      </dt>
                       <dd
                         data-testid="file-inspector-checksum-value"
                         className="m-0 font-mono text-[11px] leading-relaxed tabular-nums break-all"

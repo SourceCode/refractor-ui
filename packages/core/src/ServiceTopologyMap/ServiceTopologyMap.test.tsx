@@ -69,7 +69,7 @@ describe('ServiceTopologyMap', () => {
     expect(toggle).toHaveTextContent('Errors & Degraded Only');
 
     // Responsive 540x280 SVG with zero raw color literals and zero NaN
-    const svg = screen.getByRole('img', { name: 'Production Mesh Topology' });
+    const svg = screen.getByRole('group', { name: 'Production Mesh Topology' });
     expect(svg).toHaveAttribute('viewBox', '0 0 540 280');
     expect(svg).toHaveClass('w-full', 'h-auto', 'select-none');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);

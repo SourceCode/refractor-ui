@@ -59,7 +59,7 @@ describe('ScatterBubblePlot', () => {
     expect(root).toHaveAttribute('data-quadrants', 'true');
     expect(root).not.toHaveAttribute('data-empty');
 
-    const svg = screen.getByRole('img', { name: 'Latency vs Throughput' });
+    const svg = screen.getByRole('group', { name: 'Latency vs Throughput' });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 260');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');

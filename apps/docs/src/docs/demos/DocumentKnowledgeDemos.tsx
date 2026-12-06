@@ -19,7 +19,7 @@ export function DocumentKnowledgeDemos({ componentId }: DocumentKnowledgeDemosPr
   switch (componentId) {
     case 'slash-command-menu':
       return (
-        <div className="w-full max-w-2xl pb-8">
+        <div className="w-full max-w-2xl pb-80">
           <SlashCommandMenu
             defaultMenuOpen
             onInsertCommand={(cmd) =>
@@ -63,7 +63,7 @@ export function DocumentKnowledgeDemos({ componentId }: DocumentKnowledgeDemosPr
 
     case 'link-preview-card':
       return (
-        <div className="prism-slab p-6 w-full max-w-xl text-sm text-slate-700 dark:text-slate-200 leading-relaxed pb-24">
+        <div className="prism-slab p-6 w-full max-w-xl text-sm text-slate-700 dark:text-slate-200 leading-relaxed pb-48">
           Hover or focus the inline entity link{' '}
           <LinkPreviewCard
             href="https://sourcecode.github.io/refractor-ui/#/architecture"

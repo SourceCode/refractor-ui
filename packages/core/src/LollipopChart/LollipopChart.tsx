@@ -740,7 +740,7 @@ function LollipopChartInner({
         <>
           <div className={cx(wellClass, 'prism-well rounded-2xl p-3 sm:p-4 w-full max-w-full min-w-0')}>
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} ${activeOrientation} lollipop chart with ${sortedItems.length} ranked items`}
               data-testid="lollipop-svg"
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

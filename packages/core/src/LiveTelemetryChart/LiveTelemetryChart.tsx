@@ -744,7 +744,7 @@ function LiveTelemetryChartInner({
 
           <div className={cx(canvasClass, 'prism-well rounded-2xl p-3')}>
             <svg
-              role="img"
+              role="group"
               aria-labelledby={headingId}
               aria-label={`${title} live telemetry chart`}
               data-testid="telemetry-chart-svg"

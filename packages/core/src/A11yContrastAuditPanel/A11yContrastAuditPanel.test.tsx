@@ -20,4 +20,19 @@ describe('A11yContrastAuditPanel', () => {
     expect(onRescan).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('status')).toHaveTextContent('4 open');
   });
+
+  it('does not falsely mark __proto__, constructor, or toString issue IDs as resolved', () => {
+    render(
+      <A11yContrastAuditPanel
+        issues={[
+          { id: '__proto__', category: 'missing-alt', severity: 'error', title: 'Proto issue', location: 'Header' },
+          { id: 'constructor', category: 'low-contrast', severity: 'error', title: 'Ctor issue', location: 'Body' },
+          { id: 'toString', category: 'broken-link', severity: 'warning', title: 'ToString issue', location: 'Footer' },
+        ]}
+      />
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent('3 open');
+    expect(screen.getAllByRole('button', { name: 'Quick Fix' })).toHaveLength(3);
+  });
 });

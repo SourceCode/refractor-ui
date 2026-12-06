@@ -99,7 +99,7 @@ describe('HistogramChart', () => {
     expect(screen.getByTestId('histogram-stat-mean')).toHaveTextContent('Mean: 28.5 ms');
     expect(screen.getByTestId('histogram-stat-median')).toHaveTextContent('Median: 23.5 ms');
 
-    const svg = screen.getByRole('img', { name: 'API Latency Distribution' });
+    const svg = screen.getByRole('group', { name: 'API Latency Distribution' });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 240');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');

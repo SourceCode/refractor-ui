@@ -611,7 +611,7 @@ function BarColumnChartInner({
       ) : (
         <div className="w-full overflow-x-auto">
           <svg
-            role="img"
+            role="group"
             aria-label={`${title} ${activeOrientation} ${activeLayout} bar chart`}
             viewBox={`0 0 ${SVG_WIDTH} ${clampedHeight}`}
             style={{ height: `${clampedHeight}px` }}

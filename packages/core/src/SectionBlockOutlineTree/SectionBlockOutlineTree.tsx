@@ -69,8 +69,8 @@ function SectionBlockOutlineTreeInner({
 }: SectionBlockOutlineTreeProps) {
   const override = useComponentOverride('SectionBlockOutlineTree');
   const [internalSelected, setInternalSelected] = useState<string>(nodes[0]?.id ?? '');
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  const [hiddenMap, setHiddenMap] = useState<Record<string, boolean>>({});
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
+  const [hiddenMap, setHiddenMap] = useState<ReadonlyMap<string, boolean>>(() => new Map());
 
   const activeSelected = controlledSelected ?? internalSelected;
 
@@ -80,13 +80,26 @@ function SectionBlockOutlineTreeInner({
   };
 
   const toggleCollapse = (id: string) => {
-    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
   };
 
   const toggleVis = (node: OutlineTreeNode) => {
-    const currentVisible = hiddenMap[node.id] !== undefined ? !hiddenMap[node.id] : (node.visible ?? true);
+    const hiddenOverride = hiddenMap.get(node.id);
+    const currentVisible = hiddenOverride !== undefined ? !hiddenOverride : (node.visible ?? true);
     const nextVisible = !currentVisible;
-    setHiddenMap((prev) => ({ ...prev, [node.id]: !nextVisible }));
+    setHiddenMap((prev) => {
+      const next = new Map(prev);
+      next.set(node.id, !nextVisible);
+      return next;
+    });
     onToggleVisibility?.(node.id, nextVisible);
   };
 
@@ -121,8 +134,10 @@ function SectionBlockOutlineTreeInner({
 
       <div role="tree" aria-label="Page hierarchy" className="flex flex-col gap-1">
         {nodes.map((node, index) => {
-          const isExpanded = !collapsed[node.id];
-          const isVisible = hiddenMap[node.id] !== undefined ? !hiddenMap[node.id] : (node.visible ?? true);
+          const isExpanded = !collapsed.has(node.id);
+          const nodeHiddenOverride = hiddenMap.get(node.id);
+          const isVisible =
+            nodeHiddenOverride !== undefined ? !nodeHiddenOverride : (node.visible ?? true);
           const hasChildren = Boolean(node.children && node.children.length > 0);
           const isSelected = activeSelected === node.id;
 
@@ -196,7 +211,11 @@ function SectionBlockOutlineTreeInner({
               {hasChildren && isExpanded ? (
                 <div role="group" className="pl-5 flex flex-col gap-1">
                   {node.children?.map((child) => {
-                    const childVisible = hiddenMap[child.id] !== undefined ? !hiddenMap[child.id] : (child.visible ?? true);
+                    const childHiddenOverride = hiddenMap.get(child.id);
+                    const childVisible =
+                      childHiddenOverride !== undefined
+                        ? !childHiddenOverride
+                        : (child.visible ?? true);
                     const childSelected = activeSelected === child.id;
                     return (
                       <div

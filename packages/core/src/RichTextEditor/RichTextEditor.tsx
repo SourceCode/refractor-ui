@@ -1299,6 +1299,7 @@ function RichTextEditorInner({
               id={editorId}
               aria-label={label ?? 'Rich text editor'}
               value={content}
+              rows={Math.max(8, content.split('\n').length + Math.ceil(content.length / 68))}
               placeholder={placeholder}
               readOnly={readOnly}
               aria-readonly={readOnly || undefined}
@@ -1320,7 +1321,7 @@ function RichTextEditorInner({
                 }
               }}
               className={cx(
-                'prism-focus-ring w-full min-h-[200px] rounded-[14px] bg-transparent px-3.5 py-3 text-sm leading-6 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none block focus:outline-none disabled:cursor-not-allowed',
+                'prism-focus-ring w-full min-h-[200px] [field-sizing:content] overflow-y-hidden rounded-[14px] bg-transparent px-3.5 py-3 text-sm leading-6 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none block focus:outline-none disabled:cursor-not-allowed',
                 readOnly && 'cursor-not-allowed opacity-75'
               )}
             />

@@ -48,6 +48,7 @@ function SkeletonLoaderInner({
   return (
     <div
       ref={ref}
+      role="status"
       aria-busy="true"
       aria-label="Loading content placeholder"
       {...rest}

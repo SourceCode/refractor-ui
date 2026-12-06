@@ -101,7 +101,7 @@ describe('LiveTelemetryChart', () => {
     expect(screen.getByTestId('telemetry-stat-max')).toHaveTextContent('60ms');
 
     // SVG canvas
-    const svg = screen.getByRole('img', { name: 'Live Telemetry Stream' });
+    const svg = screen.getByRole('group', { name: 'Live Telemetry Stream' });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 200');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');

@@ -91,7 +91,7 @@ describe('SlopegraphChart', () => {
     );
 
     // Responsive 460x250 dual-axis SVG inside recessed prism-well
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Before / After Slopegraph comparing Q1 2026 and Q4 2026 across 6 series',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 460 250');
@@ -285,7 +285,7 @@ describe('SlopegraphChart', () => {
     expect(avgBadge).toHaveAttribute('data-avg-tone', 'negative');
     expect(avgBadge.style.color).toBe('var(--prism-error-main)');
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.querySelectorAll('[data-role="slope-series"]')).toHaveLength(2);
     expect(svg.querySelectorAll('[data-role="filtered-context-line"]')).toHaveLength(4);
 
@@ -359,7 +359,7 @@ describe('SlopegraphChart', () => {
       />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.innerHTML).toContain('var(--prism-primary-main)');
     expect(svg.innerHTML).toContain('var(--prism-secondary-main)');
     expect(svg.innerHTML).toContain('var(--prism-success-main)');
@@ -405,7 +405,7 @@ describe('SlopegraphChart', () => {
     rerender(
       <SlopegraphChart items={[{ id: 'const', label: 'Constant', startValue: 50, endValue: 50 }]} />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(document.querySelector('svg[role="group"]')!.innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('slopegraph-avg-badge')).toHaveTextContent('Net Avg 0%');
     expect(screen.getByTestId('slopegraph-avg-badge')).toHaveAttribute('data-avg-tone', 'neutral');
 
@@ -413,8 +413,8 @@ describe('SlopegraphChart', () => {
     rerender(
       <SlopegraphChart items={[{ id: 'zero', label: 'Signed Zero', startValue: -0, endValue: -0 }]} />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
-    expect(screen.getByRole('img').textContent).not.toContain('-0%');
+    expect(document.querySelector('svg[role="group"]')!.innerHTML).not.toContain('NaN');
+    expect(document.querySelector('svg[role="group"]')!.textContent).not.toContain('-0%');
   });
 
   it('prevents label overlap at top, middle, and bottom rail clusters and renders leader ticks', () => {
@@ -429,7 +429,7 @@ describe('SlopegraphChart', () => {
 
     render(<SlopegraphChart items={clusteredItems} />);
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const leftYs = Array.from(svg.querySelectorAll('[data-role="slope-left-label"]'))
       .map((node) => Number(node.getAttribute('y')))
       .sort((a, b) => a - b);
@@ -503,8 +503,8 @@ describe('SlopegraphChart', () => {
     );
 
     expect(screen.getByRole('heading', { name: xssPayload })).toBeInTheDocument();
-    expect(screen.getByRole('img').querySelectorAll('[data-role="slope-series"]')).toHaveLength(2);
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('[data-role="slope-series"]')).toHaveLength(2);
+    expect(document.querySelector('svg[role="group"]')!.innerHTML).not.toContain('NaN');
     expect(document.querySelector('script')).toBeNull();
     expect(document.querySelector('img')).toBeNull();
     expect(({} as Record<string, string>)['__proto__']).not.toBe('polluted');

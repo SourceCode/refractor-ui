@@ -217,7 +217,7 @@ describe('Multi-Device Responsive Matrix (Mobile, Tablet & Desktop)', () => {
       const header = screen.getByRole('banner');
       expect(within(header).getByText('Refractor UI')).toBeInTheDocument();
       const searchBtn = within(header).getByRole('button', {
-        name: 'Search components with Command Palette',
+        name: /Search Docs/i,
       });
       expect(searchBtn).toBeInTheDocument();
 

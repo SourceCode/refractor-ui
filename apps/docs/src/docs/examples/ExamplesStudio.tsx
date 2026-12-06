@@ -169,7 +169,7 @@ function ExampleCardViewer({
                       setFrame(target);
                       setViewMode('preview');
                     }}
-                    className={`h-8 px-2.5 rounded-full text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-all ${
+                    className={`min-h-11 sm:min-h-8 px-3 sm:px-2.5 rounded-full text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-all ${
                       active
                         ? 'prism-well text-slate-900 dark:text-white font-semibold'
                         : 'text-slate-600 dark:text-slate-300'
@@ -192,7 +192,7 @@ function ExampleCardViewer({
                 role="tab"
                 aria-selected={viewMode === 'preview'}
                 onClick={() => setViewMode('preview')}
-                className={`h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 sm:min-h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
                   viewMode === 'preview'
                     ? 'prism-well text-slate-900 dark:text-white font-semibold'
                     : 'text-slate-600 dark:text-slate-300'
@@ -206,7 +206,7 @@ function ExampleCardViewer({
                 role="tab"
                 aria-selected={viewMode === 'code'}
                 onClick={() => setViewMode('code')}
-                className={`h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 sm:min-h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
                   viewMode === 'code'
                     ? 'prism-well text-slate-900 dark:text-white font-semibold'
                     : 'text-slate-600 dark:text-slate-300'
@@ -221,7 +221,7 @@ function ExampleCardViewer({
               type="button"
               aria-label={`Copy ${example.title} full TSX code`}
               onClick={handleCopyCode}
-              className="prism-crystal h-10 w-10 rounded-full inline-flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="prism-crystal h-11 w-11 sm:h-10 sm:w-10 rounded-full inline-flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               {copied ? (
                 <Check className="w-4 h-4 text-emerald-600" aria-hidden="true" />

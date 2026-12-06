@@ -62,7 +62,7 @@ export function AiContextMemoryDemos({ componentId }: AiContextMemoryDemosProps)
 
     case 'model-parameter-switcher':
       return (
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md pb-[36rem]">
           <ModelParameterSwitcher
             defaultOpen
             models={[

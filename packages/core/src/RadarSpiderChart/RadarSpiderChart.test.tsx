@@ -46,7 +46,7 @@ describe('RadarSpiderChart', () => {
     expect(root).not.toHaveAttribute('data-empty');
     expect(root).not.toHaveAttribute('data-all-hidden');
 
-    const svg = screen.getByRole('img', { name: 'Multi-Axis Profile radar chart' });
+    const svg = screen.getByRole('group', { name: 'Multi-Axis Profile radar chart' });
     expect(svg).toHaveAttribute('viewBox', '0 0 260 260');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toMatch(/\brgba?\s*\(/i);

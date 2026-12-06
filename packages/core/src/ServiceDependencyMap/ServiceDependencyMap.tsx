@@ -129,7 +129,7 @@ function ServiceDependencyMapInner({
 
       <div className="prism-well rounded-xl p-2 border" style={STYLE_BORDER_DIVIDER}>
         <svg
-          role="img"
+          role="group"
           aria-label={title}
           viewBox="0 0 520 220"
           className="w-full h-auto prism-contain-box"

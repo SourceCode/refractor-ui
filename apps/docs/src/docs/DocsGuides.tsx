@@ -63,7 +63,7 @@ function CodeBlockCard({ title, filename, code }: CodeBlockCardProps) {
         <button
           type="button"
           onClick={handleCopy}
-          className="prism-crystal prism-focus-ring h-8 px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--prism-text-primary)] cursor-pointer shrink-0"
+          className="prism-crystal prism-focus-ring min-h-11 sm:min-h-8 h-auto px-3.5 sm:px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--prism-text-primary)] cursor-pointer shrink-0"
         >
           {copied ? (
             <>

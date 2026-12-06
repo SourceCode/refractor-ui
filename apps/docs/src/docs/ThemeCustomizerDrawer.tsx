@@ -163,7 +163,7 @@ const theme = createPrismTheme({
             })}
           </div>
 
-          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
             {filteredThemes.map((preset) => {
               const active = themePreset === preset.id;
               return (

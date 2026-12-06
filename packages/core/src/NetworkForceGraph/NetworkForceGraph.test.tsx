@@ -66,7 +66,7 @@ describe('NetworkForceGraph', () => {
 
     expect(screen.getByTestId('network-count-pill')).toHaveTextContent('5 nodes · 3 edges');
 
-    const svg = screen.getByRole('img', { name: 'Service Mesh Topology' });
+    const svg = screen.getByRole('group', { name: 'Service Mesh Topology' });
     expect(svg).toHaveAttribute('viewBox', '0 0 600 280');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toMatch(/\brgba?\s*\(/i);

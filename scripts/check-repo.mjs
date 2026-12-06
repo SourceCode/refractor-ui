@@ -139,7 +139,27 @@ for (const file of tsFiles) {
   });
 }
 
-// 5. Verify CHANGELOG.md documents current version
+// 5. Verify GitHub Actions workflows pin every `uses:` step to an immutable 40-char commit SHA
+const ciTemplatesDir = path.join(ROOT, '.github', 'ci-templates');
+if (fs.existsSync(ciTemplatesDir)) {
+  const PINNED_USES_RE = /^[^#]*\buses:\s*[^@\s]+@[0-9a-f]{40}\b/;
+  for (const entry of fs.readdirSync(ciTemplatesDir)) {
+    if (!entry.endsWith('.yml') && !entry.endsWith('.yaml')) continue;
+    const relWorkflow = `.github/ci-templates/${entry}`;
+    const wfLines = fs.readFileSync(path.join(ciTemplatesDir, entry), 'utf8').split(/\r?\n/);
+    wfLines.forEach((line, idx) => {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('#')) return;
+      if (/^(?:-\s*)?uses\s*:/.test(trimmed) && !PINNED_USES_RE.test(line)) {
+        errors.push(
+          `Unpinned GitHub Action in ${relWorkflow}:${idx + 1} (must pin to 40-char commit SHA) -> ${trimmed}`
+        );
+      }
+    });
+  }
+}
+
+// 6. Verify CHANGELOG.md documents current version
 const changelog = fs.existsSync(path.join(ROOT, 'CHANGELOG.md'))
   ? fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8')
   : '';

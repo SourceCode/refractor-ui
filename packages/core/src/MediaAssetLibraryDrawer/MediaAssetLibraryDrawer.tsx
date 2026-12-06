@@ -50,14 +50,14 @@ function MediaAssetLibraryDrawerInner({
   const override = useComponentOverride('MediaAssetLibraryDrawer');
   const [query, setQuery] = useState<string>('');
   const [activeFolder, setActiveFolder] = useState<string>('All');
-  const [altEdits, setAltEdits] = useState<Record<string, string>>({});
+  const [altEdits, setAltEdits] = useState<ReadonlyMap<string, string>>(() => new Map());
 
   const folders = ['All', ...Array.from(new Set(assets.map((a) => a.folder)))];
   const normalizedQuery = query.trim().toLowerCase();
 
   const filtered = assets.filter((asset) => {
     const folderMatch = activeFolder === 'All' || asset.folder === activeFolder;
-    const currentAlt = altEdits[asset.id] !== undefined ? altEdits[asset.id]! : asset.altText;
+    const currentAlt = altEdits.get(asset.id) ?? asset.altText;
     const queryMatch =
       !normalizedQuery ||
       asset.filename.toLowerCase().includes(normalizedQuery) ||
@@ -66,7 +66,11 @@ function MediaAssetLibraryDrawerInner({
   });
 
   const handleAltChange = (assetId: string, nextAlt: string) => {
-    setAltEdits((prev) => ({ ...prev, [assetId]: nextAlt }));
+    setAltEdits((prev) => {
+      const next = new Map(prev);
+      next.set(assetId, nextAlt);
+      return next;
+    });
     onUpdateAltText?.(assetId, nextAlt);
   };
 
@@ -125,7 +129,7 @@ function MediaAssetLibraryDrawerInner({
 
       <div className="flex flex-col gap-2">
         {filtered.map((asset) => {
-          const currentAlt = altEdits[asset.id] !== undefined ? altEdits[asset.id]! : asset.altText;
+          const currentAlt = altEdits.get(asset.id) ?? asset.altText;
           return (
             <div key={asset.id} className="prism-well rounded-xl p-3 flex flex-col gap-2">
               <div className="flex flex-wrap items-center justify-between gap-2">

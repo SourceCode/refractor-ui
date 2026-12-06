@@ -534,7 +534,7 @@ function DumbbellPlotInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} comparing ${baselineLabel} and ${currentLabel} across ${plotModel.rows.length} ${plotModel.rows.length === 1 ? 'category' : 'categories'}`}
               data-testid="dumbbell-svg"
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

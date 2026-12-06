@@ -605,7 +605,7 @@ function GeoFlowArcMapInner({
         <>
           <div className="prism-well rounded-2xl p-2 overflow-hidden">
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} geospatial arc map with ${geometry.hubs.length} hubs and ${geometry.flows.length} routes`}
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
               preserveAspectRatio="xMidYMid meet"

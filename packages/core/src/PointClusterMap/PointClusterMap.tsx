@@ -634,7 +634,7 @@ function PointClusterMapInner({
         <>
           <div className={cx(canvasClass, 'prism-well rounded-2xl p-2 overflow-hidden')}>
             <svg
-              role="img"
+              role="group"
               aria-labelledby={headingId}
               aria-label={`${title} point cluster map`}
               data-testid="cluster-map-svg"

@@ -45,12 +45,16 @@ function SyncedSectionManagerInner({
   ...rest
 }: SyncedSectionManagerProps) {
   const override = useComponentOverride('SyncedSectionManager');
-  const [syncOverrides, setSyncOverrides] = useState<Record<string, boolean>>({});
+  const [syncOverrides, setSyncOverrides] = useState<ReadonlyMap<string, boolean>>(() => new Map());
 
   const toggleSync = (section: SyncedSectionItem) => {
-    const current = syncOverrides[section.id] !== undefined ? syncOverrides[section.id] : section.synced;
+    const current = syncOverrides.get(section.id) ?? section.synced;
     const next = !current;
-    setSyncOverrides((prev) => ({ ...prev, [section.id]: next }));
+    setSyncOverrides((prev) => {
+      const updated = new Map(prev);
+      updated.set(section.id, next);
+      return updated;
+    });
     onToggleSync?.(section.id, next);
   };
 
@@ -80,8 +84,7 @@ function SyncedSectionManagerInner({
 
       <div className="flex flex-col gap-2">
         {sections.map((section) => {
-          const isSynced =
-            syncOverrides[section.id] !== undefined ? syncOverrides[section.id] : section.synced;
+          const isSynced = syncOverrides.get(section.id) ?? section.synced;
 
           return (
             <div

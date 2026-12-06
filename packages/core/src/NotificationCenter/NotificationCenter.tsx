@@ -390,7 +390,7 @@ function NotificationCenterInner({
         })}
       </div>
 
-      <div className="flex-1 min-h-0 max-h-96 overflow-y-auto space-y-2 pr-0.5">
+      <div className="flex-1 min-h-0 space-y-2">
         {filteredItems.length === 0 ? (
           <div
             data-testid="notification-empty-state"

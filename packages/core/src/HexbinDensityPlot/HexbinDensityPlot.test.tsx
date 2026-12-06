@@ -57,7 +57,7 @@ describe('HexbinDensityPlot', () => {
     expect(legend).toHaveTextContent('Peak');
     expect(legend.querySelectorAll('[data-role="hexbin-legend-step"]')).toHaveLength(5);
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: /Hexbin Spatial Aggregation hexbin density plot aggregating 64 points/,
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 440 250');
@@ -220,7 +220,7 @@ describe('HexbinDensityPlot', () => {
     for (const { tone, token } of toneExpectations) {
       rerender(<HexbinDensityPlot tone={tone} columns={10} data-testid="tone-plot" />);
       expect(screen.getByTestId('tone-plot')).toHaveAttribute('data-tone', tone);
-      expect(screen.getByRole('img').innerHTML).toContain(token);
+      expect(screen.getByRole('group').innerHTML).toContain(token);
       expect(screen.getByTestId('tone-plot').innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     }
 
@@ -247,7 +247,7 @@ describe('HexbinDensityPlot', () => {
     expect(screen.getByTestId('hexbin-telemetry-pill')).toHaveTextContent(
       '1 point · 1 populated bin'
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('inspector-center')).toHaveTextContent('Center (50, 100)');
     expect(screen.getByTestId('inspector-count')).toHaveTextContent('1 point');
     expect(screen.getByTestId('inspector-share')).toHaveTextContent('100.0% share');
@@ -270,7 +270,7 @@ describe('HexbinDensityPlot', () => {
     expect(screen.getByTestId('hexbin-telemetry-pill')).toHaveTextContent(
       '2 points · 1 populated bin'
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('inspector-center')).toHaveTextContent('Center (0, 0)');
     expect(screen.getByTestId('inspector-count')).toHaveTextContent('2 points');
   });
@@ -287,7 +287,7 @@ describe('HexbinDensityPlot', () => {
     const status = screen.getByRole('status');
     expect(status).toHaveAttribute('data-testid', 'hexbin-empty');
     expect(status).toHaveTextContent('No spatial points available for hexagonal aggregation.');
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
     expect(screen.queryByTestId('hexbin-inspector')).toBeNull();
 
     rerender(

@@ -90,7 +90,7 @@ describe('TearOffMenu', () => {
     );
 
     const menu = screen.getByRole('menu', { name: 'View & Guides' });
-    expect(menu).toHaveClass('prism-slab', 'w-[min(19rem,calc(100vw-2rem))]');
+    expect(menu.parentElement).toHaveClass('prism-slab', 'w-[min(19rem,calc(100vw-2rem))]');
 
     const grip = screen.getByRole('button', {
       name: 'Tear off menu into floating palette',

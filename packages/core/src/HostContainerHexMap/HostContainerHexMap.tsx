@@ -203,7 +203,7 @@ function HostContainerHexMapInner({
                   <span style={STYLE_TEXT_SECONDARY}>{clusterHosts.length} hosts</span>
                 </div>
                 <svg
-                  role="img"
+                  role="group"
                   aria-label={`${clusterName} host hex grid`}
                   viewBox={`0 0 ${svgW} ${svgH}`}
                   className="w-full h-auto prism-contain-box"

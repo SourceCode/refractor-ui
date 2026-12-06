@@ -56,7 +56,7 @@ describe('PolarAreaRoseChart', () => {
     expect(radiusBtn).toHaveAttribute('aria-pressed', 'false');
 
     const svg = screen.getByTestId('polar-rose-svg');
-    expect(svg).toHaveAttribute('role', 'img');
+    expect(svg).toHaveAttribute('role', 'group');
     expect(svg).toHaveAttribute('viewBox', '0 0 320 320');
     expect(svg).toHaveClass(
       'refractor-polar-area-rose-chart__svg',

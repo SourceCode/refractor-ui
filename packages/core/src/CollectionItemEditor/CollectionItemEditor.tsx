@@ -162,7 +162,7 @@ function CollectionItemEditorInner({
             {items.map((item, idx) => {
               const isSelected = selectedItem?.id === item.id;
               return (
-                <li key={item.id}>
+                <li key={item.id} role="presentation">
                   <button
                     type="button"
                     role="option"

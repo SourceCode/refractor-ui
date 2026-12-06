@@ -47,7 +47,7 @@ describe('BarColumnChart', () => {
     expect(root).toHaveAttribute('data-orientation', 'vertical');
     expect(root).toHaveAttribute('data-layout', 'grouped');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Category Comparison vertical grouped bar chart',
     });
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
@@ -88,7 +88,7 @@ describe('BarColumnChart', () => {
     expect(root).toHaveAttribute('data-orientation', 'vertical');
     expect(root).toHaveAttribute('data-layout', 'stacked');
     expect(
-      screen.getByRole('img', { name: 'Regional Mix vertical stacked bar chart' }).innerHTML
+      screen.getByRole('group', { name: 'Regional Mix vertical stacked bar chart' }).innerHTML
     ).not.toContain('NaN');
 
     // horizontal + stacked
@@ -96,7 +96,7 @@ describe('BarColumnChart', () => {
     expect(root).toHaveAttribute('data-orientation', 'horizontal');
     expect(root).toHaveAttribute('data-layout', 'stacked');
     expect(
-      screen.getByRole('img', { name: 'Regional Mix horizontal stacked bar chart' }).innerHTML
+      screen.getByRole('group', { name: 'Regional Mix horizontal stacked bar chart' }).innerHTML
     ).not.toContain('NaN');
 
     // horizontal + grouped
@@ -104,7 +104,7 @@ describe('BarColumnChart', () => {
     expect(root).toHaveAttribute('data-orientation', 'horizontal');
     expect(root).toHaveAttribute('data-layout', 'grouped');
     expect(
-      screen.getByRole('img', { name: 'Regional Mix horizontal grouped bar chart' }).innerHTML
+      screen.getByRole('group', { name: 'Regional Mix horizontal grouped bar chart' }).innerHTML
     ).not.toContain('NaN');
 
     // Back to vertical via button
@@ -194,9 +194,9 @@ describe('BarColumnChart', () => {
       'Select any bar to inspect exact category and series values.'
     );
     // Single visible series in grouped mode (both vertical and horizontal)
-    expect(screen.getByRole('img').querySelectorAll('rect')).toHaveLength(2);
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('rect')).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'Horizontal' }));
-    expect(screen.getByRole('img').querySelectorAll('rect')).toHaveLength(2);
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('rect')).toHaveLength(2);
 
     // Hide remaining series -> all-hidden notice
     fireEvent.click(betaPill);
@@ -208,7 +208,7 @@ describe('BarColumnChart', () => {
     // Re-enable Alpha -> chart returns
     fireEvent.click(alphaPill);
     expect(alphaPill).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('img').querySelectorAll('rect')).toHaveLength(2);
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('rect')).toHaveLength(2);
   });
 
   it('clamps height, auto-cycles tones when omitted, handles invalid/negative/zero/short values, and shrinks categories safely', () => {
@@ -229,7 +229,7 @@ describe('BarColumnChart', () => {
       />
     );
 
-    const svgLow = screen.getByRole('img');
+    const svgLow = document.querySelector('svg[role="group"]')!;
     expect(svgLow).toHaveAttribute('viewBox', '0 0 560 140');
     expect(svgLow.innerHTML).not.toContain('NaN');
     expect(svgLow.innerHTML).toContain('var(--prism-warning-main)');
@@ -237,7 +237,7 @@ describe('BarColumnChart', () => {
 
     // Flip to horizontal stacked with zeros
     fireEvent.click(screen.getByRole('button', { name: 'Horizontal' }));
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(document.querySelector('svg[role="group"]')!.innerHTML).not.toContain('NaN');
 
     // Select category index 1, then shrink categories to 1 -> readout falls back safely
     fireEvent.click(screen.getByRole('button', { name: 'B · S1: 0' }));
@@ -250,7 +250,7 @@ describe('BarColumnChart', () => {
         height={999}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 560 520');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 560 520');
     expect(screen.getByTestId('bar-column-readout')).toHaveTextContent(
       'Select any bar to inspect exact category and series values.'
     );
@@ -263,7 +263,7 @@ describe('BarColumnChart', () => {
         height={Number.NaN}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 560 240');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 560 240');
   });
 
   it('renders clean empty states when categories or series are empty and neutralizes XSS strings', () => {

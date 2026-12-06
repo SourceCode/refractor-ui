@@ -697,8 +697,6 @@ function TearOffMenuInner({
           {isDockedDropdownOpen ? (
             <div
               id={dropdownId}
-              role="menu"
-              aria-label={resolvedMenuLabel}
               className={cx(
                 dropdownClass,
                 'prism-slab absolute left-0 top-full mt-2 z-40 w-[min(19rem,calc(100vw-2rem))] p-2 flex flex-col gap-1'
@@ -767,6 +765,7 @@ function TearOffMenuInner({
               </button>
 
               {/* Docked Menu Actions */}
+              <div role="menu" aria-label={resolvedMenuLabel} className="flex flex-col gap-1">
               {normalizedItems.length === 0 ? (
                 <div
                   role="menuitem"
@@ -831,6 +830,7 @@ function TearOffMenuInner({
                   );
                 })
               )}
+              </div>
             </div>
           ) : null}
         </div>

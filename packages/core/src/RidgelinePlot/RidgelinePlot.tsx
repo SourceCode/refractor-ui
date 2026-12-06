@@ -681,7 +681,7 @@ function RidgelinePlotInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} ridgeline density plot across ${geometry.computedRows.length} ${geometry.computedRows.length === 1 ? 'cohort' : 'cohorts'}`}
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
               className={cx(svgClass, 'w-full h-auto select-none block', 'prism-contain-box')}

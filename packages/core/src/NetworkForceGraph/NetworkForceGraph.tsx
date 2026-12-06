@@ -703,7 +703,7 @@ function NetworkForceGraphInner({
         <>
           <div className={cx(canvasClass, 'prism-well rounded-2xl p-2 overflow-hidden')}>
             <svg
-              role="img"
+              role="group"
               aria-labelledby={headingId}
               aria-label={`${title} network force graph`}
               data-testid="network-force-svg"

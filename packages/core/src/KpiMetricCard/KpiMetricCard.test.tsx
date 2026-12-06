@@ -58,7 +58,7 @@ describe('KpiMetricCard', () => {
     expect(screen.getByTestId('kpi-icon')).toBeInTheDocument();
     expect(screen.getByTestId('kpi-footer')).toBeInTheDocument();
 
-    const svg = screen.getByRole('img', { name: 'Monthly Recurring Revenue trend sparkline' });
+    const svg = screen.getByRole('group', { name: 'Monthly Recurring Revenue trend sparkline' });
     expect(svg.innerHTML).toContain('var(--prism-success-main)');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');
@@ -79,7 +79,7 @@ describe('KpiMetricCard', () => {
     const card = screen.getByTestId('kpi-tone');
     expect(card).toHaveAttribute('data-tone', 'negative');
     expect(screen.getByText('-3.2%')).toBeInTheDocument();
-    expect(screen.getByRole('img').innerHTML).toContain('var(--prism-error-main)');
+    expect(screen.getByRole('group').innerHTML).toContain('var(--prism-error-main)');
 
     // Zero delta -> neutral
     rerender(
@@ -93,7 +93,7 @@ describe('KpiMetricCard', () => {
     );
     expect(card).toHaveAttribute('data-tone', 'neutral');
     expect(screen.getByText('0.0%')).toBeInTheDocument();
-    expect(screen.getByRole('img').innerHTML).toContain('var(--prism-primary-main)');
+    expect(screen.getByRole('group').innerHTML).toContain('var(--prism-primary-main)');
 
     // Inverted semantics: negative delta is positive (e.g. latency drop)
     rerender(
@@ -110,7 +110,7 @@ describe('KpiMetricCard', () => {
     expect(card).toHaveAttribute('data-tone', 'positive');
     expect(card).toHaveAttribute('data-inverted', 'true');
     expect(screen.getByText('-14.5%')).toBeInTheDocument();
-    expect(screen.getByRole('img').innerHTML).toContain('var(--prism-success-main)');
+    expect(screen.getByRole('group').innerHTML).toContain('var(--prism-success-main)');
 
     // Inverted semantics: positive delta is negative (e.g. latency spike)
     rerender(
@@ -126,7 +126,7 @@ describe('KpiMetricCard', () => {
     );
     expect(card).toHaveAttribute('data-tone', 'negative');
     expect(screen.getByText('+18.2%')).toBeInTheDocument();
-    expect(screen.getByRole('img').innerHTML).toContain('var(--prism-error-main)');
+    expect(screen.getByRole('group').innerHTML).toContain('var(--prism-error-main)');
 
     // Omitted deltaPercent with deltaLabel only
     rerender(
@@ -175,7 +175,7 @@ describe('KpiMetricCard', () => {
     expect(screen.getByText('138 req/s')).toBeInTheDocument();
 
     // Mouse leave sparkline container resets to summary
-    const sparklineSvg = screen.getByRole('img', { name: 'Throughput trend sparkline' });
+    const sparklineSvg = screen.getByRole('group', { name: 'Throughput trend sparkline' });
     fireEvent.mouseLeave(sparklineSvg.parentElement as HTMLElement);
     expect(screen.getByText('Latest (Thu)')).toBeInTheDocument();
 
@@ -222,7 +222,7 @@ describe('KpiMetricCard', () => {
 
     // Single point [42]
     rerender(<KpiMetricCard label="Metric" value={42} sparkline={[42]} data-testid="adv-kpi" />);
-    const singleSvg = screen.getByRole('img', { name: 'Metric trend sparkline' });
+    const singleSvg = screen.getByRole('group', { name: 'Metric trend sparkline' });
     expect(singleSvg.innerHTML).not.toContain('NaN');
     expect(singleSvg.innerHTML).not.toContain('Infinity');
     expect(singleSvg.querySelector('polyline')?.getAttribute('points')).toBe('120,31');
@@ -231,7 +231,7 @@ describe('KpiMetricCard', () => {
     rerender(
       <KpiMetricCard label="Metric" value={10} sparkline={[10, 10, 10]} data-testid="adv-kpi" />
     );
-    const flatSvg = screen.getByRole('img', { name: 'Metric trend sparkline' });
+    const flatSvg = screen.getByRole('group', { name: 'Metric trend sparkline' });
     expect(flatSvg.innerHTML).not.toContain('NaN');
     expect(flatSvg.querySelector('polyline')?.getAttribute('points')).toBe('8,31 120,31 232,31');
 
@@ -239,13 +239,13 @@ describe('KpiMetricCard', () => {
     rerender(
       <KpiMetricCard label="Metric" value={0} sparkline={[0, 0, 0]} data-testid="adv-kpi" />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // Negative values [-20, -5, 15]
     rerender(
       <KpiMetricCard label="Delta" value={-5} sparkline={[-20, -5, 15]} data-testid="adv-kpi" />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // NaN / Infinity inside numeric sparkline, object sparkline, deltaPercent, and value
     rerender(
@@ -262,8 +262,8 @@ describe('KpiMetricCard', () => {
     expect(screen.getByText('0.0%')).toBeInTheDocument();
     expect(card.textContent).not.toContain('NaN');
     expect(card.textContent).not.toContain('Infinity');
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
-    expect(screen.getByRole('img').innerHTML).not.toContain('Infinity');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('Infinity');
 
     // Non-finite inside KpiSparklinePoint entries + shrinking series after selection
     rerender(
@@ -282,7 +282,7 @@ describe('KpiMetricCard', () => {
     const objPoints = screen.getAllByRole('button');
     fireEvent.click(objPoints[2]!);
     expect(screen.getByText('C')).toBeInTheDocument();
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // Shrink sparkline while activeIndex was 2 -> gracefully falls back to summary without crashing
     rerender(

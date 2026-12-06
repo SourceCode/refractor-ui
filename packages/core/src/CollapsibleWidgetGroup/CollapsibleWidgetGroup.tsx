@@ -69,6 +69,7 @@ function CollapsibleWidgetGroupInner({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span
+            role="img"
             className="prism-chip p-1 rounded-md cursor-grab"
             aria-label="Drag widget group handle"
             style={STYLE_TEXT_SECONDARY}

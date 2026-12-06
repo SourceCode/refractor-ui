@@ -10,7 +10,7 @@ describe('ServiceDependencyMap', () => {
     render(<ServiceDependencyMap ref={ref} onSelectNode={onSelectNode} data-testid="sdm-root" />);
 
     expect(ref.current).toBe(screen.getByTestId('sdm-root'));
-    const svg = screen.getByRole('img', { name: 'Service Dependency Map' });
+    const svg = screen.getByRole('group', { name: 'Service Dependency Map' });
     expect(svg).toHaveAttribute('viewBox', '0 0 520 220');
     expect(svg).toHaveClass('prism-contain-box');
 

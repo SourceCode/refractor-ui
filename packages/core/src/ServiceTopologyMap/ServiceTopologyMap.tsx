@@ -806,7 +806,7 @@ function ServiceTopologyMapInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-labelledby={headingId}
               data-testid="topology-svg"
               viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}

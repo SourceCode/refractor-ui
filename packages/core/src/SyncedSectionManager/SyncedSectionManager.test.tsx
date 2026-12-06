@@ -26,4 +26,24 @@ describe('SyncedSectionManager', () => {
       expect.objectContaining({ id: 'global-nav', usageCount: 14 })
     );
   });
+
+  it('handles __proto__, constructor, and toString section IDs with boolean sync state', () => {
+    const onToggleSync = vi.fn();
+    render(
+      <SyncedSectionManager
+        onToggleSync={onToggleSync}
+        sections={[
+          { id: '__proto__', name: 'Proto Banner', category: 'Hero', usageCount: 2, synced: false },
+          { id: 'constructor', name: 'Ctor Footer', category: 'Footer', usageCount: 3, synced: false },
+          { id: 'toString', name: 'ToString Nav', category: 'Header', usageCount: 1, synced: true },
+        ]}
+      />
+    );
+
+    const ctorSwitch = screen.getByRole('switch', { name: 'Sync Ctor Footer' });
+    expect(ctorSwitch).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(ctorSwitch);
+    expect(onToggleSync).toHaveBeenCalledWith('constructor', true);
+    expect(ctorSwitch).toHaveAttribute('aria-checked', 'true');
+  });
 });

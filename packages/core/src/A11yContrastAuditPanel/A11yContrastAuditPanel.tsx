@@ -56,14 +56,18 @@ function A11yContrastAuditPanelInner({
   ...rest
 }: A11yContrastAuditPanelProps) {
   const override = useComponentOverride('A11yContrastAuditPanel');
-  const [resolvedIds, setResolvedIds] = useState<Record<string, boolean>>({});
+  const [resolvedIds, setResolvedIds] = useState<ReadonlySet<string>>(() => new Set());
 
   const unresolvedCount = issues.filter(
-    (issue) => !(resolvedIds[issue.id] || issue.resolved)
+    (issue) => !(resolvedIds.has(issue.id) || Boolean(issue.resolved))
   ).length;
 
   const handleFix = (issue: A11yAuditIssue) => {
-    setResolvedIds((prev) => ({ ...prev, [issue.id]: true }));
+    setResolvedIds((prev) => {
+      const next = new Set(prev);
+      next.add(issue.id);
+      return next;
+    });
     onQuickFix?.(issue);
   };
 
@@ -102,7 +106,7 @@ function A11yContrastAuditPanelInner({
         <button
           type="button"
           onClick={() => {
-            setResolvedIds({});
+            setResolvedIds(new Set());
             onRescan?.();
           }}
           className="prism-btn-secondary prism-focus-ring px-3 py-1 rounded-full text-xs font-medium cursor-pointer"
@@ -113,7 +117,7 @@ function A11yContrastAuditPanelInner({
 
       <div className="flex flex-col gap-2">
         {issues.map((issue) => {
-          const isResolved = Boolean(resolvedIds[issue.id] || issue.resolved);
+          const isResolved = resolvedIds.has(issue.id) || Boolean(issue.resolved);
           return (
             <div
               key={issue.id}

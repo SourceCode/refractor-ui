@@ -58,7 +58,7 @@ describe('LineMultiSeriesChart', () => {
     expect(root).toHaveAttribute('data-smooth', 'true');
     expect(root).not.toHaveAttribute('data-empty');
 
-    const svg = screen.getByRole('img', { name: 'API Latency' });
+    const svg = screen.getByRole('group', { name: 'API Latency' });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 220');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');

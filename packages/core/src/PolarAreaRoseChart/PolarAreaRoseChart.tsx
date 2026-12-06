@@ -531,7 +531,7 @@ function PolarAreaRoseChartInner({
         <>
           <div className={cx(wellClass, 'prism-well rounded-2xl p-3 sm:p-4 w-full max-w-full min-w-0')}>
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} polar area rose chart (${scaleModeLabel} scale across ${computedSlices.length} sectors)`}
               data-testid="polar-rose-svg"
               viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}

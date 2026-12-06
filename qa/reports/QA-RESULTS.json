@@ -1,0 +1,69 @@
+{
+  "version": "1.63.0",
+  "generatedAt": "2026-12-06T14:02:06.343Z",
+  "certificationStatus": "PARTIALLY_CERTIFIED_AUTOMATED_WEB_ENGINES",
+  "inventory": {
+    "coreComponents": 491,
+    "documentedComponents": 491,
+    "auditedComponents": 491,
+    "categories": 76,
+    "themes": 67,
+    "exampleScreens": 30,
+    "documentationRoutes": 6
+  },
+  "browsers": {
+    "chromium": {
+      "version": "153.0.8010.12",
+      "status": "tested",
+      "playwrightPassed": "10/10"
+    },
+    "firefox": {
+      "version": "159.0",
+      "status": "tested",
+      "playwrightPassed": "10/10"
+    },
+    "webkit": {
+      "version": "27.2",
+      "status": "tested",
+      "playwrightPassed": "10/10"
+    },
+    "nativeSafariMacOsIos": {
+      "version": null,
+      "status": "blocked_environment"
+    },
+    "physicalMobileDevices": {
+      "version": null,
+      "status": "blocked_environment"
+    }
+  },
+  "postRemediationDocs": {
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "breakpointOverflows": 0,
+    "zoomOverflows": 0,
+    "performanceLab": {
+      "gettingStarted": {
+        "loadMs": 1191,
+        "lcpMs": 312,
+        "cls": 0.0093,
+        "shiftCount": 1,
+        "domContentLoadedMs": 186,
+        "domNodeCount": 1591
+      },
+      "overview": {
+        "loadMs": 1231,
+        "lcpMs": 340,
+        "cls": 0.0034,
+        "domNodeCount": 3272
+      }
+    }
+  },
+  "fleetMetrics": {
+    "totalAudited": 491,
+    "runtimeErrors": 0,
+    "horizontalOverflows": 0,
+    "cleanBaseline": 330,
+    "directlyRemediatedCount": 66
+  }
+}

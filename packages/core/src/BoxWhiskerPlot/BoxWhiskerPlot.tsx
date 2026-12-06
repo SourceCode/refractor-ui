@@ -447,7 +447,7 @@ function BoxWhiskerPlotInner({
         <>
           <div className="w-full overflow-x-auto">
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} box and whisker plot across ${preparedSeries.length} series`}
               viewBox={`0 0 ${SVG_WIDTH} ${clampedHeight}`}
               style={{ height: `${clampedHeight}px` }}

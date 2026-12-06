@@ -85,7 +85,7 @@ describe('ChartCrosshairTooltip', () => {
       'Hover or focus to inspect'
     );
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Crosshair Multi-Series Inspector',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 600 240');

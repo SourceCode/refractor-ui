@@ -45,7 +45,7 @@ describe('ComboDualAxisChart', () => {
     );
     expect(root).toHaveStyle({ maxWidth: '700px' });
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Volume vs. Rate dual-axis chart comparing Requests and Conversion',
     });
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
@@ -155,7 +155,7 @@ describe('ComboDualAxisChart', () => {
       />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     expect(svg).toHaveAttribute('viewBox', '0 0 580 140');
     expect(svg.innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('combo-dual-axis-readout')).toHaveTextContent(
@@ -174,8 +174,8 @@ describe('ComboDualAxisChart', () => {
         height={900}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 580 520');
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 580 520');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('combo-dual-axis-readout')).toHaveTextContent(
       'Solo · Vol: 50 · Rate: 25%'
     );
@@ -191,8 +191,8 @@ describe('ComboDualAxisChart', () => {
         height={Number.NaN}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 580 240');
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 580 240');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // Decreasing line values including negative minimum occurring after index 0
     rerender(
@@ -205,7 +205,7 @@ describe('ComboDualAxisChart', () => {
         lineUnit="pts"
       />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // Flat all-zero line values
     rerender(
@@ -217,7 +217,7 @@ describe('ComboDualAxisChart', () => {
         lineValues={[0, 0]}
       />
     );
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
   });
 
   it('renders clean empty state when labels is empty and neutralizes XSS payloads', () => {

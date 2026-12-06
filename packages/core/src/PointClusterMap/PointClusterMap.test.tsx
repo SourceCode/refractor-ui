@@ -92,7 +92,7 @@ describe('PointClusterMap', () => {
     expect(screen.getByTestId('cluster-map-telemetry')).toHaveTextContent('4 markers · 1 clusters');
     expect(screen.getByTestId('cluster-map-zoom-value')).toHaveTextContent('1×');
 
-    const svg = screen.getByRole('img', { name: 'Global Edge Telemetry' });
+    const svg = screen.getByRole('group', { name: 'Global Edge Telemetry' });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 320');
     expect(svg).toHaveStyle({ height: '280px' });
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);

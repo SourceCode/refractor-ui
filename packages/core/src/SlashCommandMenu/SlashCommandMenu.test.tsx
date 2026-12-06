@@ -36,7 +36,7 @@ describe('SlashCommandMenu', () => {
     );
 
     const root = screen.getByTestId('slash-root');
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' });
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' });
     const listbox = screen.getByRole('listbox', { name: 'Slash commands' });
     const feedback = screen.getByTestId('slash-command-feedback');
 
@@ -104,7 +104,7 @@ describe('SlashCommandMenu', () => {
     render(<SlashCommandMenu defaultMenuOpen={false} data-testid="slash-root" />);
 
     const root = screen.getByTestId('slash-root');
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' });
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' });
 
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     expect(textarea).toHaveAttribute('aria-expanded', 'false');
@@ -161,7 +161,7 @@ describe('SlashCommandMenu', () => {
       />
     );
 
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' }) as HTMLTextAreaElement;
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' }) as HTMLTextAreaElement;
 
     // Keys while menu is closed do not insert or hijack editing
     fireEvent.keyDown(textarea, { key: 'Enter' });
@@ -243,7 +243,7 @@ describe('SlashCommandMenu', () => {
       </div>
     );
 
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' }) as HTMLTextAreaElement;
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' }) as HTMLTextAreaElement;
     const toggleBtn = screen.getByTestId('slash-command-toggle');
 
     // Hover highlights Embed Link (index 5)
@@ -291,7 +291,7 @@ describe('SlashCommandMenu', () => {
 
   it('renders clean role="status" empty states for zero-match queries and empty commands list, and ignores Arrow/Enter on empty results', () => {
     const { unmount } = render(<SlashCommandMenu />);
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' });
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' });
 
     fireEvent.change(textarea, { target: { value: '/zzzz-nomatch', selectionStart: 13 } });
     const emptyStatus = screen.getByRole('status');
@@ -347,7 +347,7 @@ describe('SlashCommandMenu', () => {
 
     render(<SlashCommandMenu title="Custom Knowledge Editor" commands={customCommands} />);
 
-    const textarea = screen.getByRole('textbox', { name: 'Document editor' });
+    const textarea = screen.getByRole('combobox', { name: 'Document editor' });
     expect(screen.getByTestId('slash-command-title')).toHaveTextContent('Custom Knowledge Editor');
     expect(screen.getAllByRole('option')).toHaveLength(4);
 

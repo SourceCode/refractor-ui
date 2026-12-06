@@ -298,14 +298,12 @@ function AudioWaveformPlayerInner({
           const isPlayed =
             progressRatio > 0 && (progressRatio >= 1 || bar.ratio < progressRatio);
           return (
-            <button
+            <span
               key={bar.id}
-              type="button"
-              tabIndex={-1}
+              role="presentation"
               data-testid={`waveform-bar-${bar.barIndex}`}
               data-played={isPlayed ? 'true' : 'false'}
               data-amplitude={bar.amplitude.toFixed(2)}
-              aria-label={`Seek to ${formatAudioTime(bar.targetSeconds)}`}
               onClick={() => seekTo(bar.targetSeconds)}
               style={{
                 height: `${Math.round(bar.amplitude * 100)}%`,
@@ -314,7 +312,7 @@ function AudioWaveformPlayerInner({
                   : 'var(--prism-secondary-main)',
                 opacity: isPlayed ? 1 : 0.35,
               }}
-              className="flex-1 min-w-[3px] rounded-full cursor-pointer disabled:cursor-not-allowed enabled:hover:brightness-110 transition-[color,background-color,border-color,opacity,transform] duration-150"
+              className="flex-1 min-w-[3px] rounded-full cursor-pointer hover:brightness-110 transition-[color,background-color,border-color,opacity,transform] duration-150"
             />
           );
         })}

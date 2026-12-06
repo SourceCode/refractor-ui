@@ -72,7 +72,7 @@ export function DocsHeroBanner() {
         <div className="inline-flex flex-wrap items-center gap-2">
           <span className="prism-emerald px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>v1.63.0 Public Release</span>
+            <span>v1.63.1 Public Release</span>
           </span>
           <span className="prism-crystal px-3 py-1 rounded-full text-xs font-medium text-slate-700 dark:text-slate-200">
             React 19 · TypeScript · Tailwind CSS v4 · Apache-2.0
@@ -83,14 +83,14 @@ export function DocsHeroBanner() {
           href="https://github.com/SourceCode/refractor-ui"
           target="_blank"
           rel="noopener noreferrer"
-          className="prism-crystal prism-focus-ring h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:brightness-105 transition-[color,background-color,border-color,opacity,transform]"
+          className="prism-crystal prism-focus-ring min-h-11 sm:min-h-9 h-auto px-3.5 py-1.5 max-w-full rounded-full inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:brightness-105 transition-[color,background-color,border-color,opacity,transform]"
         >
-          <span>github.com/SourceCode/refractor-ui</span>
-          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="break-all sm:break-normal">github.com/SourceCode/refractor-ui</span>
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         </a>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.95fr] gap-6 lg:gap-8 items-center">
+      <div className="grid grid-cols-1 xl:grid-cols-[1.25fr_0.95fr] gap-6 lg:gap-8 items-center">
         <div className="space-y-4">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.12]">
             Tactile Optical Glass UI, Engineered for Production.
@@ -169,7 +169,7 @@ export function DocsHeroBanner() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setPkgManager(pm)}
-                    className={`prism-focus-ring px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
+                    className={`prism-focus-ring min-h-11 sm:min-h-7 px-3 sm:px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
                       active
                         ? 'prism-btn-primary text-white'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
@@ -190,7 +190,7 @@ export function DocsHeroBanner() {
               type="button"
               aria-label="Copy install command"
               onClick={handleCopyInstall}
-              className="prism-crystal prism-focus-ring h-8 w-8 rounded-full inline-flex items-center justify-center shrink-0 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="prism-crystal prism-focus-ring h-11 w-11 sm:h-8 sm:w-8 rounded-full inline-flex items-center justify-center shrink-0 text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />

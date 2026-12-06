@@ -401,7 +401,7 @@ function RadarSpiderChartInner({
         <>
           <div className="flex items-center justify-center">
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} radar chart`}
               data-testid="radar-spider-svg"
               viewBox={`0 0 ${clampedSize} ${clampedSize}`}

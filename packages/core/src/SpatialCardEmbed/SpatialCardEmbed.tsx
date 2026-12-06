@@ -127,7 +127,7 @@ function SpatialCardEmbedInner({
 
       <div
         data-testid="spatial-card-scroll-body"
-        className="prism-well rounded-xl p-2.5 border max-h-36 overflow-y-auto flex flex-col gap-1.5 text-xs leading-relaxed"
+        className="prism-well rounded-xl p-2.5 border flex flex-col gap-1.5 text-xs leading-relaxed"
         style={{ ...STYLE_BORDER_DIVIDER, ...STYLE_TEXT_PRIMARY }}
       >
         {children ??

@@ -561,7 +561,7 @@ function SunburstChartInner({
       ) : (
         <div className="flex flex-col items-center justify-center">
           <svg
-            role="img"
+            role="group"
             aria-label={`${title} focused on ${activeFocus.label}`}
             viewBox={`0 0 ${clampedSize} ${clampedSize}`}
             style={{ width: `${clampedSize}px`, height: `${clampedSize}px` }}

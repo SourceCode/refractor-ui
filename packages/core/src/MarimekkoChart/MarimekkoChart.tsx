@@ -645,7 +645,7 @@ function MarimekkoChartInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} proportional marimekko chart across ${computedColumns.length} columns`}
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
               className={cx(svgClass, 'w-full h-auto select-none block', 'prism-contain-box')}

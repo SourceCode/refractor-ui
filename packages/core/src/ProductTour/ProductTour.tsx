@@ -369,18 +369,23 @@ function ProductTourInner({
                 data-step-dot={String(idx)}
                 data-active={isCurrent ? 'true' : undefined}
                 onClick={() => goToStep(idx)}
-                className={cx(
-                  'prism-focus-ring h-2 rounded-full transition-[color,background-color,border-color,opacity,transform] cursor-pointer',
-                  isCurrent ? 'w-6' : 'w-2'
-                )}
-                style={{
-                  backgroundColor: isCurrent
-                    ? 'var(--prism-primary-main)'
-                    : isCompleted
-                      ? 'var(--prism-success-main)'
-                      : 'var(--prism-text-disabled)',
-                }}
-              />
+                className="prism-focus-ring min-w-6 min-h-6 px-1 rounded-full inline-flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cx(
+                    'h-2 rounded-full transition-[color,background-color,border-color,opacity,transform]',
+                    isCurrent ? 'w-6' : 'w-2'
+                  )}
+                  style={{
+                    backgroundColor: isCurrent
+                      ? 'var(--prism-primary-main)'
+                      : isCompleted
+                        ? 'var(--prism-success-main)'
+                        : 'var(--prism-text-disabled)',
+                  }}
+                />
+              </button>
             );
           })}
         </div>

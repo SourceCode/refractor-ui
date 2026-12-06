@@ -418,13 +418,18 @@ function RadialGaugeInner({
       </div>
 
       <div className="flex items-center justify-center">
-        <svg
+        <span
+          className="sr-only"
           role="meter"
           aria-labelledby={headingId}
           aria-valuenow={clampedValue}
           aria-valuemin={safeMin}
           aria-valuemax={safeMax}
           aria-valuetext={ariaValueText}
+        />
+        <svg
+          role="group"
+          aria-labelledby={headingId}
           viewBox={`0 0 ${clampedSize} ${geometry.svgHeight}`}
           width={clampedSize}
           height={geometry.svgHeight}

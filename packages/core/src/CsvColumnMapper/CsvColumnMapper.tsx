@@ -1038,7 +1038,7 @@ function CsvColumnMapperInner({
           </div>
 
           <div className="prism-well rounded-2xl p-2 min-w-0 max-w-full">
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="prism-focus-ring overflow-x-auto rounded-lg">
               <table
                 aria-label="CSV validation preview"
                 className="w-full border-collapse text-xs"

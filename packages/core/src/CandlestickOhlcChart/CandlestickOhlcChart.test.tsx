@@ -76,7 +76,7 @@ describe('CandlestickOhlcChart', () => {
     expect(latestPill).toHaveTextContent('$192.60');
     expect(latestPill).toHaveTextContent('+1.58%');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Market OHLC / Candlestick candlestick chart across 14 sessions',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 460 220');
@@ -149,7 +149,7 @@ describe('CandlestickOhlcChart', () => {
       />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.querySelectorAll('rect[data-role="candle-body"]')).toHaveLength(4);
     expect(svg.querySelectorAll('line[data-role="ohlc-open-tick"]')).toHaveLength(0);
 
@@ -271,7 +271,7 @@ describe('CandlestickOhlcChart', () => {
     );
 
     expect(screen.getByTestId('no-vol-chart')).not.toHaveAttribute('data-show-volume');
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.querySelector('g[data-role="volume-section"]')).toBeNull();
     expect(svg.querySelectorAll('rect[data-role="volume-bar"]')).toHaveLength(0);
     expect(screen.getByTestId('inspector-volume')).toHaveTextContent('Vol —');
@@ -293,7 +293,7 @@ describe('CandlestickOhlcChart', () => {
     expect(screen.getByTestId('empty-candle')).toHaveAttribute('data-empty', 'true');
     const emptyStatus = screen.getByRole('status');
     expect(emptyStatus).toHaveTextContent('No market OHLC sessions to display.');
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
     expect(screen.queryByTestId('candlestick-latest-pill')).toBeNull();
     expect(screen.queryByTestId('candlestick-inspector')).toBeNull();
   });
@@ -333,7 +333,7 @@ describe('CandlestickOhlcChart', () => {
       <CandlestickOhlcChart data={adversarial} data-testid="adv-chart" />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.innerHTML).not.toContain('NaN');
     expect(svg.querySelectorAll('line[data-role="candle-wick"]')).toHaveLength(3);
 

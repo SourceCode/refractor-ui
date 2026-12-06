@@ -126,7 +126,7 @@ function CarouselSliderInner({
         <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
           Slide {safeIndex + 1} of {slides.length}
         </span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-0.5">
           {slides.map((s, idx) => (
             <button
               key={s.id}
@@ -134,10 +134,15 @@ function CarouselSliderInner({
               aria-label={`Go to slide ${idx + 1}`}
               aria-current={idx === safeIndex ? 'true' : undefined}
               onClick={() => setIndex(idx)}
-              className={`prism-focus-ring h-2 rounded-full transition-[color,background-color,border-color,opacity,transform] cursor-pointer ${
-                idx === safeIndex ? 'w-6 bg-orange-500' : 'w-2 bg-slate-400/60'
-              }`}
-            />
+              className="prism-focus-ring min-w-6 min-h-6 px-1 rounded-full inline-flex items-center justify-center cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 rounded-full transition-[color,background-color,border-color,opacity,transform] ${
+                  idx === safeIndex ? 'w-6 bg-orange-500' : 'w-2 bg-slate-400/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

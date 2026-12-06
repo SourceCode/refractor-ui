@@ -663,7 +663,7 @@ function QuadrantMatrixInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} plotting ${visibleItems.length} of ${plottedItems.length} initiatives across ${resolvedLabels.topLeft}, ${resolvedLabels.topRight}, ${resolvedLabels.bottomLeft}, and ${resolvedLabels.bottomRight}`}
               data-testid="quadrant-matrix-svg"
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

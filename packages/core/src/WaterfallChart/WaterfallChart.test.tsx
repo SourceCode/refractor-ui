@@ -57,7 +57,7 @@ describe('WaterfallChart', () => {
     expect(netBadge).toHaveClass('prism-emerald');
     expect(netBadge).toHaveTextContent('Net: $120k');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'P&L Waterfall waterfall chart across 6 steps',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 580 240');
@@ -167,7 +167,7 @@ describe('WaterfallChart', () => {
     );
 
     expect(screen.getByTestId('waterfall-net-badge')).toHaveTextContent('Net: $85');
-    expect(screen.getByRole('img').querySelectorAll('line[data-role="waterfall-connector"]')).toHaveLength(0);
+    expect(screen.getByRole('group').querySelectorAll('line[data-role="waterfall-connector"]')).toHaveLength(0);
 
     fireEvent.click(
       screen.getByRole('button', {
@@ -223,7 +223,7 @@ describe('WaterfallChart', () => {
     expect(netBadge.style.color).toBe('var(--prism-error-main)');
     expect(netBadge).toHaveTextContent('Net: -€20M');
 
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     const zeroLine = svg.querySelector('line[data-role="zero-baseline"]');
     expect(zeroLine).not.toBeNull();
     expect(zeroLine).toHaveAttribute('stroke', 'var(--prism-text-secondary)');
@@ -258,8 +258,8 @@ describe('WaterfallChart', () => {
     const { rerender } = render(
       <WaterfallChart steps={edgeSteps} height={90} onSelectStep={onSelectStep} />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 580 160');
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 580 160');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
 
     // Select last bar (index 3) and ensure runningTotal is +0 (not -0)
     const lastBar = screen.getByRole('button', {
@@ -280,7 +280,7 @@ describe('WaterfallChart', () => {
         height={900}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 580 480');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 580 480');
     expect(screen.getByTestId('waterfall-chart-readout')).toHaveTextContent(
       'Select any step bar to inspect exact delta and running total.'
     );
@@ -301,8 +301,8 @@ describe('WaterfallChart', () => {
         height={Number.NaN}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 580 240');
-    expect(screen.getByRole('img').innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 580 240');
+    expect(screen.getByRole('group').innerHTML).not.toContain('NaN');
   });
 
   it('renders clean empty state when steps is empty and neutralizes XSS strings', () => {
@@ -312,7 +312,7 @@ describe('WaterfallChart', () => {
     expect(screen.getByTestId('waterfall-chart-empty')).toHaveTextContent(
       'No waterfall steps to display.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
     expect(screen.queryByTestId('waterfall-chart-readout')).toBeNull();
     expect(screen.queryByTestId('waterfall-net-badge')).toBeNull();
 

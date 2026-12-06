@@ -53,7 +53,7 @@ describe('BumpChart', () => {
     expect(legendButtons[3]).toHaveAttribute('data-tone', 'amber');
     expect(legendButtons[4]).toHaveAttribute('data-tone', 'rose');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Rank Trajectory Bump Chart rank trajectory bump chart across 5 periods and 5 series',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 480 240');
@@ -114,7 +114,7 @@ describe('BumpChart', () => {
     const onSelectSeries = vi.fn<(selection: BumpSelection) => void>();
     render(<BumpChart onSelectSeries={onSelectSeries} />);
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const inspector = screen.getByTestId('bump-inspector');
 
     const organicQ1Plus = svg.querySelector(
@@ -210,7 +210,7 @@ describe('BumpChart', () => {
     const legendGroup = screen.getByRole('group', { name: 'Series trajectory legend' });
     const productLedBtn = within(legendGroup).getByRole('button', { name: /Product-Led/i });
     const organicBtn = within(legendGroup).getByRole('button', { name: /Organic Search/i });
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     const inspector = screen.getByTestId('bump-inspector');
 
     // Click Product-Led legend chip ON
@@ -262,7 +262,7 @@ describe('BumpChart', () => {
     const onSelectSeries = vi.fn<(selection: BumpSelection) => void>();
     render(<BumpChart onSelectSeries={onSelectSeries} />);
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     // At Q3 (periodIndex=2), default visual rank order is:
     // #1 product-led, #2 organic, #3 partner, #4 paid-media, #5 community
     const prodQ3 = svg.querySelector('g[data-series-id="product-led"][data-period-index="2"]')!;
@@ -353,7 +353,7 @@ describe('BumpChart', () => {
       />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.innerHTML).not.toContain('NaN');
     expect(svg.textContent).toContain('…');
 
@@ -401,7 +401,7 @@ describe('BumpChart', () => {
       />
     );
 
-    const soloSvg = screen.getByRole('img');
+    const soloSvg = document.querySelector('svg[role="group"]')!;
     expect(soloSvg.querySelectorAll('g[data-rank-rail]')).toHaveLength(1);
     const soloRailY = Number(
       soloSvg.querySelector('g[data-rank-rail="1"] line')?.getAttribute('y1')
@@ -435,7 +435,7 @@ describe('BumpChart', () => {
     expect(screen.getByRole('status')).toHaveTextContent(
       'Provide at least 2 periods and 1 ranked series to plot trajectories.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
     expect(screen.queryByTestId('bump-period-pill')).toBeNull();
     expect(screen.queryByTestId('bump-inspector')).toBeNull();
 
@@ -469,6 +469,6 @@ describe('BumpChart', () => {
     );
     expect(screen.getByRole('heading', { name: payload })).toBeInTheDocument();
     expect(document.querySelector('script')).toBeNull();
-    expect(screen.getByRole('img').querySelectorAll('g[role="button"]')).toHaveLength(2);
+    expect(document.querySelector('svg[role="group"]')!.querySelectorAll('g[role="button"]')).toHaveLength(2);
   });
 });

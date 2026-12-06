@@ -18,12 +18,12 @@
   --prism-font-mono: var(--font-mono);
   --prism-letter-spacing: normal;
 
-  /* Palette — Primary (Signature Warm Tangerine-Amber Refractive Glass) */
-  --prism-primary-main: #e75c24;
+  /* Palette — Primary (Signature Warm Tangerine-Amber Refractive Glass, WCAG AA >= 4.5:1) */
+  --prism-primary-main: #c84510;
   --prism-primary-light: #f59c28;
-  --prism-primary-dark: #c94114;
+  --prism-primary-dark: #a6340a;
   --prism-primary-contrast: #ffffff;
-  --prism-primary-rgb: 231, 92, 36;
+  --prism-primary-rgb: 200, 69, 16;
   --prism-primary-light-rgb: 245, 156, 40;
   --prism-primary-dark-rgb: 154, 41, 10;
 
@@ -45,12 +45,12 @@
   --prism-info-light-rgb: 56, 189, 248;
   --prism-info-dark-rgb: 15, 23, 66;
 
-  /* Palette — Success / Emerald Liquid Glass */
-  --prism-success-main: #26bc92;
+  /* Palette — Success / Emerald Liquid Glass (WCAG AA >= 4.5:1) */
+  --prism-success-main: #0e7c5f;
   --prism-success-light: #5ce1b8;
-  --prism-success-dark: #159673;
+  --prism-success-dark: #0a5f48;
   --prism-success-contrast: #ffffff;
-  --prism-success-rgb: 38, 188, 146;
+  --prism-success-rgb: 14, 124, 95;
   --prism-success-dark-rgb: 11, 92, 70;
 
   /* Palette — Warning & Error */

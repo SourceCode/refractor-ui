@@ -635,7 +635,7 @@ function HexbinDensityPlotInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} hexbin density plot aggregating ${pointSummary} into ${binSummary}`}
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
               className={cx(svgClass, 'w-full h-auto select-none block', 'prism-contain-box')}

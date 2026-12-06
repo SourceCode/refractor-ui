@@ -90,7 +90,7 @@ describe('GeoFlowArcMap', () => {
     );
     expect(screen.queryByTestId('geo-flow-clear-focus')).toBeNull();
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Global Flow Arc Map geospatial arc map with 6 hubs and 4 routes',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 320');
@@ -285,7 +285,7 @@ describe('GeoFlowArcMap', () => {
     expect(santiagoHub).toHaveAttribute('opacity', '0.32');
 
     // Only London inbound/outbound arcs are highlighted (0.95); others dimmed (0.16)
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     const arcs = Array.from(svg.querySelectorAll('path[data-role="geo-flow-arc"]'));
     for (const arc of arcs) {
       const incident =
@@ -370,7 +370,7 @@ describe('GeoFlowArcMap', () => {
       <GeoFlowArcMap hubs={complexHubs} flows={complexFlows} height={100} />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     // Height clamped to minimum 180
     expect(svg).toHaveStyle({ height: '180px' });
     expect(svg.innerHTML).not.toContain('NaN');
@@ -426,7 +426,7 @@ describe('GeoFlowArcMap', () => {
       />
     );
     // Height clamped to maximum 480; stale flow selection cleared
-    expect(screen.getByRole('img')).toHaveStyle({ height: '480px' });
+    expect(screen.getByRole('group')).toHaveStyle({ height: '480px' });
     expect(screen.getByTestId('geo-flow-arc-map-readout')).toHaveTextContent(
       'Select any flow arc or hub node'
     );
@@ -445,7 +445,7 @@ describe('GeoFlowArcMap', () => {
         height={Number.NaN}
       />
     );
-    expect(screen.getByRole('img')).toHaveStyle({ height: '280px' });
+    expect(screen.getByRole('group')).toHaveStyle({ height: '280px' });
     expect(screen.getByTestId('geo-flow-arc-map-readout')).toHaveTextContent(
       'Select any flow arc or hub node'
     );
@@ -461,7 +461,7 @@ describe('GeoFlowArcMap', () => {
     expect(screen.getByTestId('geo-flow-arc-map-empty')).toHaveTextContent(
       'Provide at least two valid geographic hubs and one positive flow route to render arcs.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
     expect(screen.queryByTestId('geo-flow-summary-pill')).toBeNull();
     expect(screen.queryByTestId('geo-flow-arc-map-readout')).toBeNull();
 

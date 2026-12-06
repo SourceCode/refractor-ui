@@ -46,7 +46,7 @@ describe('DonutPieChart', () => {
     expect(root).toHaveStyle({ maxWidth: '640px' });
     expect(root).toHaveAttribute('data-variant', 'donut');
 
-    const svg = screen.getByRole('img', { name: 'Composition Share donut chart' });
+    const svg = screen.getByRole('group', { name: 'Composition Share donut chart' });
     expect(svg).toHaveAttribute('viewBox', '0 0 220 220');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');
@@ -91,7 +91,7 @@ describe('DonutPieChart', () => {
     expect(pieBtn).toHaveAttribute('aria-pressed', 'true');
     expect(donutBtn).toHaveAttribute('aria-pressed', 'false');
     expect(screen.queryByTestId('donut-pie-center')).toBeNull();
-    const pieSvg = screen.getByRole('img', { name: 'Spend Mix pie chart' });
+    const pieSvg = screen.getByRole('group', { name: 'Spend Mix pie chart' });
     expect(pieSvg.querySelectorAll('path')).toHaveLength(3);
     expect(pieSvg.innerHTML).not.toContain('NaN');
 
@@ -127,7 +127,7 @@ describe('DonutPieChart', () => {
       />
     );
 
-    const donutSvg = screen.getByRole('img', { name: 'Composition Share donut chart' });
+    const donutSvg = screen.getByRole('group', { name: 'Composition Share donut chart' });
     const donutPath = donutSvg.querySelector('path');
     expect(donutPath).not.toBeNull();
     const donutD = donutPath?.getAttribute('d') ?? '';
@@ -143,7 +143,7 @@ describe('DonutPieChart', () => {
 
     // Switch to Pie mode for single 100% slice
     fireEvent.click(screen.getByRole('button', { name: 'Pie' }));
-    const pieSvg = screen.getByRole('img', { name: 'Composition Share pie chart' });
+    const pieSvg = screen.getByRole('group', { name: 'Composition Share pie chart' });
     const piePath = pieSvg.querySelector('path');
     expect(piePath).not.toBeNull();
     const pieD = piePath?.getAttribute('d') ?? '';
@@ -231,7 +231,7 @@ describe('DonutPieChart', () => {
     ];
 
     const { rerender } = render(<DonutPieChart slices={mixedSlices} size={80} />);
-    const svgLow = screen.getByRole('img');
+    const svgLow = document.querySelector('svg[role="group"]')!;
     expect(svgLow).toHaveAttribute('viewBox', '0 0 140 140');
     expect(svgLow.querySelectorAll('path')).toHaveLength(5);
     expect(svgLow.innerHTML).toContain('var(--prism-primary-main)');
@@ -242,10 +242,10 @@ describe('DonutPieChart', () => {
     expect(screen.getByTestId('donut-pie-center')).toHaveTextContent('6');
 
     rerender(<DonutPieChart slices={mixedSlices} size={600} />);
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 360 360');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 360 360');
 
     rerender(<DonutPieChart slices={mixedSlices} size={Number.NaN} />);
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 220 220');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 220 220');
   });
 
   it('renders clean empty states for empty or all-invalid slices and neutralizes XSS payloads', () => {
@@ -254,7 +254,7 @@ describe('DonutPieChart', () => {
     expect(screen.getByTestId('donut-pie-empty')).toHaveTextContent(
       'No positive slice values to display.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
     expect(screen.queryByTestId('donut-pie-readout')).toBeNull();
 
     rerender(

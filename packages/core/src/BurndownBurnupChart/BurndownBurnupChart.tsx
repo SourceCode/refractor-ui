@@ -583,7 +583,7 @@ function BurndownBurnupChartInner({
       ) : (
         <div className={cx(canvasClass, 'prism-well rounded-2xl p-2.5 sm:p-3 min-w-0 max-w-full')}>
           <svg
-            role="img"
+            role="group"
             aria-label={`${title} ${isBurndown ? 'burn-down' : 'burn-up'} chart across ${chartModel.points.length} checkpoints`}
             data-testid="burn-chart-svg"
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

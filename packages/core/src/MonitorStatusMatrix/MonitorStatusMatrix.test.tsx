@@ -24,4 +24,24 @@ describe('MonitorStatusMatrix', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Schedule Downtime' }));
     expect(onToggleDowntime).toHaveBeenCalledWith(true);
   });
+
+  it('handles __proto__, constructor, and toString monitor IDs without false mute states', () => {
+    const onToggleMute = vi.fn();
+    render(
+      <MonitorStatusMatrix
+        onToggleMute={onToggleMute}
+        monitors={[
+          { id: '__proto__', name: 'Proto Monitor', status: 'alert', scope: 'env:prod', muted: false },
+          { id: 'constructor', name: 'Ctor Monitor', status: 'warn', scope: 'env:prod', muted: false },
+          { id: 'toString', name: 'ToString Monitor', status: 'ok', scope: 'env:prod', muted: false },
+        ]}
+      />
+    );
+
+    const ctorBtn = screen.getByRole('button', { name: 'Mute Ctor Monitor' });
+    expect(ctorBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(ctorBtn);
+    expect(onToggleMute).toHaveBeenCalledWith('constructor', true);
+    expect(screen.getByRole('button', { name: 'Unmute Ctor Monitor' })).toHaveAttribute('aria-pressed', 'true');
+  });
 });

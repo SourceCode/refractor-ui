@@ -126,6 +126,11 @@ function PipelinePulseLoaderInner({
                   type="button"
                   disabled={!onStageSelect}
                   onClick={() => onStageSelect?.(stage)}
+                  aria-label={
+                    stage.status === 'completed' || stage.status === 'error'
+                      ? `${stage.label} (${stage.status})`
+                      : undefined
+                  }
                   aria-current={stage.status === 'active' ? 'step' : undefined}
                   className={`prism-focus-ring w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                     stage.status === 'pending' ? 'prism-well' : 'shadow-sm'

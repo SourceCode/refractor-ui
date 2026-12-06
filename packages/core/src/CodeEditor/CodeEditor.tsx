@@ -812,7 +812,7 @@ function CodeEditorInner({
         </div>
       </div>
 
-      <div className="prism-well rounded-2xl overflow-hidden flex min-h-[220px] max-h-[480px] font-mono text-xs leading-6">
+      <div className="prism-well rounded-2xl overflow-hidden flex min-h-[220px] font-mono text-xs leading-6">
         {showLineNumbers ? (
           <div
             ref={gutterRef}

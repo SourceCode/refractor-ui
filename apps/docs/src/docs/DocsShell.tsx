@@ -94,6 +94,7 @@ export function DocsShell() {
   } = useAppSelector((s) => s.system);
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [overviewCategoryLimit, setOverviewCategoryLimit] = useState(3);
 
   // Sync URL hash -> Redux state for shareable GitHub Pages deep links
   useEffect(() => {
@@ -318,7 +319,7 @@ export function DocsShell() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-30 h-16 px-3 sm:px-8 border-b border-slate-300/60 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl flex items-center justify-between gap-2 sm:gap-6">
+      <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 lg:px-5 xl:px-8 border-b border-slate-300/60 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl flex items-center justify-between gap-2 sm:gap-4 lg:gap-3 xl:gap-6">
         <a
           href="#/"
           onClick={(e) => {
@@ -327,17 +328,17 @@ export function DocsShell() {
             dispatch(setSearchQuery(''));
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 min-w-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 min-w-0 min-h-11"
         >
           <span>Refractor UI</span>
           <span className="prism-crystal px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold text-slate-700 dark:text-slate-200">
-            v1.63.0
+            v1.63.1
           </span>
         </a>
 
         <nav
           aria-label="Primary documentation sections"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-600 dark:text-slate-300 min-w-0"
         >
           <button
             type="button"
@@ -393,7 +394,7 @@ export function DocsShell() {
             href="https://github.com/SourceCode/refractor-ui"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex prism-crystal prism-focus-ring h-9 px-3.5 rounded-full items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap"
+            className="hidden sm:inline-flex prism-crystal prism-focus-ring min-h-11 lg:min-h-9 h-auto px-3.5 rounded-full items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap"
           >
             <span>GitHub</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -403,17 +404,18 @@ export function DocsShell() {
             type="button"
             aria-label="Toggle component sidebar"
             onClick={() => setMobileNavOpen((o) => !o)}
-            className="lg:hidden prism-crystal w-10 h-10 rounded-full inline-flex items-center justify-center text-slate-800 dark:text-slate-100 cursor-pointer"
+            className="lg:hidden prism-crystal w-11 h-11 rounded-full inline-flex items-center justify-center text-slate-800 dark:text-slate-100 cursor-pointer"
           >
             {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
 
           <PrimaryButton
             size="sm"
+            className="max-lg:min-h-11"
             onClick={() => dispatch(setCommandPaletteOpen(true))}
-            aria-label="Search components with Command Palette"
           >
-            <span className="hidden sm:inline">Search Docs ⌘K</span>
+            <span className="hidden xl:inline">Search Docs ⌘K</span>
+            <span className="hidden sm:inline xl:hidden">Search ⌘K</span>
             <span className="sm:hidden">Search</span>
           </PrimaryButton>
         </div>
@@ -435,7 +437,7 @@ export function DocsShell() {
             mobileNavOpen
               ? 'fixed top-16 bottom-0 left-0 z-40 w-[min(18rem,calc(100vw-2.5rem))] bg-slate-100/95 dark:bg-slate-950/95 backdrop-blur-xl shadow-2xl'
               : 'hidden lg:block lg:sticky lg:top-16 lg:w-72 shrink-0 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl'
-          } h-[calc(100vh-4rem)] overflow-y-auto border-r border-slate-300/55 dark:border-slate-800/80 p-4 space-y-5`}
+          } h-[calc(100dvh-4rem)] overflow-y-auto border-r border-slate-300/55 dark:border-slate-800/80 p-4 space-y-5`}
         >
           <div className="prism-crystal rounded-full p-1">
             <div className="prism-well rounded-full h-9 px-3 flex items-center gap-2">
@@ -583,11 +585,11 @@ export function DocsShell() {
 
         <main className="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-10">
           <div className="prism-slab px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
               <span className="font-semibold text-slate-900 dark:text-white">Optical Bench</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span>Open-Internals Architecture + Optical Theming</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="tabular-nums">
                 {DOC_CATEGORIES.length} Categories / {COMPONENT_REGISTRY.length} Components
               </span>
@@ -609,34 +611,36 @@ export function DocsShell() {
                 type="button"
                 aria-label="Open Theme Studio customizer"
                 onClick={() => dispatch(setCustomizerOpen(true))}
-                className="prism-crystal h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 cursor-pointer whitespace-nowrap"
+                className="prism-crystal min-h-11 lg:min-h-9 h-auto px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 cursor-pointer whitespace-nowrap"
               >
-                <Palette className="w-3.5 h-3.5" />
+                <Palette className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Theme Studio</span>
               </button>
 
               <button
                 type="button"
-                aria-label={studioGrid ? 'Disable alignment grid' : 'Enable alignment grid'}
+                aria-label={studioGrid ? 'Grid — disable alignment grid' : 'Grid — enable alignment grid'}
                 aria-pressed={studioGrid}
                 onClick={() => dispatch(setStudioGrid(!studioGrid))}
-                className={`prism-crystal h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer ${
+                className={`prism-crystal min-h-11 lg:min-h-9 h-auto px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer ${
                   studioGrid
                     ? 'text-orange-600 dark:text-orange-400 font-semibold'
                     : 'text-slate-700 dark:text-slate-200'
                 }`}
               >
-                <Grid className="w-3.5 h-3.5" />
+                <Grid className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Grid</span>
               </button>
 
               <button
                 type="button"
                 aria-label={
-                  themeMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+                  themeMode === 'light'
+                    ? 'Obsidian — switch to dark mode'
+                    : 'Alabaster — switch to light mode'
                 }
                 onClick={() => dispatch(toggleThemeMode())}
-                className="prism-crystal h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 cursor-pointer whitespace-nowrap"
+                className="prism-crystal min-h-11 lg:min-h-9 h-auto px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 cursor-pointer whitespace-nowrap"
               >
                 {themeMode === 'light' ? (
                   <>
@@ -737,7 +741,7 @@ export function DocsShell() {
                 <button
                   type="button"
                   onClick={() => dispatch(setActiveCategory('overview'))}
-                  className={`h-9 px-4 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
+                  className={`min-h-11 sm:min-h-9 h-auto px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
                     activeCategory === 'overview'
                       ? 'prism-btn-primary text-white'
                       : 'prism-crystal text-slate-700 dark:text-slate-200'
@@ -754,7 +758,7 @@ export function DocsShell() {
                       key={cat.id}
                       type="button"
                       onClick={() => dispatch(setActiveCategory(cat.id))}
-                      className={`h-9 px-4 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
+                      className={`min-h-11 sm:min-h-9 h-auto px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-[color,background-color,border-color,opacity,transform] ${
                         active
                           ? 'prism-btn-primary text-white'
                           : 'prism-crystal text-slate-700 dark:text-slate-200'
@@ -789,35 +793,88 @@ export function DocsShell() {
                 </div>
               ) : (
                 <div className="space-y-12">
-                  {DOC_CATEGORIES.map((cat) => {
-                    const itemsInCat = visibleEntries.filter((e) => e.category === cat.id);
-                    if (itemsInCat.length === 0) return null;
+                  {(() => {
+                    const populatedCategories = DOC_CATEGORIES.filter((cat) =>
+                      visibleEntries.some((e) => e.category === cat.id)
+                    );
+                    const isPaginatedOverview =
+                      activeCategory === 'overview' && !searchQuery.trim();
+                    const renderedCategories = isPaginatedOverview
+                      ? populatedCategories.slice(0, overviewCategoryLimit)
+                      : populatedCategories;
+                    const remainingCategoryCount =
+                      populatedCategories.length - renderedCategories.length;
 
                     return (
-                      <div key={cat.id} className="space-y-6">
-                        <div className="border-b border-slate-300/60 dark:border-slate-800 pb-3">
-                          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                            {cat.title}
-                          </h2>
-                          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                            {cat.description}
-                          </p>
-                        </div>
+                      <>
+                        {renderedCategories.map((cat) => {
+                          const itemsInCat = visibleEntries.filter((e) => e.category === cat.id);
+                          return (
+                            <div key={cat.id} className="space-y-6">
+                              <div className="border-b border-slate-300/60 dark:border-slate-800 pb-3">
+                                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                                  {cat.title}
+                                </h2>
+                                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                  {cat.description}
+                                </p>
+                              </div>
 
-                        <div className="space-y-8">
-                          {itemsInCat.map((entry) => (
-                            <ComponentDocCard
-                              key={entry.id}
-                              entry={entry}
-                              onFocusSingle={(id) => jumpToComponent(id, entry.category)}
-                            >
-                              <ComponentLiveDemo componentId={entry.id} />
-                            </ComponentDocCard>
-                          ))}
-                        </div>
-                      </div>
+                              <div className="space-y-8">
+                                {itemsInCat.map((entry) => (
+                                  <ComponentDocCard
+                                    key={entry.id}
+                                    entry={entry}
+                                    onFocusSingle={(id) => jumpToComponent(id, entry.category)}
+                                  >
+                                    <ComponentLiveDemo componentId={entry.id} />
+                                  </ComponentDocCard>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+
+                        {isPaginatedOverview && remainingCategoryCount > 0 ? (
+                          <div className="prism-slab p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div className="space-y-1 text-center sm:text-left">
+                              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                                Showing {renderedCategories.length} of {populatedCategories.length}{' '}
+                                component categories
+                              </p>
+                              <p className="text-xs text-slate-600 dark:text-slate-300">
+                                Use the sidebar, category pills, or Command Palette (⌘K) to jump
+                                directly to any of the {COMPONENT_REGISTRY.length} components, or
+                                load additional categories inline.
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                              <PrimaryButton
+                                size="sm"
+                                className="max-lg:min-h-11"
+                                onClick={() =>
+                                  setOverviewCategoryLimit((n) =>
+                                    Math.min(populatedCategories.length, n + 6)
+                                  )
+                                }
+                              >
+                                Load Next {Math.min(6, remainingCategoryCount)} Categories
+                              </PrimaryButton>
+                              <SecondaryButton
+                                size="sm"
+                                className="max-lg:min-h-11"
+                                onClick={() =>
+                                  setOverviewCategoryLimit(populatedCategories.length)
+                                }
+                              >
+                                Show All {populatedCategories.length} Categories
+                              </SecondaryButton>
+                            </div>
+                          </div>
+                        ) : null}
+                      </>
                     );
-                  })}
+                  })()}
                 </div>
               )}
             </>
@@ -825,7 +882,7 @@ export function DocsShell() {
 
           <footer className="prism-slab px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-300">
             <span>
-              Refractor Optical Glass UI Kit v1.63.0 · {COMPONENT_REGISTRY.length} Open-Internals
+              Refractor Optical Glass UI Kit v1.63.1 · {COMPONENT_REGISTRY.length} Open-Internals
               React 19 Primitives · {ALL_THEME_ENTRIES.length} Multi-Material Themes ·{' '}
               {EXAMPLE_SCREENS.length} Example Screens · Apache-2.0
             </span>

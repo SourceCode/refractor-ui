@@ -390,7 +390,7 @@ function DonutPieChartInner({
           <div className="flex flex-col sm:flex-row items-center gap-5">
             <div className="shrink-0 flex items-center justify-center">
               <svg
-                role="img"
+                role="group"
                 aria-label={`${title} ${activeVariant} chart`}
                 viewBox={`0 0 ${clampedSize} ${clampedSize}`}
                 width={clampedSize}

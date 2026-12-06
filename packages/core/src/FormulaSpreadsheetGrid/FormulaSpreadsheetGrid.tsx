@@ -1395,7 +1395,7 @@ function FormulaSpreadsheetGridInner({
                               tabIndex={isActiveCell ? 0 : -1}
                               data-testid={`spreadsheet-cell-${address}`}
                               aria-label={`Cell ${address}: ${cellEval.display || 'empty'}`}
-                              aria-selected={isInRange}
+                              aria-pressed={isInRange}
                               onClick={(event) => handleCellClick(colIdx, rowIdx, event)}
                               onDoubleClick={() => handleCellDoubleClick(colIdx, rowIdx)}
                               onKeyDown={handleCellKeyDown(colIdx, rowIdx)}

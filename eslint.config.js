@@ -31,6 +31,7 @@ export default defineConfig(
       '**/node_modules/**',
       'internal/eslint-plugin-refractor/**',
       'scripts/**',
+      'qa/scripts/**',
       'packages/cli/**',
       'packages/**/*.doc.mjs',
       'eslint.config.js',

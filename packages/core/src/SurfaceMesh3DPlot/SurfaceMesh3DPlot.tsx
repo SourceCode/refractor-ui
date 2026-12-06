@@ -790,7 +790,7 @@ function SurfaceMesh3DPlotInner({
           <svg
             data-testid="surface-mesh-svg"
             viewBox="0 0 460 280"
-            role="img"
+            role="group"
             aria-label={`Projected 3D surface mesh plot with ${scene.facets.length} facets`}
             className="w-full h-auto select-none prism-contain-box"
           >

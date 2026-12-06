@@ -5,3 +5,8 @@ packages:
   - 'internal/*'
 
 linkWorkspacePackages: true
+
+overrides:
+  cross-spawn: '>=7.1.1'
+  'minimatch@>=11.0.6 <=11.0.9': '>=11.0.10'
+

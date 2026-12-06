@@ -708,7 +708,7 @@ function ChartCrosshairTooltipInner({
       ) : (
         <div className={cx(stageClass, 'prism-well relative rounded-2xl p-3')}>
           <svg
-            role="img"
+            role="group"
             aria-labelledby={headingId}
             aria-label={`${title} crosshair inspector chart`}
             data-testid="crosshair-svg"

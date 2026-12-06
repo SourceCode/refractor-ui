@@ -793,7 +793,7 @@ function ToneCurveEditorInner({
       >
         <svg
           ref={svgRef}
-          role="img"
+          role="group"
           aria-label={`${title} ${activeChannelMeta.label} curve graph with ${activePoints.length} control points`}
           data-testid="tone-curve-svg"
           viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}

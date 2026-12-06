@@ -147,7 +147,7 @@ export function createPrismTheme(
 
   const primary = derivePaletteColor(
     options.palette?.primary ?? {
-      main: '#E75C24',
+      main: '#C84510',
       light: '#F59C28',
       dark: '#C94114',
       contrastText: '#FFFFFF',
@@ -174,7 +174,7 @@ export function createPrismTheme(
 
   const success = derivePaletteColor(
     options.palette?.success ?? {
-      main: '#26BC92',
+      main: '#0E7C5F',
       light: '#5CE1B8',
       dark: '#159673',
       contrastText: '#FFFFFF',
@@ -404,6 +404,17 @@ export function createPrismTheme(
 }
 
 const cssVarsCache = new WeakMap<PrismTheme, Record<`--prism-${string}`, string>>();
+const VALID_CUSTOM_TOKEN_KEY_RE = /^--prism-[a-zA-Z0-9_-]+$/;
+const UNSAFE_CSS_VALUE_RE = /[;{}<>]|url\s*\(|@import|expression\s*\(|javascript:/i;
+
+function isSafeCssTokenValue(value: string): boolean {
+  if (typeof value !== 'string') return false;
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) return false;
+  }
+  return !UNSAFE_CSS_VALUE_RE.test(value);
+}
 
 /**
  * Serializes a PrismTheme into a flat CSS custom property record for :root or scoped injection.
@@ -484,7 +495,7 @@ export function themeToCssVariables(theme: PrismTheme): Record<`--prism-${string
     '--prism-radius-slab': `${shape.slabRadius}px`,
 
     '--prism-border-width': `${fx.borderWidthPx}px`,
-    '--prism-wallpaper': fx.wallpaper,
+    '--prism-wallpaper': isSafeCssTokenValue(fx.wallpaper) ? fx.wallpaper : 'none',
     '--prism-fx-opacity': String(fx.overlayOpacity),
     '--prism-glow-color': fx.glowColor,
     '--prism-glow-rgb': glowRgb,
@@ -530,9 +541,26 @@ export function themeToCssVariables(theme: PrismTheme): Record<`--prism-${string
     baseVars['--prism-well-border'] = fx.windowBorder;
   }
 
+  const safeCustomTokens: Record<`--prism-${string}`, string> = {};
+  for (const key of Object.keys(customTokens)) {
+    if (
+      key === '__proto__' ||
+      key === 'constructor' ||
+      key === 'prototype' ||
+      !VALID_CUSTOM_TOKEN_KEY_RE.test(key)
+    ) {
+      continue;
+    }
+    const tokenKey = key as `--prism-${string}`;
+    const tokenVal = customTokens[tokenKey];
+    if (typeof tokenVal === 'string' && isSafeCssTokenValue(tokenVal)) {
+      safeCustomTokens[tokenKey] = tokenVal;
+    }
+  }
+
   const result: Record<`--prism-${string}`, string> = {
     ...baseVars,
-    ...customTokens,
+    ...safeCustomTokens,
   };
   cssVarsCache.set(theme, result);
   return result;

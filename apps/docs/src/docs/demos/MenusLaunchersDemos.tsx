@@ -81,7 +81,7 @@ export function MenusLaunchersDemos({ componentId }: MenusLaunchersDemosProps) {
 
     case 'tear-off-menu':
       return (
-        <div className="w-full max-w-xl pb-8">
+        <div className="w-full max-w-xl pb-72">
           <TearOffMenu
             menuLabel="View & Guides"
             defaultOpen

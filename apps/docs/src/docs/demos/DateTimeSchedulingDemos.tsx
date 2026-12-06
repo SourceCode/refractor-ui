@@ -103,7 +103,7 @@ export function DateTimeSchedulingDemos({ componentId }: DateTimeSchedulingDemos
 
     case 'timezone-selector':
       return (
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md pb-[58rem]">
           <TimezoneSelector
             defaultOpen
             defaultValue="America/Los_Angeles"

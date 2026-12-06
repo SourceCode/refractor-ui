@@ -36,4 +36,21 @@ describe('ImageFocalPointPicker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reset focal point' }));
     expect(onChange).toHaveBeenLastCalledWith({ x: 50, y: 50 });
   });
+
+  it('sanitizes imageSrc and falls back to SVG on unsafe URIs while allowing safe URLs and raster data URIs', () => {
+    const { container, rerender } = render(
+      <ImageFocalPointPicker imageSrc="data:image/svg+xml,<svg onload=alert(1)/>" />
+    );
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('svg')).not.toBeNull();
+
+    rerender(<ImageFocalPointPicker imageSrc="javascript:alert(1)" />);
+    expect(container.querySelector('img')).toBeNull();
+
+    rerender(<ImageFocalPointPicker imageSrc="//evil.example/beacon.png" />);
+    expect(container.querySelector('img')).toBeNull();
+
+    rerender(<ImageFocalPointPicker imageSrc="https://example.com/photo.jpg" imageAlt="Safe preview" />);
+    expect(screen.getByAltText('Safe preview')).toHaveAttribute('src', 'https://example.com/photo.jpg');
+  });
 });

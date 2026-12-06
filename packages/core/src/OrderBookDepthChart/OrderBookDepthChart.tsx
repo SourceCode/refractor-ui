@@ -629,7 +629,7 @@ function OrderBookDepthChartInner({
             </div>
 
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} for ${symbol}: ${geometry.bidCount} bid levels and ${geometry.askCount} ask levels around mid-price ${formatPrice(geometry.midPrice, currencyPrefix)}`}
               data-testid="order-book-depth-svg"
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

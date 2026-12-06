@@ -44,7 +44,7 @@ describe('TreemapChart', () => {
     );
     expect(root).toHaveStyle({ maxWidth: '720px' });
 
-    const svg = screen.getByRole('img', { name: 'Hierarchical Treemap hierarchical treemap' });
+    const svg = screen.getByRole('group', { name: 'Hierarchical Treemap hierarchical treemap' });
     expect(svg).toHaveAttribute('viewBox', '0 0 600 240');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('NaN');
@@ -197,14 +197,14 @@ describe('TreemapChart', () => {
     ];
 
     const { rerender } = render(<TreemapChart tiles={denseTiles} height={100} />);
-    const svgLow = screen.getByRole('img');
+    const svgLow = screen.getByRole('group');
     expect(svgLow).toHaveAttribute('viewBox', '0 0 600 160');
     expect(svgLow.querySelectorAll('g[role="button"]')).toHaveLength(8);
     expect(svgLow.innerHTML).not.toContain('NaN');
 
     // Clamp above maximum (480) — also exercises horizontal splits when height > width in subrects
     rerender(<TreemapChart tiles={denseTiles} height={800} />);
-    const svgHigh = screen.getByRole('img');
+    const svgHigh = screen.getByRole('group');
     expect(svgHigh).toHaveAttribute('viewBox', '0 0 600 480');
     expect(svgHigh.innerHTML).not.toContain('NaN');
 
@@ -215,7 +215,7 @@ describe('TreemapChart', () => {
         height={Number.NaN}
       />
     );
-    const svgSolo = screen.getByRole('img');
+    const svgSolo = screen.getByRole('group');
     expect(svgSolo).toHaveAttribute('viewBox', '0 0 600 240');
     expect(svgSolo.querySelectorAll('g[role="button"]')).toHaveLength(1);
     expect(screen.getByTestId('treemap-inspector')).toHaveTextContent('Total: 33.33');
@@ -227,7 +227,7 @@ describe('TreemapChart', () => {
     expect(screen.getByTestId('treemap-empty')).toHaveTextContent(
       'No positive treemap values to display.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
     expect(screen.queryByTestId('treemap-inspector')).toBeNull();
 
     rerender(

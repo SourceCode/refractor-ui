@@ -849,7 +849,7 @@ function WaveformSpectrogramViewInner({
           >
             <svg
               ref={svgRef}
-              role="img"
+              role="group"
               aria-label={`${title}: ${workingSamples.length} samples, duration ${formatSeconds(effectiveDurationSec)}, peak ${peakDbText}`}
               data-testid="waveform-spectrogram-svg"
               viewBox={`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`}

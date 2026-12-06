@@ -690,7 +690,7 @@ function KeyframeCurveEditorInner({
             >
               <svg
                 ref={svgRef}
-                role="img"
+                role="group"
                 aria-label={`${propertyName} cubic-bezier easing curve graph: ${bezierCss}`}
                 data-testid="keyframe-curve-svg"
                 viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

@@ -186,6 +186,22 @@ describe('sanitize security primitives (XSS, URL, CSV injection, prototype pollu
     expect(sanitizeUrl('./rel/path')).toBe('./rel/path');
     expect(sanitizeUrl('../up/path')).toBe('../up/path');
     expect(sanitizeUrl('http://example.com')).toBe('http://example.com');
+
+    // Split disallowed tags, comment-split tags, quoted '>' in attributes, and entity-encoded URIs
+    expect(sanitizeHtml('<<x>div data-test=1>body<</x>/div>')).toBe('body');
+    expect(sanitizeHtml('<scr<!--c-->ipt>alert(9)</scr<!--c-->ipt><p>safe</p>')).toBe('<p>safe</p>');
+    expect(sanitizeHtml('<div title="a > b" onclick="alert(1)">text</div>')).toBe('text');
+    expect(sanitizeHtml('<a href="&#106;avascript:alert(1)">enc</a>')).toBe('<a>enc</a>');
+    expect(sanitizeHtml('<a href="&#x6a;avascript:alert(1)">hex</a>')).toBe('<a>hex</a>');
+    expect(sanitizeHtml('<a href="javascript&colon;alert(1)">named</a>')).toBe('<a>named</a>');
+    expect(sanitizeHtml('unclosed <script onclick=alert(1)')).toBe('unclosed &lt;script onclick=alert(1)');
+
+    // O(N) runtime guarantee on 5,000 unclosed <script> tags
+    const start = performance.now();
+    const massive = sanitizeHtml(`${'<script>'.repeat(5000)}<p>ok</p>`);
+    const elapsedMs = performance.now() - start;
+    expect(massive).toBe('<p>ok</p>');
+    expect(elapsedMs).toBeLessThan(100);
   });
 
   it('neutralizes CSV/Excel formula injection payloads and builds RFC 4180 CSV', () => {
@@ -194,6 +210,10 @@ describe('sanitize security primitives (XSS, URL, CSV injection, prototype pollu
     expect(sanitizeCsvCell('-2+3')).toBe("'-2+3");
     expect(sanitizeCsvCell('@SUM(A1:A2)')).toBe("'@SUM(A1:A2)");
     expect(sanitizeCsvCell('\t=1')).toBe("'\t=1");
+    expect(sanitizeCsvCell('\n=1+1')).toBe('"\'\n=1+1"');
+    expect(sanitizeCsvCell('\v=1+1')).toBe("'\v=1+1");
+    expect(sanitizeCsvCell('|=1+1')).toBe("'|=1+1");
+    expect(sanitizeCsvCell('%=1+1')).toBe("'%=1+1");
     expect(sanitizeCsvCell('Hello, "Glass"')).toBe('"Hello, ""Glass"""');
     expect(sanitizeCsvCell(null)).toBe('');
     expect(sanitizeCsvCell(undefined)).toBe('');

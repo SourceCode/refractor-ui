@@ -762,7 +762,7 @@ function ContourDensityPlotInner({
             )}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} 2D contour density plot with ${validPoints.length} samples across ${safeLevels} density bands`}
               data-testid="contour-density-svg"
               data-tone={tone}

@@ -131,7 +131,7 @@ describe('BoxWhiskerPlot', () => {
 
     expect(screen.getByRole('heading', { name: 'Distribution Spread' })).toBeInTheDocument();
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Distribution Spread box and whisker plot across 3 series',
     });
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
@@ -224,7 +224,7 @@ describe('BoxWhiskerPlot', () => {
     ];
 
     const { rerender } = render(<BoxWhiskerPlot series={autoSeries} height={80} />);
-    const svgLow = screen.getByRole('img');
+    const svgLow = screen.getByRole('group');
     expect(svgLow).toHaveAttribute('viewBox', '0 0 580 160');
     expect(svgLow.querySelectorAll('[data-role="iqr-box"]')).toHaveLength(5);
     expect(svgLow.innerHTML).toContain('var(--prism-warning-main)');
@@ -239,7 +239,7 @@ describe('BoxWhiskerPlot', () => {
     rerender(
       <BoxWhiskerPlot series={[{ id: 'flat', label: 'Flat', values: [25, 25, 25] }]} height={999} />
     );
-    const svgHigh = screen.getByRole('img');
+    const svgHigh = screen.getByRole('group');
     expect(svgHigh).toHaveAttribute('viewBox', '0 0 580 480');
     expect(svgHigh.innerHTML).not.toContain('NaN');
     expect(screen.getByTestId('box-whisker-readout')).toHaveTextContent(
@@ -250,7 +250,7 @@ describe('BoxWhiskerPlot', () => {
     rerender(
       <BoxWhiskerPlot series={[{ id: 'zero', label: 'Zero', values: [0, 0] }]} height={Number.NaN} />
     );
-    const svgZero = screen.getByRole('img');
+    const svgZero = screen.getByRole('group');
     expect(svgZero).toHaveAttribute('viewBox', '0 0 580 240');
     expect(svgZero.innerHTML).not.toContain('NaN');
   });

@@ -605,7 +605,7 @@ function ChoroplethMapInner({
             onClick={handleClearSelection}
           >
             <svg
-              role="img"
+              role="group"
               aria-label={
                 activeRegion
                   ? `${title} focused on ${activeRegion.name}`

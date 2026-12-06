@@ -593,7 +593,7 @@ function SankeyDiagramInner({
         <>
           <div className="w-full overflow-x-auto">
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} sankey diagram with ${geometry.nodes.length} nodes and ${geometry.links.length} links`}
               viewBox={`0 0 ${SVG_WIDTH} ${clampedHeight}`}
               style={{ height: `${clampedHeight}px` }}

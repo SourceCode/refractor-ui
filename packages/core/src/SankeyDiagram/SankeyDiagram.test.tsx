@@ -71,7 +71,7 @@ describe('SankeyDiagram', () => {
     expect(screen.getByTestId('sankey-total-badge')).toHaveClass('prism-emerald');
     expect(screen.getByTestId('sankey-total-badge')).toHaveTextContent('Flow: 500k');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Flow Sankey Diagram sankey diagram with 6 nodes and 8 links',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 640 260');
@@ -251,7 +251,7 @@ describe('SankeyDiagram', () => {
     expect(organicNode).toHaveAttribute('fill-opacity', '0.82');
 
     // Incident links to 'trial' have 0.85 opacity; non-incident links dim to 0.25
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     const links = Array.from(svg.querySelectorAll('path[data-role="sankey-link"]'));
     for (const path of links) {
       const incident =
@@ -334,7 +334,7 @@ describe('SankeyDiagram', () => {
       <SankeyDiagram nodes={complexNodes} links={complexLinks} height={120} />
     );
 
-    const svg = screen.getByRole('img');
+    const svg = screen.getByRole('group');
     // Clamped to minimum 160
     expect(svg).toHaveAttribute('viewBox', '0 0 640 160');
     expect(svg.innerHTML).not.toContain('NaN');
@@ -373,7 +373,7 @@ describe('SankeyDiagram', () => {
         height={900}
       />
     );
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 640 520');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 640 520');
     expect(screen.getByTestId('sankey-summary-pill')).toHaveTextContent(
       '1 stages · 2 nodes · 1 links'
     );
@@ -395,13 +395,13 @@ describe('SankeyDiagram', () => {
       />
     );
     // NaN height falls back to 260, and removed selected node resets gracefully
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 640 260');
+    expect(screen.getByRole('group')).toHaveAttribute('viewBox', '0 0 640 260');
     expect(screen.getByTestId('sankey-diagram-readout')).toHaveTextContent(
       'Select any flow ribbon or node'
     );
 
     // Select link at index 0, then shift link list so previously selected link key disappears
-    const onlyLink = screen.getByRole('img').querySelector('path[data-role="sankey-link"]')!;
+    const onlyLink = screen.getByRole('group').querySelector('path[data-role="sankey-link"]')!;
     fireEvent.click(onlyLink);
     rerender(
       <SankeyDiagram
@@ -430,7 +430,7 @@ describe('SankeyDiagram', () => {
     expect(screen.getByTestId('sankey-diagram-empty')).toHaveTextContent(
       'No valid flow nodes or positive links to display.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.queryByRole('group')).toBeNull();
     expect(screen.queryByTestId('sankey-diagram-readout')).toBeNull();
     expect(screen.queryByTestId('sankey-total-badge')).toBeNull();
 

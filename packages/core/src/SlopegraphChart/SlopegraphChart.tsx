@@ -729,7 +729,7 @@ function SlopegraphChartInner({
           )}
         >
           <svg
-            role="img"
+            role="group"
             aria-label={`${title} comparing ${startLabel} and ${endLabel} across ${positionedItems.length} series`}
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             className={cx(svgClass, 'w-full h-auto select-none block', 'prism-contain-box')}

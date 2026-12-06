@@ -527,7 +527,7 @@ function InternationalPhoneInputInner({
             id={listboxId}
             role="listbox"
             aria-label="Country dialing codes"
-            className="max-h-60 overflow-y-auto space-y-1.5 pr-0.5"
+            className="space-y-1.5"
           >
             {filteredCountries.length === 0 ? (
               <div

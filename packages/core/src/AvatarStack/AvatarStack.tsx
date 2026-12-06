@@ -544,7 +544,7 @@ function AvatarStackInner({
             </button>
           </div>
 
-          <ul className="space-y-1 max-h-64 overflow-y-auto min-w-0">
+          <ul className="space-y-1 min-w-0">
             {resolvedUsers.map((entry, idx) => {
               const isOverflow = idx >= safeMaxVisible;
 

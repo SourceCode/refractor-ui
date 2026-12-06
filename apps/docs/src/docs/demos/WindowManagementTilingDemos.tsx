@@ -35,7 +35,7 @@ export function WindowManagementTilingDemos({ componentId }: WindowManagementTil
 
     case 'window-layout-popover':
       return (
-        <div className="w-full max-w-2xl pb-16">
+        <div className="w-full max-w-2xl pb-60">
           <WindowLayoutPopover
             windowTitle="Refractor IDE — ThemeEngine.ts"
             defaultOpen

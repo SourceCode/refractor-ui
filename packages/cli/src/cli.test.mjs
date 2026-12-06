@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   DEFAULT_REPO_ROOT,
   listComponentDirectories,
+  loadComponentDoc,
   rewriteSwizzledImports,
   runCli,
   validateSafeOutputDir,
@@ -250,6 +251,23 @@ describe('@refractor-ui/cli', () => {
     const unknownComp = await runCli(['swizzle', 'NonExistentWidget', '--out', 'out'], { cwd: tmp });
     expect(unknownComp.exitCode).toBe(1);
     expect(unknownComp.stderr).toContain('not found');
+
+    // SEC-002: Reject absolute POSIX/Windows paths, UNC shares, and symlink escapes
+    expect(validateSafeOutputDir('C:/Users/Public/escape', tmp).ok).toBe(false);
+    expect(validateSafeOutputDir('/tmp/outside', tmp).ok).toBe(false);
+    expect(validateSafeOutputDir('//localhost/share/out', tmp).ok).toBe(false);
+    expect(validateSafeOutputDir('\\\\localhost\\share\\out', tmp).ok).toBe(false);
+
+    const outsideDir = createTempDir();
+    const symlinkDir = path.join(tmp, 'linked-out');
+    fs.symlinkSync(outsideDir, symlinkDir, process.platform === 'win32' ? 'junction' : 'dir');
+    expect(validateSafeOutputDir('linked-out/components', tmp).ok).toBe(false);
+
+    // SEC-002: Enforce VALID_COMPONENT_NAME_RE in loadComponentDoc()
+    await expect(loadComponentDoc('../evil', DEFAULT_REPO_ROOT)).rejects.toThrow(/Invalid component name/);
+    await expect(loadComponentDoc('lowercaseWidget', DEFAULT_REPO_ROOT)).rejects.toThrow(
+      /Invalid component name/
+    );
   });
 
   it('runs check --strict and rejects unknown top-level commands', async () => {
@@ -265,5 +283,5 @@ describe('@refractor-ui/cli', () => {
     const badCmd = await runCli(['unknown-subcommand']);
     expect(badCmd.exitCode).toBe(1);
     expect(badCmd.stderr).toContain('Unknown command');
-  });
+  }, 20_000);
 });

@@ -408,4 +408,23 @@ describe('Dual Multi-Material & Optical Theme Engine', () => {
     expect(isDefinedPrismTheme(baseAmethyst)).toBe(true);
     expect(compileThemeCss(baseAmethyst)).toContain('[data-refractor-theme="amethyst"]');
   });
+
+  it('rejects invalid customTokens keys and unsafe CSS url()/statement injection values', () => {
+    const unsafeTokens: Record<`--prism-${string}`, string> = {
+      '--prism-safe-token': '12px',
+      '--prism-beacon': 'url("https://evil.example/track.png")',
+      '--prism-breakout': 'red; background: url(//evil.example)',
+      '--prism-bad key': '10px',
+    };
+    const themed = createPrismTheme({
+      fx: { wallpaper: 'url(https://evil.example/bg.png)' },
+      customTokens: unsafeTokens,
+    });
+    const vars = themeToCssVariables(themed);
+    expect(vars['--prism-safe-token']).toBe('12px');
+    expect(vars['--prism-beacon']).toBeUndefined();
+    expect(vars['--prism-breakout']).toBeUndefined();
+    expect(vars['--prism-bad key']).toBeUndefined();
+    expect(vars['--prism-wallpaper']).toBe('none');
+  });
 });

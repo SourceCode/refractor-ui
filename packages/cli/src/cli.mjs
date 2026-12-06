@@ -204,7 +204,17 @@ export function listComponentDirectories(repoRoot = DEFAULT_REPO_ROOT) {
 }
 
 export async function loadComponentDoc(componentName, repoRoot = DEFAULT_REPO_ROOT) {
-  const docPath = path.join(repoRoot, 'packages', 'core', 'src', componentName, `${componentName}.doc.mjs`);
+  if (typeof componentName !== 'string' || !VALID_COMPONENT_NAME_RE.test(componentName)) {
+    throw new Error(
+      `Invalid component name "${String(componentName)}". Component names must be PascalCase identifiers.`
+    );
+  }
+  const coreSrc = path.resolve(repoRoot, 'packages', 'core', 'src');
+  const docPath = path.resolve(coreSrc, componentName, `${componentName}.doc.mjs`);
+  const rel = path.relative(coreSrc, docPath);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Rejected component doc path outside workspace: "${componentName}".`);
+  }
   if (!fs.existsSync(docPath)) {
     return null;
   }
@@ -219,11 +229,24 @@ export function rewriteSwizzledImports(sourceText) {
 }
 
 export function validateSafeOutputDir(rawOutDir, baseCwd) {
-  if (!rawOutDir || typeof rawOutDir !== 'string') {
+  if (!rawOutDir || typeof rawOutDir !== 'string' || !rawOutDir.trim()) {
     return { ok: false, error: 'Missing required --out <dir> target path.' };
   }
   if (rawOutDir.includes('\0')) {
     return { ok: false, error: 'Rejected --out path containing null byte.' };
+  }
+  if (
+    path.isAbsolute(rawOutDir) ||
+    path.win32.isAbsolute(rawOutDir) ||
+    path.posix.isAbsolute(rawOutDir) ||
+    /^[a-zA-Z]:/.test(rawOutDir) ||
+    rawOutDir.startsWith('//') ||
+    rawOutDir.startsWith('\\\\')
+  ) {
+    return {
+      ok: false,
+      error: `Rejected absolute, drive-qualified, or UNC path in --out "${rawOutDir}". Output directory must be relative to workspace.`,
+    };
   }
   const normalizedSegments = rawOutDir.replace(/\\/g, '/').split('/');
   if (normalizedSegments.includes('..')) {
@@ -232,8 +255,31 @@ export function validateSafeOutputDir(rawOutDir, baseCwd) {
       error: `Rejected path traversal in --out "${rawOutDir}". Parent directory segments ("..") are forbidden.`,
     };
   }
-  const resolved = path.resolve(baseCwd, rawOutDir);
-  return { ok: true, resolved };
+
+  const resolvedBase = path.resolve(baseCwd);
+  const realBase = fs.existsSync(resolvedBase) ? fs.realpathSync(resolvedBase) : resolvedBase;
+  const candidate = path.resolve(realBase, rawOutDir);
+
+  let probe = candidate;
+  const trailingSegments = [];
+  while (!fs.existsSync(probe)) {
+    const parent = path.dirname(probe);
+    if (parent === probe) break;
+    trailingSegments.unshift(path.basename(probe));
+    probe = parent;
+  }
+  const realExisting = fs.existsSync(probe) ? fs.realpathSync(probe) : probe;
+  const realResolved =
+    trailingSegments.length > 0 ? path.join(realExisting, ...trailingSegments) : realExisting;
+  const relToBase = path.relative(realBase, realResolved);
+  if (relToBase.startsWith('..') || path.isAbsolute(relToBase)) {
+    return {
+      ok: false,
+      error: `Rejected symlink or workspace escape in --out "${rawOutDir}". Target resolves outside "${realBase}".`,
+    };
+  }
+
+  return { ok: true, resolved: realResolved };
 }
 
 function getFlagValue(args, flagName) {

@@ -47,17 +47,18 @@ describe('RadialGauge', () => {
     expect(statusBadge).toHaveTextContent('Optimal');
 
     const meter = screen.getByRole('meter', { name: 'KPI Radial Gauge' });
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(meter).toHaveAttribute('aria-valuenow', '48');
     expect(meter).toHaveAttribute('aria-valuemin', '0');
     expect(meter).toHaveAttribute('aria-valuemax', '100');
     expect(meter).toHaveAttribute('aria-valuetext', 'Throughput: 48% (Optimal)');
-    expect(meter.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
-    expect(meter.innerHTML).not.toContain('NaN');
-    expect(meter.innerHTML).toContain('var(--prism-divider)');
-    expect(meter.innerHTML).toContain('var(--prism-success-main)');
-    expect(meter.innerHTML).toContain('var(--prism-warning-main)');
-    expect(meter.innerHTML).toContain('var(--prism-error-main)');
-    expect(meter.innerHTML).toContain('var(--prism-text-primary)');
+    expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
+    expect(svg.innerHTML).not.toContain('NaN');
+    expect(svg.innerHTML).toContain('var(--prism-divider)');
+    expect(svg.innerHTML).toContain('var(--prism-success-main)');
+    expect(svg.innerHTML).toContain('var(--prism-warning-main)');
+    expect(svg.innerHTML).toContain('var(--prism-error-main)');
+    expect(svg.innerHTML).toContain('var(--prism-text-primary)');
 
     expect(screen.getByTestId('radial-gauge-track')).toBeInTheDocument();
     expect(screen.getByTestId('radial-gauge-progress')).toBeInTheDocument();
@@ -244,11 +245,13 @@ describe('RadialGauge', () => {
     );
 
     const meter = screen.getByRole('meter');
-    expect(meter.innerHTML).toContain('var(--prism-success-main)');
-    expect(meter.innerHTML).toContain('var(--prism-secondary-main)');
-    expect(meter.innerHTML).toContain('var(--prism-primary-main)');
-    expect(meter.innerHTML).toContain('var(--prism-warning-main)');
-    expect(meter.innerHTML).toContain('var(--prism-error-main)');
+    expect(meter).toBeInTheDocument();
+    const svg = document.querySelector('svg[role="group"]')!;
+    expect(svg.innerHTML).toContain('var(--prism-success-main)');
+    expect(svg.innerHTML).toContain('var(--prism-secondary-main)');
+    expect(svg.innerHTML).toContain('var(--prism-primary-main)');
+    expect(svg.innerHTML).toContain('var(--prism-warning-main)');
+    expect(svg.innerHTML).toContain('var(--prism-error-main)');
     expect(screen.getByTestId('radial-gauge-status')).toHaveTextContent('PrimaryBand');
     expect(screen.queryByRole('button', { name: /BelowMin/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /DuplicateBand/ })).toBeNull();
@@ -302,11 +305,12 @@ describe('RadialGauge', () => {
     );
 
     const meter = screen.getByRole('meter');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(meter).toHaveAttribute('aria-valuenow', '0');
     expect(meter).toHaveAttribute('aria-valuemin', '0');
     expect(meter).toHaveAttribute('aria-valuemax', '100');
-    expect(meter).toHaveAttribute('width', '160');
-    expect(meter.innerHTML).not.toContain('NaN');
+    expect(svg).toHaveAttribute('width', '160');
+    expect(svg.innerHTML).not.toContain('NaN');
     expect(screen.queryByTestId('radial-gauge-progress')).toBeNull();
     expect(screen.queryByTestId('radial-gauge-target')).toBeNull();
     expect(screen.getByTestId('radial-gauge-needle')).toHaveAttribute('data-angle', '180');
@@ -322,10 +326,11 @@ describe('RadialGauge', () => {
       />
     );
     const clampedMeter = screen.getByRole('meter');
+    const clampedSvg = document.querySelector('svg[role="group"]')!;
     expect(clampedMeter).toHaveAttribute('aria-valuemin', '50');
     expect(clampedMeter).toHaveAttribute('aria-valuemax', '150');
     expect(clampedMeter).toHaveAttribute('aria-valuenow', '150');
-    expect(clampedMeter).toHaveAttribute('width', '360');
+    expect(clampedSvg).toHaveAttribute('width', '360');
     expect(screen.getByTestId('radial-gauge-target')).toHaveTextContent('150%');
     expect(screen.getByTestId('radial-gauge-needle')).toHaveAttribute('data-angle', '360');
 
@@ -340,7 +345,8 @@ describe('RadialGauge', () => {
       />
     );
     const defaultSizeMeter = screen.getByRole('meter');
-    expect(defaultSizeMeter).toHaveAttribute('width', '240');
+    const defaultSizeSvg = document.querySelector('svg[role="group"]')!;
+    expect(defaultSizeSvg).toHaveAttribute('width', '240');
     expect(defaultSizeMeter).toHaveAttribute('aria-valuenow', '0');
     expect(screen.queryByTestId('radial-gauge-target')).toBeNull();
   });

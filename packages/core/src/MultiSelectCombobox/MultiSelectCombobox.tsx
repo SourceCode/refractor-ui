@@ -415,7 +415,7 @@ function MultiSelectComboboxInner({
           aria-multiselectable="true"
           aria-labelledby={label ? labelId : undefined}
           aria-label={!label ? (ariaLabelProp ?? 'Selectable options') : undefined}
-          className="prism-slab absolute left-0 right-0 mt-2 p-1.5 z-40 max-h-64 overflow-y-auto"
+          className="prism-slab absolute left-0 right-0 mt-2 p-1.5 z-40"
         >
           {candidates.length === 0 ? (
             <div className="px-3.5 py-5 text-center text-xs text-slate-500 dark:text-slate-400">

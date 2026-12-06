@@ -1049,7 +1049,7 @@ function SystemSpotlightLauncherInner({
             className={cx(
               listClass,
               'flex flex-col gap-1 min-w-0',
-              isEmpty ? 'hidden' : 'max-h-80 overflow-y-auto pr-0.5'
+              isEmpty ? 'hidden' : ''
             )}
           >
             {indexedResults.map((entry, idx) => {

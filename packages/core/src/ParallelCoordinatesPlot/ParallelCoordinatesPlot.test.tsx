@@ -78,7 +78,7 @@ describe('ParallelCoordinatesPlot', () => {
     );
 
     // Responsive 480x230 SVG inside prism-well
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Parallel Coordinates Analysis parallel coordinates plot across 5 axes and 7 records',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 480 230');
@@ -263,7 +263,7 @@ describe('ParallelCoordinatesPlot', () => {
       'Edge: 2 shown'
     );
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.querySelectorAll('[data-role="record-trajectory"]')).toHaveLength(2);
     expect(svg.querySelectorAll('[data-role="filtered-context-line"]')).toHaveLength(5);
 
@@ -303,8 +303,8 @@ describe('ParallelCoordinatesPlot', () => {
       '1 record · 2 axes'
     );
     // Label already ending in unit is not duplicated ('Score %', not 'Score % %')
-    expect(screen.getByRole('img')).toHaveTextContent('Score %');
-    expect(screen.getByRole('img').textContent).not.toContain('Score % %');
+    expect(document.querySelector('svg[role="group"]')!).toHaveTextContent('Score %');
+    expect(document.querySelector('svg[role="group"]')!.textContent).not.toContain('Score % %');
   });
 
   it('auto-cycles all 5 tones, handles inferred/inverted/constant domains, partial missing values, and truncates long axis labels', () => {
@@ -327,7 +327,7 @@ describe('ParallelCoordinatesPlot', () => {
 
     render(<ParallelCoordinatesPlot axes={customAxes} records={customRecords} />);
 
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
     expect(svg.innerHTML).not.toContain('NaN');
     expect(svg.querySelectorAll('[data-role="record-trajectory"]')).toHaveLength(5);
     // All 5 semantic tone tokens cycled automatically

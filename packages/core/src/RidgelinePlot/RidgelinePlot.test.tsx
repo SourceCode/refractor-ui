@@ -79,7 +79,7 @@ describe('RidgelinePlot', () => {
     expect(tightBtn).toHaveAttribute('aria-pressed', 'false');
     expect(separatedBtn).toHaveAttribute('aria-pressed', 'false');
 
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Ridgeline (Joy) Distribution ridgeline density plot across 6 cohorts',
     });
     expect(svg).toHaveAttribute('viewBox', '0 0 460 250');
@@ -121,7 +121,7 @@ describe('RidgelinePlot', () => {
   it('switches overlap presets (Tight / Balanced / Separated), updates SVG geometry, and syncs/clamps overlap prop', () => {
     const { rerender } = render(<RidgelinePlot data-testid="ridge-overlap" />);
     const root = screen.getByTestId('ridge-overlap');
-    const svg = screen.getByRole('img');
+    const svg = document.querySelector('svg[role="group"]')!;
 
     const getFirstCrest = () =>
       svg.querySelector('[data-role="ridge-crest"]')?.getAttribute('d') ?? '';
@@ -294,7 +294,7 @@ describe('RidgelinePlot', () => {
     ];
 
     const { rerender } = render(<RidgelinePlot rows={autoToneRows} unit="" />);
-    const svg = screen.getByRole('img', {
+    const svg = screen.getByRole('group', {
       name: 'Ridgeline (Joy) Distribution ridgeline density plot across 5 cohorts',
     });
     expect(svg.querySelectorAll('[data-role="ridge-crest"]')).toHaveLength(5);
@@ -319,7 +319,7 @@ describe('RidgelinePlot', () => {
     );
     expect(screen.getByTestId('ridgeline-cohort-badge')).toHaveTextContent('1Cohort');
     expect(
-      screen.getByRole('img', {
+      screen.getByRole('group', {
         name: 'Ridgeline (Joy) Distribution ridgeline density plot across 1 cohort',
       })
     ).toBeInTheDocument();
@@ -332,7 +332,7 @@ describe('RidgelinePlot', () => {
     rerender(
       <RidgelinePlot rows={[{ id: 'zero', label: 'Zero', values: [-0, 0] }]} unit="" />
     );
-    const zeroSvg = screen.getByRole('img');
+    const zeroSvg = document.querySelector('svg[role="group"]')!;
     expect(zeroSvg.innerHTML).not.toContain('NaN');
     const zeroBand = screen.getByRole('button', { name: /Zero:.*2 samples/ });
     fireEvent.click(zeroBand);
@@ -350,7 +350,7 @@ describe('RidgelinePlot', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No distribution cohorts to display.');
     expect(screen.queryByTestId('ridgeline-cohort-badge')).toBeNull();
     expect(screen.queryByTestId('ridgeline-inspector')).toBeNull();
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
 
     // Non-finite-only rows also render empty state
     rerender(

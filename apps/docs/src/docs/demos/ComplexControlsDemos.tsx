@@ -78,7 +78,7 @@ export function ComplexControlsDemos({ componentId }: ComplexControlsDemosProps)
 
     case 'cascading-select':
       return (
-        <div className="w-full max-w-xl">
+        <div className="w-full max-w-xl pb-56">
           <CascadingSelect
             label="Deployment Region"
             defaultOpen

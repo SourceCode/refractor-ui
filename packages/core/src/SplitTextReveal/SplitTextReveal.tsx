@@ -107,6 +107,7 @@ function SplitTextRevealInner({
   return (
     <div
       ref={mergedRef}
+      role="group"
       aria-label={text}
       {...rest}
       {...merged}

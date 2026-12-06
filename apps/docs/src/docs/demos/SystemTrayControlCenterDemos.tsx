@@ -17,7 +17,7 @@ export function SystemTrayControlCenterDemos({ componentId }: SystemTrayControlC
   switch (componentId) {
     case 'system-tray-cluster':
       return (
-        <div className="w-full max-w-2xl pb-16">
+        <div className="w-full max-w-2xl pb-40">
           <SystemTrayCluster defaultOpenIndicator="wifi" />
         </div>
       );

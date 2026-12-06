@@ -1,6 +1,6 @@
 {
   "name": "refractor-ui",
-  "version": "1.63.0",
+  "version": "1.63.1",
   "private": true,
   "description": "Refractor Optical Glass UI Kit ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â open-internals React 19 & TypeScript optical glass design system monorepo",
   "license": "Apache-2.0",
@@ -26,12 +26,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "refractor": "node packages/cli/bin/refractor.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "qa:e2e": "playwright test --project=chromium",
+    "qa:e2e:all": "playwright test",
+    "qa:audit:docs": "node qa/scripts/run-baseline-audit.mjs docs qa-docs.json",
+    "qa:audit:components": "node qa/scripts/run-baseline-audit.mjs components qa-components.json"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint-react/eslint-plugin": "^5.30.5",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

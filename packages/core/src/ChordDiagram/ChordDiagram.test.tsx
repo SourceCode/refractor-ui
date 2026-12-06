@@ -58,7 +58,7 @@ describe('ChordDiagram', () => {
     expect(root).not.toHaveAttribute('data-empty');
     expect(root).not.toHaveAttribute('data-focused');
 
-    const svg = screen.getByRole('img', { name: 'Bi-Directional Chord Flows chord diagram' });
+    const svg = screen.getByRole('group', { name: 'Bi-Directional Chord Flows chord diagram' });
     expect(svg).toHaveAttribute('viewBox', '0 0 280 280');
     expect(svg.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     expect(svg.innerHTML).not.toContain('rgb(');
@@ -118,7 +118,7 @@ describe('ChordDiagram', () => {
     expect(onSelectEntity).toHaveBeenLastCalledWith(SAMPLE_ENTITIES[0], 45, 200);
 
     expect(
-      screen.getByRole('img', { name: 'Mesh Traffic focused on API Gateway' })
+      screen.getByRole('group', { name: 'Mesh Traffic focused on API Gateway' })
     ).toBeInTheDocument();
 
     const telemetry = screen.getByTestId('chord-diagram-telemetry');
@@ -241,7 +241,7 @@ describe('ChordDiagram', () => {
     );
 
     // Clamped to lower bound 180
-    const svgSmall = screen.getByRole('img');
+    const svgSmall = document.querySelector('svg[role="group"]')!;
     expect(svgSmall).toHaveAttribute('viewBox', '0 0 180 180');
     expect(svgSmall.innerHTML).not.toContain('NaN');
 
@@ -288,10 +288,10 @@ describe('ChordDiagram', () => {
 
     // Clamp to upper bound 420 and fallback 280 for NaN
     rerender(<ChordDiagram entities={complexEntities} flows={complexFlows} size={900} />);
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 420 420');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 420 420');
 
     rerender(<ChordDiagram entities={complexEntities} flows={complexFlows} size={Number.NaN} />);
-    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 280 280');
+    expect(document.querySelector('svg[role="group"]')!).toHaveAttribute('viewBox', '0 0 280 280');
   });
 
   it('renders clean empty states for insufficient entities or zero valid flows and neutralizes XSS payloads', () => {
@@ -302,7 +302,7 @@ describe('ChordDiagram', () => {
     expect(screen.getByTestId('chord-diagram-empty')).toHaveTextContent(
       'At least two entities and one positive flow are required to render chords.'
     );
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(document.querySelector('svg[role="group"]')).toBeNull();
     expect(screen.queryByTestId('chord-diagram-telemetry')).toBeNull();
 
     // Fewer than 2 unique entities

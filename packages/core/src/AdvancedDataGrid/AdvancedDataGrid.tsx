@@ -936,7 +936,7 @@ function AdvancedDataGridInner({
                             disabled={!canMoveLeft}
                             aria-label={`Move ${col.header} left`}
                             onClick={() => moveColumnByOffset(col, -1)}
-                            className="prism-focus-ring p-1 rounded text-slate-500 dark:text-slate-400 enabled:hover:text-slate-900 dark:enabled:hover:text-white cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                            className="prism-focus-ring min-w-6 min-h-6 inline-flex items-center justify-center rounded text-slate-500 dark:text-slate-400 enabled:hover:text-slate-900 dark:enabled:hover:text-white cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                           >
                             <ArrowLeft aria-hidden="true" className="w-3 h-3" />
                           </button>
@@ -945,7 +945,7 @@ function AdvancedDataGridInner({
                             disabled={!canMoveRight}
                             aria-label={`Move ${col.header} right`}
                             onClick={() => moveColumnByOffset(col, 1)}
-                            className="prism-focus-ring p-1 rounded text-slate-500 dark:text-slate-400 enabled:hover:text-slate-900 dark:enabled:hover:text-white cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                            className="prism-focus-ring min-w-6 min-h-6 inline-flex items-center justify-center rounded text-slate-500 dark:text-slate-400 enabled:hover:text-slate-900 dark:enabled:hover:text-white cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                           >
                             <ArrowRight aria-hidden="true" className="w-3 h-3" />
                           </button>
@@ -955,7 +955,7 @@ function AdvancedDataGridInner({
                             aria-pressed={pin !== 'none'}
                             onClick={() => handleCyclePin(col)}
                             className={cx(
-                              'prism-focus-ring p-1 rounded cursor-pointer',
+                              'prism-focus-ring min-w-6 min-h-6 inline-flex items-center justify-center rounded cursor-pointer',
                               pin !== 'none'
                                 ? 'text-[var(--prism-primary-main)]'
                                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

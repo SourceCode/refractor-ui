@@ -710,7 +710,7 @@ function ChartThresholdMarkerInner({
         <>
           <div className={cx(canvasClass, 'prism-well rounded-2xl p-3')}>
             <svg
-              role="img"
+              role="group"
               aria-labelledby={headingId}
               aria-label={`${title} chart with ${normalizedThresholds.length} thresholds and ${normalizedEvents.length} events`}
               data-testid="threshold-chart-svg"

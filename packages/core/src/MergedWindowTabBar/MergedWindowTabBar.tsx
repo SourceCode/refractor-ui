@@ -801,7 +801,7 @@ function MergedWindowTabBarInner({
           type="button"
           data-part="add-tab"
           disabled={disabled}
-          aria-label="New window tab"
+          aria-label="New Tab — add window tab"
           onClick={handleAddTab}
           className={cx(
             addButtonClass,

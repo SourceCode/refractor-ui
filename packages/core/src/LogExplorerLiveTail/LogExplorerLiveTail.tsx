@@ -175,7 +175,7 @@ function LogExplorerLiveTailInner({
         </div>
       </div>
 
-      <div className="prism-well rounded-xl px-3 py-2 flex items-end gap-1 h-12" aria-label="Log volume histogram">
+      <div role="img" className="prism-well rounded-xl px-3 py-2 flex items-end gap-1 h-12" aria-label="Log volume histogram">
         {volumeBuckets.map((count, idx) => {
           const heightPct = clampNumber((count / maxBucket) * 100, 8, 100);
           return (

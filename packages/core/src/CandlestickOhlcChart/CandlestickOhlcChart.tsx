@@ -503,7 +503,7 @@ function CandlestickOhlcChartInner({
         <>
           <div className="prism-well rounded-2xl p-2.5 sm:p-3 min-w-0 max-w-full overflow-hidden">
             <svg
-              role="img"
+              role="group"
               aria-label={`${title} ${activeMode === 'candlestick' ? 'candlestick' : 'OHLC'} chart across ${geometry.plotted.length} sessions`}
               viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
               className={cx(svgClass, 'w-full h-auto select-none block', 'prism-contain-box')}

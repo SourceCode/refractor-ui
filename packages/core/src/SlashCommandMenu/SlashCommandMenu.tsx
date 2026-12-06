@@ -697,6 +697,7 @@ function SlashCommandMenuInner({
       <div className={cx(editorClass, 'prism-well rounded-2xl p-3 space-y-2 min-w-0 max-w-full')}>
         <textarea
           ref={textareaRef}
+          role="combobox"
           aria-label="Document editor"
           aria-expanded={menuOpen}
           aria-haspopup="listbox"
@@ -777,7 +778,7 @@ function SlashCommandMenuInner({
           </div>
 
           {/* Grouped Command List or Empty Status */}
-          <div className="max-h-72 overflow-y-auto space-y-2 pr-0.5">
+          <div className="space-y-2">
             {groupedSections.length === 0 ? (
               <div
                 role="status"

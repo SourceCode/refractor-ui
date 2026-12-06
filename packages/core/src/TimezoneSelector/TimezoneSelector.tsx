@@ -430,7 +430,7 @@ function TimezoneSelectorInner({
             role="listbox"
             aria-labelledby={label ? labelId : undefined}
             aria-label={!label ? 'Timezones' : undefined}
-            className="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"
+            className="space-y-1.5"
           >
             {filteredTimezones.length === 0 ? (
               <div

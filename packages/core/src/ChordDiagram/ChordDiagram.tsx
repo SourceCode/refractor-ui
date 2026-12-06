@@ -495,7 +495,7 @@ function ChordDiagramInner({
           <div className="flex flex-col sm:flex-row items-center gap-5">
             <div className="shrink-0 flex items-center justify-center">
               <svg
-                role="img"
+                role="group"
                 aria-label={
                   activeEntity
                     ? `${title} focused on ${activeEntity.label}`
